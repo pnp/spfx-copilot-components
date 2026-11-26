@@ -5,7 +5,7 @@ import { addDays, addMonths, dateLabel, holidayCountryOptions, holidayTypeLabel,
 import { calculateWorkingDays } from '../../domain/workingDayMath/workingDayMath';
 import { findLongWeekends } from '../../domain/longWeekendMath/longWeekendMath';
 import type { DashboardCalendarView, DashboardSection, IHolidayPlannerDashboardProps, IHolidayPlannerDashboardState, IHolidayPlannerDashboardViewModel, IHolidayPlannerDashboardStat } from './HolidayPlannerDashboard.types';
-import { SECTION_IDS, createDashboardCalendar, dashboardCalendarRange, createVacationPlans, formatIsoDate, matchesScope, nextPeriodEnd, rangeLabel, recommendLongWeekend, recommendVacationPlan } from './HolidayPlannerDashboard.utils';
+import { SECTION_IDS, createDashboardCalendar, dashboardCalendarRange, defaultMonthForYear, createVacationPlans, formatIsoDate, matchesScope, nextPeriodEnd, rangeLabel, recommendLongWeekend, recommendVacationPlan } from './HolidayPlannerDashboard.utils';
 
 export type DashboardStateAction =
   | { type: 'queryChanged'; value: IHolidayPlannerDashboardState }
@@ -13,7 +13,7 @@ export type DashboardStateAction =
   | { type: 'rangeStartChanged' | 'rangeEndChanged' | 'holidayTypeChanged'; value: string }
   | { type: 'countryChanged'; value: string }
   | { type: 'regionChanged'; value: string }
-  | { type: 'yearChanged'; value: number }
+  | { type: 'yearChanged'; value: number; today: string }
   | { type: 'monthMoved'; amount: number }
   | { type: 'holidaySelected'; id: number };
 
@@ -29,7 +29,8 @@ export function dashboardReducer(state: IHolidayPlannerDashboardState, action: D
     case 'holidayTypeChanged': return { ...state, holidayType: action.value, selectedHolidayId: undefined };
     case 'countryChanged': return { ...state, country: action.value, region: '', selectedHolidayId: undefined };
     case 'regionChanged': return { ...state, region: action.value, selectedHolidayId: undefined };
-    case 'yearChanged': return state.year === action.value ? state : { ...state, year: action.value, selectedHolidayId: undefined };
+    case 'yearChanged': return state.year === action.value ? state
+      : { ...state, year: action.value, month: defaultMonthForYear(action.value, action.today), selectedHolidayId: undefined };
     case 'monthMoved': {
       const nextMonth = addMonths(state.year, state.month, action.amount);
       return { ...state, year: nextMonth.year, month: nextMonth.month, selectedHolidayId: undefined };
@@ -75,7 +76,7 @@ export function useHolidayPlannerDashboardState(
   const upcomingHolidays = calendarValid ? visibleHolidays.filter((holiday) =>
     (!calendarRange.start || holiday.date >= calendarRange.start) && (!calendarRange.end || holiday.date <= calendarRange.end) &&
     (!state.holidayType || holidayTypeLabel(holiday.isOptional) === state.holidayType)) : [];
-  const nextHoliday = visibleHolidays.find((holiday) => holiday.date >= today);
+  const nextHoliday = visibleHolidays.find((holiday) => holiday.date >= (periodStart < today ? today : periodStart));
   const selectedHoliday = upcomingHolidays.find((holiday) => holiday.id === state.selectedHolidayId) ||
     upcomingHolidays.find((holiday) => holiday.date === props.date) ||
     upcomingHolidays.find((holiday) => props.holidayName && holiday.title.toLowerCase().includes(props.holidayName.toLowerCase())) ||
@@ -178,7 +179,7 @@ export function useHolidayPlannerDashboardState(
     onRangeStartChange: (value) => dispatch({ type: 'rangeStartChanged', value }),
     onRangeEndChange: (value) => dispatch({ type: 'rangeEndChanged', value }),
     onHolidayTypeChange: (value) => dispatch({ type: 'holidayTypeChanged', value }),
-    moveCalendar: (amount) => dispatch(state.calendarView === 'year' ? { type: 'yearChanged', value: state.year + amount } : { type: 'monthMoved', amount }),
+    moveCalendar: (amount) => dispatch(state.calendarView === 'year' ? { type: 'yearChanged', value: state.year + amount, today } : { type: 'monthMoved', amount }),
     moveMonth: (amount) => dispatch({ type: 'monthMoved', amount }),
     onCountryChange: (value) => {
       setCountrySaveMessage('');
@@ -186,7 +187,7 @@ export function useHolidayPlannerDashboardState(
       dispatch({ type: 'countryChanged', value });
     },
     onRegionChange: (value) => dispatch({ type: 'regionChanged', value }),
-    onYearChange: (value) => dispatch({ type: 'yearChanged', value }),
+    onYearChange: (value) => dispatch({ type: 'yearChanged', value, today }),
     onHolidaySelect: (id) => dispatch({ type: 'holidaySelected', id })
   };
 }

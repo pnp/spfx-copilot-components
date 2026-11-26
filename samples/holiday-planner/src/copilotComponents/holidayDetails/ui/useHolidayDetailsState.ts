@@ -23,11 +23,12 @@ function holidayDetailsStateReducer(
       return {
         date: action.properties.date || state.date,
         holidayName: action.properties.holidayName || state.holidayName,
+        year: action.properties.year || state.year,
         country: action.properties.country || state.country,
         region: action.properties.region || state.region
       };
     case 'dateChanged':
-      return { ...state, date: action.value, holidayName: '' };
+      return { ...state, date: action.value, holidayName: '', year: undefined };
     case 'holidayNameChanged':
       return { ...state, holidayName: action.value };
     case 'countryChanged':
@@ -44,15 +45,16 @@ export function useHolidayDetailsState(
   const [state, dispatch] = React.useReducer(holidayDetailsStateReducer, {
     date: props.properties.date || isoToday(),
     holidayName: props.properties.holidayName || '',
+    year: props.properties.year,
     country: props.properties.country || data.defaultCountry || 'Global',
     region: props.properties.region || ''
   });
 
   React.useEffect(() => {
     dispatch({ type: 'propertiesChanged', properties: props.properties });
-  }, [props.properties.date, props.properties.holidayName, props.properties.country, props.properties.region]);
+  }, [props.properties.date, props.properties.holidayName, props.properties.year, props.properties.country, props.properties.region]);
 
-  const namedMatch = findNamedHoliday(data.holidays, state.holidayName, state.country, state.region);
+  const namedMatch = findNamedHoliday(data.holidays, state.holidayName, state.country, state.region, state.year, isoToday());
   const targetDate = props.properties.date || namedMatch?.date || state.date;
   const holiday: IHoliday | undefined = namedMatch || holidayForDate(data.holidays, targetDate, state.country, state.region || undefined);
   const validDate = isValidIsoDate(targetDate);

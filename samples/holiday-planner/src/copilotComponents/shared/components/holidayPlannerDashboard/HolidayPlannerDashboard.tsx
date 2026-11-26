@@ -78,8 +78,7 @@ export function HolidayPlannerDashboard(props: Readonly<IHolidayPlannerDashboard
         </div>
         <div className={styles.preferenceStatus}>
           {countrySaveMessage ? <Caption1 role={countrySaveFailed ? 'alert' : 'status'}>{countrySaveMessage}</Caption1>
-            : savedCountry ? <Caption1>Default country: {savedCountry}</Caption1>
-              : data.countryPreferenceUnavailable ? <Caption1 role="status">Saved country unavailable. Using your detected default.</Caption1> : null}
+            : data.countryPreferenceUnavailable ? <Caption1 role="status">Saved country unavailable. Using your detected default.</Caption1> : null}
         </div>
       </header>
 

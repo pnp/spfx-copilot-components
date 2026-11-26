@@ -18,7 +18,15 @@ export function createDashboardCalendar(props: Pick<IHolidayPlannerDashboardProp
   const rangeEnd = props.endDate && isValidIsoDate(props.endDate) ? props.endDate : '';
   const calendarView = rangeStart || rangeEnd ? 'range' : requestedMonth ? 'month'
     : props.view === 'year' || (props.year && props.view !== 'upcoming' && !props.date) ? 'year' : 'upcoming';
-  return { calendarView, year, month: requestedMonth ? requestedMonth - 1 : reference.getUTCMonth(), rangeStart, rangeEnd };
+  const month = requestedMonth ? requestedMonth - 1
+    : year === reference.getUTCFullYear() ? reference.getUTCMonth() : defaultMonthForYear(year, today);
+  return { calendarView, year, month, rangeStart, rangeEnd };
+}
+
+// The current year starts from the current month; any other year starts from January.
+export function defaultMonthForYear(year: number, today: string): number {
+  const current = new Date(`${today}T00:00:00.000Z`);
+  return year === current.getUTCFullYear() ? current.getUTCMonth() : 0;
 }
 
 export function dashboardCalendarRange(state: IDashboardCalendarState): { start: string; end: string } {

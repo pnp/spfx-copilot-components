@@ -1,4 +1,5 @@
 import { createDemoHolidays } from '../holidaySeedData/holidaySeedData';
+import { normalizeCountry } from '../../domain/countryName/countryName';
 import type { IHolidayDataService } from './holidayDataService.types';
 import type { IHolidayHttpResponse } from '../holidayPlannerSite/holidayPlannerSite.types';
 import type { IHoliday, IHolidayData } from '../../domain/holidayTypes';
@@ -15,7 +16,7 @@ export function parseHolidayRows(body: Record<string, unknown>): Record<string, 
 
 export function mapHolidayRow(row: Record<string, unknown>): IHoliday {
   const dateValue = String(row.HolidayDate || '');
-  const countries = parseCountryValues(row.Country);
+  const countries = Array.from(new Set(parseCountryValues(row.Country).map(normalizeCountry)));
   const isOptional = Boolean(row.IsOptional);
   return {
     id: Number(row.Id),
@@ -24,10 +25,18 @@ export function mapHolidayRow(row: Record<string, unknown>): IHoliday {
     date: dateValue.slice(0, 10),
     country: countries[0] || '',
     countries: countries.length > 1 || countries[0] === 'Global' ? countries : undefined,
-    region: row.Region ? String(row.Region) : undefined,
+    region: normalizeRegion(row.Region),
     isOptional,
     description: row.Description ? String(row.Description) : undefined
   };
+}
+
+const NATIONWIDE_REGIONS = new Set(['federal', 'national', 'nationwide', 'countrywide', 'country-wide', 'all', 'all regions', 'all states', 'global']);
+
+// Values such as "Federal" mean the holiday applies to the whole country, not one region.
+function normalizeRegion(value: unknown): string | undefined {
+  const region = typeof value === 'string' ? value.trim() : '';
+  return region && !NATIONWIDE_REGIONS.has(region.toLowerCase()) ? region : undefined;
 }
 
 function parseCountryValues(value: unknown): string[] {
