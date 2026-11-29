@@ -3,16 +3,16 @@
     "name": "pnp-sp-dev-spfx-copilot-apps-ms-employee-hub",
     "source": "pnp",
     "title": "Microsoft Employee Hub",
-    "shortDescription": "Four employee workspaces and 30 intent-specific Copilot components over synthetic workplace, HR, IT and business records.",
+    "shortDescription": "Request time off, book a room and understand sales through intent-led Copilot experiences and shared employee workspaces.",
     "url": "https://github.com/pnp/spfx-copilot-components/tree/main/samples/ms-employee-hub",
     "downloadUrl": "https://pnp.github.io/download-partial/?url=https://github.com/pnp/spfx-copilot-components/tree/main/samples/ms-employee-hub",
     "longDescription": [
-      "Browse published stories, plan leave, track technology help and compare actual bookings with forecast movements. Focused tasks retain context on expansion.",
-      "Try an inline component: A place to meet: \"Find a step-free room in London for six.\" Your learning path: \"What learning is due next?\" Device passport: \"Does my assigned laptop need attention?\" Lead conversion: \"How many partner leads in Germany became opportunities this quarter?\"",
-      "The sample developer is Contoso. Five Teams personal apps and a separate Cowork connector accompany the SPFx solution. These local fixture captures are not authenticated host evidence."
+      "Describe an employee need in Copilot and get a focused, actionable UX component. Plan time away, find a room that fits the team, or inspect sales before a review.",
+      "Explore Microsoft home, HRweb, TechWeb and Business through shared experiences in Copilot, SharePoint and Teams. Outlook is part of the broader connected-intranet story, not a packaged sample host.",
+      "The five-minute business keynote follows one employee through leave, a team meeting and sales insight, with polished inline views and contextual expansion. Synthetic records illustrate the experience; live shared-data connections are a production integration step."
     ],
     "creationDateTime": "2026-11-28",
-    "updateDateTime": "2026-11-28",
+    "updateDateTime": "2026-11-29",
     "products": [
       "SharePoint",
       "Copilot",
@@ -105,6 +105,11 @@
       }
     ],
     "references": [
+      {
+        "name": "Five-minute employee business keynote",
+        "description": "A timed employee-first story: request time off, book a meeting room and understand sales through Copilot intent-led UX.",
+        "url": "https://github.com/pnp/spfx-copilot-components/blob/main/samples/ms-employee-hub/Employee-Hub-5-Minute-Business-Demo.md"
+      },
       {
         "name": "Inline component and prompt index",
         "description": "All 30 components, with a copyable example prompt, expected tool and inline screenshot for each.",

@@ -1,8 +1,22 @@
 # Microsoft Employee Hub
 
-Ask how German partner leads converted this quarter. Change **Partner** to **Inbound**, and the chart, exact counts and denominator change together. Expand the selected ribbon into Business, prepare a follow-up against that very cut and confirm one session action. The action changes the register, not the historical report.
+Request time off without hunting for an HR page. Find a meeting room that fits your team. Understand how sales are tracking before your next review. Microsoft Employee Hub explores an imagined intranet modernization where employees reach the same connected information and services through **Copilot, SharePoint, Teams and Outlook**, choosing the entry point that fits their working day.
 
-Employee Hub is an SPFx **1.24.2** sample with four authored workspaces: **Microsoft home**, **HRweb**, **TechWeb** and **Business**. The first is a workplace journal, the second is a personal service desk for working life, the third follows devices and support conversations, and the fourth is a commercial operating review. The employee portals use supplied Microsoft campaign photography and the official light/dark wordmarks. **The contributor confirmed rights on 2026-11-28 to use and redistribute the supplied assets with this sample, including source, packages, screenshots and recordings.** This does not establish publisher verification or tenant deployment approval. Business figures and employee records are fictional; campaign subjects are not identified as those employees.
+**Copilot is the primary experience.** The employee describes a need; the agent resolves that intent to a focused UX component, not just a paragraph or a link to another portal. A leave request shows working days and projected balance. A room search carries capacity and step-free access. A sales question opens a dated map or conversion view. Clear visual hierarchy, useful controls and contextual expansion let the employee understand, act and stay in control.
+
+Employee Hub is an SPFx **1.24.2** sample with four authored workspaces: **Microsoft home** for workplace news and planning, **HRweb** for personal services, **TechWeb** for devices and support, and **Business** for sales insight and operating reviews. Shared React experiences connect the focused tasks with these wider destinations. The employee portals use supplied Microsoft campaign photography and the official light/dark wordmarks.
+
+## An employee's five-minute story
+
+Follow one employee planning time away, arranging a team meeting and preparing a business review. Start with the employee's intent in Copilot; reveal the portal destination only when more context is useful.
+
+| Employee need | Example prompt | Value to show |
+|---|---|---|
+| Plan two days away | Prepare an annual leave request. | [Time off](review/evidence/screens/task-15-inline-760.png): dates, working days, entitlement and an explicit review before submission. |
+| Bring the team together | Find a step-free room in London for six. | [Room booking](assets/room-booking.png): the right office, capacity and access needs in one focused flow. |
+| Understand the sales situation | Which countries are furthest below bookings plan? | [Business](review/evidence/screens/business-1280.png): a clear market gap, followed by the exact lead counts behind a follow-up question. |
+
+Use the [five-minute business keynote](Employee-Hub-5-Minute-Business-Demo.md) for the spoken story and visual cues, or the [ten-minute employee journey](Employee-Hub-10-Minute-Demo.md) for deeper workflows.
 
 ## Screenshots
 
@@ -61,7 +75,8 @@ Open [Microsoft home](http://127.0.0.1:4330/?entry=30&landing=company&mode=full)
 | Try this | What to look for |
 |---|---|
 | [Explore the hub #29](http://127.0.0.1:4330/?entry=29&mode=inline) | Browse 28 components, seven at a time. Search by name or example, preview a component, or copy its prompt to ask in Copilot. Browsing and copying do not run the component. |
-| [Commercial keynote start](http://127.0.0.1:4330/?entry=9&mode=inline&marketId=DE&channel=partner&period=current-quarter&clock=2026-11-27T09%3A00%3A00Z) | At this repeatable cut, **8 of 60** partner leads became opportunities versus **12 of 40** inbound. Switch back, select the opportunity ribbon with the keyboard, expand, and choose **Prepare an investigation**. Choose an owner and checkpoint, review, then confirm. |
+| [Five-minute keynote: time off](http://127.0.0.1:4330/?entry=15&mode=inline&leaveType=annual&clock=2026-11-27T09%3A00%3A00Z) | Start the employee story with a personal request, then find a room and inspect sales. Follow the [timed business script](Employee-Hub-5-Minute-Business-Demo.md); the studio selects components manually rather than testing model routing. |
+| [Business drilldown](http://127.0.0.1:4330/?entry=9&mode=inline&marketId=DE&channel=partner&period=current-quarter&clock=2026-11-27T09%3A00%3A00Z) | At this repeatable cut, **8 of 60** partner leads became opportunities versus **12 of 40** inbound. Switch back, select the opportunity ribbon with the keyboard and expand. The [longer business journey](Employee-Hub-10-Minute-Demo.md) also prepares an investigation, reviews an owner and checkpoint, and confirms one session action. |
 | [Technology intake](http://127.0.0.1:4330/?entry=22&mode=inline&deviceId=work-laptop&guideId=display-link) | Try an empty review, add a fictional description, expand and edit. Tracking opens the exact submitted ticket in that session. A fresh host cannot retrieve it. |
 | [Independent decision](http://127.0.0.1:4330/?entry=25&mode=full&requestId=EQ-4102) | Review the colleague's display request, cost and policy. Confirm once; the item leaves the pending queue. Switch to the employee-only fixture to see the access boundary. |
 | [Time away #15](http://127.0.0.1:4330/?entry=15&mode=inline) | Start with your submitted requests and available annual leave. Choose annual, sick or personal time, set dates, optionally add a private handoff for your assigned reviewer, and inspect workdays, projected balance and coverage. Confirm once and return to the new pending row. [#14](http://127.0.0.1:4330/?entry=14&mode=inline) remains the separate balance ledger. |
@@ -76,7 +91,7 @@ Open [Microsoft home](http://127.0.0.1:4330/?entry=30&landing=company&mode=full)
 
 Omit `clock` for a current-date rehearsal. Historical pay periods and completed reporting cuts stay historical; new stories are recent and upcoming events remain in the future. A deliberately immature reporting cohort shows no comparable rate. Use the fixed clock above when you specifically need the week-eight keynote numbers.
 
-[Watch the captioned local walkthrough](review/evidence/commercial-rehearsal.webm) or [inspect the lead chart, expansion and receipt side by side](review/evidence/proof-contact.png). The recording is a fallback for demonstrating the sample interaction, **not** footage of Copilot, Teams, SharePoint or Cowork.
+[Watch the captioned commercial drilldown](review/evidence/commercial-rehearsal.webm) or [inspect the lead chart, expansion and receipt side by side](review/evidence/proof-contact.png). This existing recording covers the commercial segment, not the complete five-minute employee story or footage of Copilot, Teams, SharePoint or Cowork.
 
 ## What ships where
 
@@ -87,6 +102,8 @@ Omit `clock` for a current-date rehearsal. Historical pay periods and completed 
 | Composed workspace parts | 4 | Microsoft home, HRweb, TechWeb and Business. Only these support `SharePointFullPage`; each also backs one personal app. |
 | All-up Teams part | 1 | Teams personal only. It can switch among the four authorized landings; fixed personal apps cannot. |
 | Cowork plug-in | 1 | [Hand-authored Zava-style package](employee-hub-plugin/README.md): three JSON files and two icons. No Agents Toolkit; not one of the Teams apps or the generated SPFx agent. |
+
+**Modernization vision and shipped scope:** connected enterprise sources would keep information and services up to date across the employee's chosen entry points. This sample demonstrates shared UX and synthetic records in Copilot, SharePoint and Teams, with a separate Cowork connector. Outlook is part of the broader story, not a packaged Outlook host; live backend integration and cross-host transaction synchronization are not implemented.
 
 No page embeds experimental Copilot chat. A focused task expands in place; a fresh workspace entry opens its landing. A separate host can reproduce **seeded facts**, not another session's drafts or approvals. The fixture-role model is not a security boundary for real data: never put production data in a client bundle.
 
@@ -112,9 +129,9 @@ npm run review:candidate
 
 ### SLT rehearsal material
 
-[Three-minute keynote](Employee-Hub-3-Minute-Demo.md) · [Ten-minute business journey](Employee-Hub-10-Minute-Demo.md) · [Five-minute developer walkthrough](Employee-Hub-5-Minute-Tech-Demo.md) · [30-tool prompt and collision matrix](Employee-Hub-Demo-Prompts.md) · [Designer and rehearsal guide](docs/designer-rehearsal.md) · [Pilot setup, signed-in acceptance and rollback](docs/pilot-install.md).
+[Five-minute business keynote](Employee-Hub-5-Minute-Business-Demo.md) · [Ten-minute employee journey](Employee-Hub-10-Minute-Demo.md) · [Five-minute developer walkthrough](Employee-Hub-5-Minute-Tech-Demo.md) · [30-tool prompt and collision matrix](Employee-Hub-Demo-Prompts.md) · [Designer and rehearsal guide](docs/designer-rehearsal.md) · [Pilot setup, signed-in acceptance and rollback](docs/pilot-install.md).
 
-**Sample history:** Contoso is the sample developer. SPFx solution `1.0.0.0` was the local UX baseline; `1.0.0.1` added input/session continuity fixes and target-configured packaging. `1.0.0.2` adds the five App Catalog screenshots and keeps Teams authoring files outside the solution package. `npm run review:candidate` captures the current UI before building and verifies that the packaged screenshots match the linked PNGs. The [gallery manifest](assets/sample.json) identifies the sample's PnP source and download destinations. `source: pnp` classifies the gallery entry; it does not change the Contoso solution or app publisher.
+**Sample history:** Contoso is the sample developer. SPFx solution `1.0.0.0` was the local UX baseline; `1.0.0.1` added input/session continuity fixes and target-configured packaging. `1.0.0.2` adds the five App Catalog screenshots and keeps Teams authoring files outside the solution package. The 2026-11-29 documentation updates simplify the introduction, center the story on employee value and expand the business keynote to five minutes; package versions and media are unchanged. `npm run review:candidate` captures the current UI before building and verifies that the packaged screenshots match the linked PNGs. The [gallery manifest](assets/sample.json) identifies the sample's PnP source and download destinations. `source: pnp` classifies the gallery entry; it does not change the Contoso solution or app publisher.
 
 ## Implementation map
 

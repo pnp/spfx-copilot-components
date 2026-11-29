@@ -2,7 +2,7 @@
 
 ## Inline component and prompt index
 
-Pick a component, copy its example prompt into a fresh conversation, and compare the result with the linked inline screenshot. The last column names the **one** tool expected for that prompt. Entries #01-28 perform focused tasks; #29 explores the catalog without running a task, and #30 opens a workspace.
+Start with what the employee needs to accomplish: request time off, find a meeting room, understand sales or get technology help. Copilot resolves that intent to a focused UX component rather than making the employee choose a portal first. Copy an example prompt into a fresh conversation and compare the result with the linked inline screenshot. The last column names the **one** tool expected for that prompt. Entries #01-28 perform focused tasks; #29 explores the catalog without running a task, and #30 opens a workspace.
 
 | Inline component (screenshot) | Example prompt to copy | Expected tool |
 | --- | --- | --- |
@@ -36,6 +36,12 @@ Pick a component, copy its example prompt into a fresh conversation, and compare
 | #28 [App access](review/evidence/screens/task-28-inline-760.png) | Request contributor access for my work app. | `RequestAppAccess` |
 | #29 [Explore the hub](review/evidence/screens/task-29-inline-760.png) | What can this hub help me do? | `ExploreHubCapabilities` |
 | #30 [Employee Hub](review/evidence/screens/task-30-inline-760.png) | Open the employee hub on TechWeb. | `OpenEmployeeHub` |
+
+## Employee-first demo setup
+
+The [five-minute business keynote](Employee-Hub-5-Minute-Business-Demo.md) follows time off (#15), a room for six (#04), and a sales question (#03 then #09). Use its fixed clock and visual staging; expand when the employee needs more context, not merely to tour a portal. The [ten-minute journey](Employee-Hub-10-Minute-Demo.md) adds deeper action and support flows.
+
+The modernization story offers choice across Copilot, SharePoint, Teams and Outlook, with connected enterprise sources keeping information current. The sample shares UX and synthetic records across its shipped adapters; Outlook, live backend connections and cross-host transaction synchronization remain integration goals.
 
 ## Scoped routing checks
 

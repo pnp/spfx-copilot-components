@@ -1,6 +1,8 @@
-# Five minutes: follow one intent into the shipped package
+# Five minutes: one employee intent, one reusable experience
 
-**Audience:** SPFx and M365 engineers. Start in the sample directory with the [local studio](README.md#review-it-locally) and current [release evidence](assets/release-evidence.json). Reset; use the rehearsal lead and the fixed commercial cut from the [keynote](Employee-Hub-3-Minute-Demo.md).
+**Audience:** SPFx and M365 engineers. **Employee value:** a request for time off, a meeting room or sales insight should resolve to the right UX, without asking the employee to choose a portal first. Follow the sales question from the [five-minute business keynote](Employee-Hub-5-Minute-Business-Demo.md) into its implementation, then contrast two personal-service intents.
+
+Start in the sample directory with the [local studio](README.md#review-it-locally) and current [release evidence](assets/release-evidence.json). Reset; use the rehearsal lead and the keynote's fixed commercial cut. In an authorized host, ask the prompts; in the studio, choose entries manually. Keep the keynote's visual staging: focused inline content first, a wider workspace only when useful.
 
 | Time | Show | Verify |
 |---|---|---|
@@ -10,4 +12,6 @@
 | 3:00-4:00 | Open the [package audit](release/host-package-audit.json) and [compiled-entry evidence](review/evidence/compiled-host.json). Show the four full-page declarations, five Teams component IDs, one embedded agent and [hand-authored Cowork manifest](employee-hub-plugin/manifest.json). | 30 single-tool entries and 34 web-part exports. Cowork dynamically resolves the same solution; neither its ZIP nor a Teams workspace includes a duplicate tool catalog. |
 | 4:00-5:00 | Ask **“How much annual leave is available?”** → `CheckLeaveBalance` (#14, `leaveType=annual`); switch year. **“How do I reconnect my second screen?”** → `FindTroubleshootingGuide` (#21); advance a step. Open the [host-frame regressions](scripts/host-frame.test.cjs) and compare with the [install gates](docs/pilot-install.md). | The safe context changes to the visible year or step without sharing the balance or any note. A zero-error compiled harness is not a signed-in routing trace. |
 
-**Fallback and checklist:** run `npm run review:candidate` before the meeting; match the `.sppkg` fingerprint, reset the overlay, and keep the [local walkthrough](review/evidence/commercial-rehearsal.webm) available. If model routing or a host fails, record the prompt and outcome, switch to the named local renderer and say what the fallback does not test.
+**Architecture close:** the adapters reuse the experience and source-shaped models rather than maintaining separate portal implementations. Production connectors and authorization would make the shared information current across entry points. The sample does not implement live cross-host transaction synchronization or an Outlook host; Outlook belongs to the modernization vision.
+
+**Fallback and checklist:** run `npm run review:candidate` before the meeting; match the `.sppkg` fingerprint, reset the overlay, and keep the [commercial-segment walkthrough](review/evidence/commercial-rehearsal.webm) available. If model routing or a host fails, record the prompt and outcome, switch to the named local renderer and say what the fallback does not test.

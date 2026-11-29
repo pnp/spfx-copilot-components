@@ -1,6 +1,16 @@
 # Designer and SLT rehearsal guide
 
-Read [the four landings](../review/evidence/workspace-contact.png) beside [the phone captures](../review/evidence/workspace-phone.png). Use the working [gallery](../review/evidence/inline-gallery.html), not just the contact sheets. The studio renders the actual React bodies; it does not reproduce Teams, SharePoint or Copilot chrome. Use the fixed clock in the [three-minute script](../Employee-Hub-3-Minute-Demo.md) to compare known figures; repeat a separate run at the current date to check real cut and local-time behavior.
+Read [the four landings](../review/evidence/workspace-contact.png) beside [the phone captures](../review/evidence/workspace-phone.png). Use the working [gallery](../review/evidence/inline-gallery.html), not just the contact sheets. The studio renders the actual React bodies; it does not reproduce Teams, SharePoint or Copilot chrome. Use the fixed clock in the [five-minute business script](../Employee-Hub-5-Minute-Business-Demo.md) to compare known figures; repeat a separate run at the current date to check dated reporting cuts and local-time behavior.
+
+## Stage the employee story
+
+Open with the employee's needs: time away, a room for the team and sales insight for a review. Keep Copilot primary: one request brings one purposeful component into the conversation. Do not begin with a tour of portal navigation or a list of tool names.
+
+Use light theme, a 760 px inline canvas and 1280 px expansion for the timed keynote. Let the clean hierarchy and whitespace work: pause on the leave entitlement and pending request, the room requirements and receipt, and the market map and selected lead ribbon. Explain why each view helps the employee understand or act; save implementation vocabulary for the technical script.
+
+The connected-intranet story gives employees a choice of Copilot, SharePoint, Teams and Outlook, with shared enterprise sources keeping information current. Demonstrate only the shipped or authorized surfaces. Narrate Outlook as the wider vision; never fabricate Outlook chrome or show a session-local confirmation as a synchronized enterprise transaction. Rehearse the five timed beats from reset and keep the existing recording as a commercial-segment fallback, not a recording of the full keynote.
+
+## Visual and interaction acceptance
 
 | Surface | Acceptance cue | Reject when |
 |---|---|---|
