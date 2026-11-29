@@ -3,7 +3,7 @@
   "solution": {
     "name": "ms-employee-hub-client-side-solution",
     "id": "b847948b-8a9b-4483-b335-a6343eeb1760",
-    "version": "1.0.0.2",
+    "version": "1.0.0.5",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "developer": {

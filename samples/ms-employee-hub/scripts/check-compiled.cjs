@@ -13,6 +13,158 @@ const unique = (list, key) => assert.equal(new Set(list.map(key)).size, list.len
 const stamp = '2026-11-27T09:00:00Z';
 const sessionOutput = path.resolve('review/evidence/compiled-host.json');
 
+async function checkFullscreenResize(frame) {
+  const start=await frame.evaluate(()=>{
+    hub.cap=280;frameElement.style.height=hub.cap+'px';
+    hub.active.requestDisplayModeAsync=async mode=>{
+      hub.active.hostContext={...hub.active.hostContext,displayMode:mode};
+      hub.active.render();return {mode};
+    };
+    return hub.sizes.length;
+  });
+  await frame.getByRole('button',{name:/^Expand /}).evaluate(async button=>{
+    button.click();
+    for(const w of [440,560,680,800,900]){
+      frameElement.style.width=w+'px';
+      await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    }
+  });
+  await frame.locator('main[data-hub-mode="full"][data-route="company/news"]').waitFor();
+  await frame.waitForFunction(()=>hub.sizes.at(-1)[0]===900);
+  const transition=await frame.evaluate(n=>hub.sizes.slice(n),start);
+  const scrollbars=await frame.evaluate(async height=>{
+    const start=hub.sizes.length,widths=new Set(),overflow=new Set();
+    for(let i=0;i<20;i++){
+      frameElement.style.height=(i%2?height+100:hub.cap)+'px';
+      hub.active.hostContext={...hub.active.hostContext,containerDimensions:{width:900,maxHeight:height+100+i}};
+      hub.active.render();
+      await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+      widths.add(document.querySelector('[data-hub-theme]').getBoundingClientRect().width);
+      overflow.add(document.documentElement.scrollHeight>innerHeight);
+    }
+    await new Promise(r=>setTimeout(r,200));
+    return {extraRequests:hub.sizes.length-start,contentWidths:[...widths],overflow:[...overflow].sort()};
+  },transition.at(-1)[1]);
+  assert.deepEqual({widths:transition.map(([w])=>w),...scrollbars},{widths:[900],extraRequests:0,contentWidths:[883],overflow:[false,true]},'Expand should negotiate only the settled size; changing scrollbar visibility must not change the layout width');
+
+  await frame.evaluate(()=>{hub.active.hostContext={...hub.active.hostContext,containerDimensions:undefined};hub.active.render();});
+  await frame.getByRole('button',{name:'Microsoft: Go to Home',exact:true}).click();
+  await frame.locator('main[data-route="company/home"]').waitFor();
+  await frame.waitForFunction(h=>hub.sizes.at(-1)[1]>h,transition[0][1]);
+  const homeHeight=await frame.evaluate(()=>hub.sizes.at(-1)[1]);
+  await frame.getByRole('button',{name:'Back',exact:true}).click();
+  await frame.locator('main[data-route="company/news"]').waitFor();
+  await frame.waitForFunction(h=>hub.sizes.at(-1)[1]===h,transition[0][1]);
+  await frame.evaluate(()=>{
+    hub.active.hostContext={...hub.active.hostContext,containerDimensions:{maxHeight:280}};
+    hub.active.render();
+  });
+  await frame.waitForFunction(()=>hub.sizes.at(-1)[1]===280);
+  const cappedHeight=await frame.evaluate(()=>hub.sizes.at(-1)[1]);
+  const beforeFixed=await frame.evaluate(()=>{
+    frameElement.style.height='280px';
+    hub.active.hostContext={...hub.active.hostContext,containerDimensions:{width:900,height:280}};
+    hub.active.render();return hub.sizes.length;
+  });
+  await frame.getByRole('navigation',{name:'Workspaces'}).getByRole('button',{name:'HRWeb'}).click();
+  await frame.locator('main[data-route="hr/home"] [data-layout]').waitFor();
+  await frame.evaluate(()=>new Promise(r=>setTimeout(r,200)));
+  const fixed=await frame.evaluate(n=>{scrollTo(0,100);return {requests:hub.sizes.length-n,canScroll:scrollY>0};},beforeFixed);
+  assert.deepEqual(fixed,{requests:0,canScroll:true},'A fixed full-screen viewport must scroll, not negotiate content height with the host');
+  await frame.evaluate(()=>{
+    hub.active.hostContext={...hub.active.hostContext,displayMode:'inline',containerDimensions:undefined};
+    frameElement.style.width='390px';hub.active.render();
+  });
+  await frame.waitForFunction(()=>hub.sizes.at(-1)[0]===390&&document.querySelector('main').dataset.hubMode==='inline');
+  const beforeFixedExpand=await frame.evaluate(()=>{
+    hub.active.requestDisplayModeAsync=async mode=>{
+      frameElement.style.cssText='display:block;width:900px;height:280px;border:0';
+      hub.active.hostContext={...hub.active.hostContext,displayMode:mode,containerDimensions:{height:280}};
+      hub.active.render();return {mode};
+    };
+    return hub.sizes.length;
+  });
+  await frame.getByRole('button',{name:/^Expand /}).click();
+  await frame.locator('main[data-hub-mode="full"][data-route="hr/home"] [data-layout]').waitFor();
+  await frame.evaluate(()=>new Promise(r=>setTimeout(r,200)));
+  const fixedExpandRequests=await frame.evaluate(n=>hub.sizes.length-n,beforeFixedExpand);
+  assert.equal(fixedExpandRequests,0,'Entering a host-fixed viewport must not issue even an initial resize');
+  return {expandWidths:transition.map(([w])=>w),scrollbarTransitions:20,...scrollbars,detailHeight:transition[0][1],homeHeight,cappedHeight,fixed,inlineWidthAfterCollapse:390,fixedExpandRequests};
+}
+
+async function checkInlineResize(page,base,file,exportName) {
+  const iframe=await page.evaluateHandle(url=>{
+    const el=document.createElement('iframe');el.name='sizing';el.src=url;
+    el.style.cssText='display:block;width:390px;height:160px;border:0';document.body.appendChild(el);return el;
+  },base);
+  try {
+    const frame=await iframe.asElement().contentFrame();
+    await frame.waitForFunction(()=>window.hub?.start);
+    await frame.addStyleTag({content:'html,body{margin:0}::-webkit-scrollbar{width:17px}'});
+    await frame.addScriptTag({url:base+'/ClientSideAssets/'+file});
+    await page.route('**/ClientSideAssets/chunk.hub-company_*.js',async route=>{
+      await new Promise(resolve=>setTimeout(resolve,300));await route.fallback();
+    },{times:1});
+    await frame.evaluate(({file,exportName})=>{
+      hub.sizes=[];hub.loadingSizes=[];hub.cap=160;
+      hub.onSize=async(w,h)=>{
+        hub.sizes.push([w,h]);
+        if(!document.querySelector('[data-layout]'))hub.loadingSizes.push(h);
+        if(hub.sizes.length>40)throw Error('Inline resize feedback loop');
+        frameElement.style.width=w+'px';frameElement.style.height=Math.min(h,hub.cap)+'px';
+        dispatchEvent(new Event('resize'));return true;
+      };
+      hub.start({file,exportName,properties:{},mode:'inline'});
+    },{file,exportName});
+    const stories=frame.getByRole('list',{name:'Published stories'});
+    await stories.waitFor();
+    const ticks=n=>frame.evaluate(async n=>{while(n-->0)await new Promise(r=>requestAnimationFrame(r));},n);
+    await ticks(8);
+    await frame.waitForFunction(()=>hub.sizes.at(-1)?.[1]>=document.querySelector('[data-hub-theme]').getBoundingClientRect().height);
+    const read=()=>frame.evaluate(()=>({calls:hub.sizes.length,width:innerWidth,height:hub.sizes.at(-1)[1],contentWidth:document.querySelector('[data-hub-theme]').getBoundingClientRect().width}));
+    const initial=await read();
+    assert.equal(initial.width,390);assert(initial.contentWidth<390,'Exercise a classic scrollbar gutter, not just overlay scrollbars');
+    assert(initial.calls>0&&initial.calls<8,'Initial mount must settle with bounded requests');
+    assert(await frame.evaluate(()=>{scrollTo(0,100);return scrollY>0;}),'A capped card must remain scrollable');
+    await frame.evaluate(async tall=>{
+      for(let i=0;i<20;i++){
+        frameElement.style.height=(i%2?tall+30:160)+'px';
+        await new Promise(r=>requestAnimationFrame(r));
+      }
+      hub.cap=3000;
+    },initial.height);
+    await ticks(4);
+    const afterScrollbars=await read();
+    assert.deepEqual(afterScrollbars,initial,'Scrollbar appearance/disappearance must neither reflow content nor trigger a new size request');
+    await stories.getByRole('button',{expanded:false}).first().evaluate(async button=>{
+      button.click();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));button.click();
+    });
+    await frame.waitForFunction(n=>hub.sizes.length>n,initial.calls);
+    const rapidToggleHeights=await frame.evaluate(n=>hub.sizes.slice(n).map(([,h])=>h),initial.calls);
+    assert.deepEqual(rapidToggleHeights,[initial.height],'A quickly reversed disclosure should not resize the host to its intermediate height');
+    await stories.getByRole('button',{expanded:false}).first().click();
+    await frame.waitForFunction(h=>hub.sizes.at(-1)[1]>h,initial.height);
+    const open=await read();assert(open.height>initial.height);assert(open.calls>initial.calls);
+    await stories.getByRole('button',{expanded:true}).first().click();
+    await frame.waitForFunction(h=>hub.sizes.at(-1)[1]===h,initial.height);
+    const closed=await read();assert.equal(closed.height,initial.height);assert(closed.calls>open.calls);
+    await iframe.evaluate(async el=>{
+      for(const width of [380,370,360,350,340]){
+        el.style.width=width+'px';
+        await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+      }
+    });
+    await frame.waitForFunction(()=>hub.sizes.at(-1)[0]===340);
+    const final=await read();assert.equal(final.width,340);assert(final.calls>closed.calls);
+    assert.equal(await frame.evaluate(()=>hub.sizes.at(-1)[0]),340);await ticks(12);assert.deepEqual(await read(),final);
+    assert.equal(await frame.getByRole('button',{name:'Retry sizing'}).count(),0);
+    const flicker=await frame.evaluate(start=>({loadingHeights:hub.loadingSizes,dragWidths:hub.sizes.slice(start).map(([w])=>w)}),closed.calls);
+    assert.deepEqual(flicker,{loadingHeights:[],dragWidths:[340]},'Do not shrink to a temporary loader or echo intermediate drag widths');
+    const fullscreen=await checkFullscreenResize(frame);
+    return {entry:2,width:initial.width,contentWidth:initial.contentWidth,scrollbarTransitions:20,requestsDuringTransitions:afterScrollbars.calls-initial.calls,closedHeight:initial.height,expandedHeight:open.height,finalWidth:final.width,rapidToggleHeights,...flicker,fullscreen};
+  } finally {await iframe.evaluate(el=>el.remove());}
+}
+
 (async () => {
   const {toolDescription}=await import('./routing.mjs');
   const {reviewBrowserPath}=await import('./review.mjs');
@@ -66,13 +218,14 @@ const sessionOutput = path.resolve('review/evidence/compiled-host.json');
       Object.assign(obj,{properties,instanceId,domElement:el,hostContext:{theme:'light',displayMode:mode==='full'?'fullscreen':'inline',availableDisplayModes:['inline','fullscreen']},
         context:{pageContext:{user:{displayName:'Test colleague',loginName:'fixture-a'}},instanceId,domElement:el,copilotBridge:{
           updateModelContextAsync:async arg=>hub.snapshots.push(arg),sendFollowUpMessageAsync:async arg=>{hub.messages.push(arg);return {isError:false}}}},
-        requestSizeChangeAsync:async()=>true,requestDisplayModeAsync:async()=>({mode:'fullscreen'})});
+        requestSizeChangeAsync:(w,h)=>hub.onSize?hub.onSize(w,h):Promise.resolve(true),requestDisplayModeAsync:async()=>({mode:'fullscreen'})});
       hub.active=obj;obj.render();return {entry:obj.entry,landing:obj.landing};
     };
   </script>`;
   const rb=fs.readFileSync('node_modules/react/umd/react.production.min.js'), db=fs.readFileSync('node_modules/react-dom/umd/react-dom.production.min.js');
   const base='http://localhost:41335', errors=[], visited=[], snapshots=[], unknownReferences=[], stateProbes=[];
-  const browser=await chromium.launch({executablePath:await reviewBrowserPath(),headless:true});
+  let resizeProbe;
+  const browser=await chromium.launch({executablePath:await reviewBrowserPath(),headless:true,ignoreDefaultArgs:['--hide-scrollbars']});
   try{
     const page=await browser.newPage({viewport:{width:1024,height:900},reducedMotion:'reduce'});page.setDefaultTimeout(7500);
     page.on('pageerror',e=>errors.push(String(e)));
@@ -103,15 +256,29 @@ const sessionOutput = path.resolve('review/evidence/compiled-host.json');
           await page.evaluate(()=>new Promise(res=>requestAnimationFrame(()=>requestAnimationFrame(res))));
           const result=await page.evaluate(()=>({mains:document.querySelectorAll('main').length, route:document.querySelector('main').dataset.route,layout:document.querySelector('main [data-layout]')?.dataset.layout,
             headings:[...document.querySelectorAll('main h1,main h2,main h3')].filter(e=>e.checkVisibility()).map(e=>e.innerText).slice(0,3),
-            last:hub.snapshots.at(-1)?.structuredContent, passiveMessages:hub.messages.length, switcher:!!document.querySelector('nav[aria-label="Workspaces"]')}));
+            last:hub.snapshots.at(-1)?.structuredContent, passiveMessages:hub.messages.length, tabs:[...document.querySelectorAll('nav[aria-label="Workspaces"] button')].map(e=>e.textContent),
+            activeTab:document.querySelector('nav[aria-label="Workspaces"] [aria-current="page"]')?.textContent}));
           assert.equal(result.mains,1);assert.equal(result.passiveMessages,0);assert(result.headings.length);
           if(isC){assert.equal(result.last?.tool,c.tool,`${m.alias} reported ${result.last?.tool}`);assert.equal(result.last.route,route);assert(!['denied','unavailable','receipt'].includes(result.last.stage),`${m.alias}: ${result.last.stage}`);}
-          else{assert.equal(result.last,undefined);if(c.id===30)assert.equal(result.switcher,!fix);}
-          visited.push({kind,id:c.id,alias:m.alias,guid:m.id,mode,route:result.route,parameters:Object.keys(properties).length>0,headings:result.headings,layout:result.layout});
+          else assert.equal(result.last,undefined);
+          if(mode==='full'&&!fix){
+            const labels={company:'Home',hr:'HRWeb',tech:'TechWeb',business:'Business'};
+            assert.deepEqual(result.tabs,Object.values(labels));assert.equal(result.activeTab,labels[c.id===29?'company':route.split('/')[0]],`${m.alias} selected the wrong workspace`);
+          }else if(fix||c.id!==30)assert.deepEqual(result.tabs,[]);
+          visited.push({kind,id:c.id,alias:m.alias,guid:m.id,mode,route:result.route,primaryTab:result.activeTab,parameters:Object.keys(properties).length>0,headings:result.headings,layout:result.layout});
         };
         if(isC) {await check({},'inline');await check(inputs,'inline');await check(inputs,'full');}
         else await check(c.id===30?{}:inputs,c.id===30?'full':'inline');
+        if(!isC && c.id===30 && (!fix || fix==='tech')){
+          const nav=page.getByRole('navigation',{name:'Workspaces',exact:true});
+          if(!fix)await nav.getByRole('button',{name:'TechWeb',exact:true}).click();
+          await page.getByRole('button',{name:'Get IT help',exact:true}).click();await page.getByLabel('What happened?').waitFor();
+          if(fix)assert.equal(await nav.count(),0);else assert.equal(await nav.locator('[aria-current="page"]').innerText(),'TechWeb');
+          await page.getByRole('button',{name:fix?'Microsoft: Go to TechWeb home':'Microsoft: Go to Home',exact:true}).click();
+          await page.locator(`main[data-route="${fix||'company'}/home"]`).waitFor();
+        }
         if(isC&&c.id===2){
+          resizeProbe=await checkInlineResize(page,base,file,m.loaderConfig.exportName);
           const instance=await page.evaluate(()=>hub.active.instanceId);
           await page.getByRole('button',{name:'Save for later',exact:true}).click();
           await page.getByRole('button',{name:'Remove bookmark',exact:true}).waitFor();
@@ -163,7 +330,8 @@ const sessionOutput = path.resolve('review/evidence/compiled-host.json');
     }
     assert.deepEqual(errors,[]);
   }finally{await browser.close();}
-  const summary={sha256:hash(bytes),bytes:bytes.length,simulation:'Packaged JS with local synthetic SPFx/bridge callbacks; no authenticated host or model',uniqueComponents:new Set(visited.map(x=>x.guid)).size,completed:visited.length,semanticProbes:snapshots,stateProbes,unknownReferences,errors,visited};
+  assert(resizeProbe);
+  const summary={sha256:hash(bytes),bytes:bytes.length,simulation:'Packaged JS with local synthetic SPFx/bridge callbacks; no authenticated host or model',uniqueComponents:new Set(visited.map(x=>x.guid)).size,completed:visited.length,semanticProbes:snapshots,stateProbes,resizeProbe,unknownReferences,errors,visited};
   assert.equal(summary.uniqueComponents,64);assert.equal(unknownReferences.length,22);
   fs.writeFileSync(sessionOutput,JSON.stringify(summary,null,2)+'\n');console.log(`Proved ${summary.uniqueComponents} compiled exports in ${visited.length} activations, ${unknownReferences.length} unknown records and per-identity isolation.`);
 })().catch(err=>{console.error(err);process.exitCode=1;});

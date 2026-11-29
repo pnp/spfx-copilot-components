@@ -24,7 +24,7 @@ Use the [five-minute business keynote](Employee-Hub-5-Minute-Business-Demo.md) f
 
 **Open a full-size screenshot:** [Microsoft home](review/evidence/screens/company-1280.png) · [HRweb](review/evidence/screens/hr-1280.png) · [TechWeb](review/evidence/screens/tech-1280.png) · [Business](review/evidence/screens/business-1280.png) · [inline lead conversion](review/evidence/screens/task-09-inline-760.png). These same five PNGs are embedded in the locally built `sharepoint\solution\ms-employee-hub.sppkg` as App Catalog screenshots. They are captures of the running local sample with synthetic data, not signed-in host screenshots.
 
-For more views, see [all four phone layouts](review/evidence/workspace-phone.png) and the [30-component inline gallery](review/evidence/inline-gallery.html). No installation is needed to open the PNGs.
+See the same lead conversion task expanded inside **Business** at [desktop](review/evidence/screens/task-09-full-1280.png) and [phone](review/evidence/screens/task-09-full-390.png) widths. The four primary tabs stay visible above the task. For more views, see [all four phone landings](review/evidence/workspace-phone.png) and the [30-component inline gallery](review/evidence/inline-gallery.html). No installation is needed to open the PNGs.
 
 ## Inline components and example prompts
 
@@ -56,7 +56,7 @@ The top-level [teams/employee-hub.zip](teams/employee-hub.zip) is the **embedded
 **Build the local review package:** run `npm run review:candidate` to create `sharepoint\solution\ms-employee-hub.sppkg`. Generated SPFx solutions are not checked into the repository. The [restricted pilot instructions](docs/pilot-install.md) describe how to build a tenant-configured set. Do not install the placeholder distribution in a tenant.
 
 <!-- release-fingerprint -->
-SPFx **1.0.0.2**, 3,180,822 bytes; SHA-256 `051cf8f450d640df4f8b9cb4c0f33fc3e416922aba2121cadab43147cf2664ac`. 30 Copilot tools, 34 web parts, five personal Teams apps and one separate Cowork plug-in. [Package fingerprints and evidence](assets/release-evidence.json).
+SPFx **1.0.0.5**, 3,220,529 bytes; SHA-256 `9693fac07f0cd6f0063f11f37fd58b051ecf2fbae955916ef91eb8cf05f114ca`. 30 Copilot tools, 34 web parts, five personal Teams apps and one separate Cowork plug-in. [Package fingerprints and evidence](assets/release-evidence.json).
 <!-- /release-fingerprint -->
 
 Use **Node 26.13.0** for the recorded setup. From this sample directory:
@@ -105,7 +105,11 @@ Omit `clock` for a current-date rehearsal. Historical pay periods and completed 
 
 **Modernization vision and shipped scope:** connected enterprise sources would keep information and services up to date across the employee's chosen entry points. This sample demonstrates shared UX and synthetic records in Copilot, SharePoint and Teams, with a separate Cowork connector. Outlook is part of the broader story, not a packaged Outlook host; live backend integration and cross-host transaction synchronization are not implemented.
 
-No page embeds experimental Copilot chat. A focused task expands in place; a fresh workspace entry opens its landing. A separate host can reproduce **seeded facts**, not another session's drafts or approvals. The fixture-role model is not a security boundary for real data: never put production data in a client bundle.
+**Expand in Copilot** keeps the current page and selection or draft, with its workspace active in the **Home · HRWeb · TechWeb · Business** navigation. For example, expanding a selected lead flow opens it under Business, not on the Business landing. Select the active tab to visit its landing, or the Microsoft logo to return to Home. The all-up Teams app uses the same navigation; fixed apps stay in their own workspace. Leaving an edited draft asks before discarding it.
+
+Inline cards remain scrollable when the host limits their height. A card does not ask the host to shrink to a temporary loading message that already fits. While you resize the pane or expand into full screen, the content reflows immediately and reports its size after the layout settles. Both Copilot modes keep space for the scrollbar. If Copilot specifies a fixed full-screen height, the page scrolls within it without requesting another size; a maximum height limits the request without cutting off content. The local studio also reserves scrollbar space so opening a detail does not shift the card sideways.
+
+No page embeds experimental Copilot chat. A separate host can reproduce **seeded facts**, not another session's drafts or approvals. The fixture-role model is not a security boundary for real data: never put production data in a client bundle.
 
 **App and picker artwork:** [See all 41 identities](review/evidence/identity-sheet.png). The Copilot agent, five Teams apps and Cowork use distinct 192 px color and 32 px white-on-transparent marks. Each of the 34 web-part manifests embeds its own picker SVG. The shared folded corner and workspace colors connect the family; the glyph identifies the task. Glyphs come from [Microsoft Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), under the [MIT license](https://github.com/microsoft/fluentui-system-icons/blob/main/LICENSE). To change artwork, edit `scripts/identity-art.mjs`, run `npm run generate:icons` and `node scripts/configure-hosts.mjs --all`, then build. Normal packaging uses the saved PNGs and requires no browser.
 
@@ -131,7 +135,7 @@ npm run review:candidate
 
 [Five-minute business keynote](Employee-Hub-5-Minute-Business-Demo.md) · [Ten-minute employee journey](Employee-Hub-10-Minute-Demo.md) · [Five-minute developer walkthrough](Employee-Hub-5-Minute-Tech-Demo.md) · [30-tool prompt and collision matrix](Employee-Hub-Demo-Prompts.md) · [Designer and rehearsal guide](docs/designer-rehearsal.md) · [Pilot setup, signed-in acceptance and rollback](docs/pilot-install.md).
 
-**Sample history:** Contoso is the sample developer. SPFx solution `1.0.0.0` was the local UX baseline; `1.0.0.1` added input/session continuity fixes and target-configured packaging. `1.0.0.2` adds the five App Catalog screenshots and keeps Teams authoring files outside the solution package. The 2026-11-29 documentation updates simplify the introduction, center the story on employee value and expand the business keynote to five minutes; package versions and media are unchanged. `npm run review:candidate` captures the current UI before building and verifies that the packaged screenshots match the linked PNGs. The [gallery manifest](assets/sample.json) identifies the sample's PnP source and download destinations. `source: pnp` classifies the gallery entry; it does not change the Contoso solution or app publisher.
+**Sample history:** Contoso is the sample developer. SPFx solution `1.0.0.0` was the local UX baseline; `1.0.0.1` added input/session continuity fixes and target-configured packaging. `1.0.0.2` added the five App Catalog screenshots and kept Teams authoring files outside the solution package. The 2026-11-29 documentation revision centered the story on employee value and expanded the business keynote to five minutes. `1.0.0.3` added contextual full-screen navigation and controlled scrollbar resize feedback. `1.0.0.4` reduced inline jumps during loading and pane resizing. `1.0.0.5` fixes repeated resize requests on entering Copilot full screen and respects host-supplied height limits. `npm run review:candidate` captures the current UI before building and verifies that the packaged screenshots match the linked PNGs. The [gallery manifest](assets/sample.json) identifies the sample's PnP source and download destinations. `source: pnp` classifies the gallery entry; it does not change the Contoso solution or app publisher.
 
 ## Implementation map
 

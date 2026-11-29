@@ -1,6 +1,6 @@
 {
-  "sha256": "051cf8f450d640df4f8b9cb4c0f33fc3e416922aba2121cadab43147cf2664ac",
-  "bytes": 3180822,
+  "sha256": "9693fac07f0cd6f0063f11f37fd58b051ecf2fbae955916ef91eb8cf05f114ca",
+  "bytes": 3220529,
   "simulation": "Packaged JS with local synthetic SPFx/bridge callbacks; no authenticated host or model",
   "uniqueComponents": 64,
   "completed": 130,
@@ -27,6 +27,46 @@
       "isolatedOnIdentityChange": true
     }
   ],
+  "resizeProbe": {
+    "entry": 2,
+    "width": 390,
+    "contentWidth": 373,
+    "scrollbarTransitions": 20,
+    "requestsDuringTransitions": 0,
+    "closedHeight": 566,
+    "expandedHeight": 848,
+    "finalWidth": 340,
+    "rapidToggleHeights": [
+      566
+    ],
+    "loadingHeights": [],
+    "dragWidths": [
+      340
+    ],
+    "fullscreen": {
+      "expandWidths": [
+        900
+      ],
+      "scrollbarTransitions": 20,
+      "extraRequests": 0,
+      "contentWidths": [
+        883
+      ],
+      "overflow": [
+        false,
+        true
+      ],
+      "detailHeight": 720,
+      "homeHeight": 2923,
+      "cappedHeight": 280,
+      "fixed": {
+        "requests": 0,
+        "canScroll": true
+      },
+      "inlineWidthAfterCollapse": 390,
+      "fixedExpandRequests": 0
+    }
+  },
   "unknownReferences": [
     {
       "id": 21,
@@ -34,13 +74,13 @@
       "stage": "unavailable"
     },
     {
-      "id": 24,
-      "key": "itemId",
+      "id": 5,
+      "key": "resourceId",
       "stage": "unavailable"
     },
     {
-      "id": 5,
-      "key": "resourceId",
+      "id": 24,
+      "key": "itemId",
       "stage": "unavailable"
     },
     {
@@ -54,14 +94,14 @@
       "stage": "unavailable"
     },
     {
-      "id": 10,
-      "key": "courseId",
-      "stage": "unavailable"
-    },
-    {
       "id": 22,
       "key": "deviceId",
       "stage": "draft"
+    },
+    {
+      "id": 10,
+      "key": "courseId",
+      "stage": "unavailable"
     },
     {
       "id": 20,
@@ -79,13 +119,13 @@
       "stage": "denied"
     },
     {
-      "id": 13,
-      "key": "awardId",
+      "id": 3,
+      "key": "marketId",
       "stage": "unavailable"
     },
     {
-      "id": 3,
-      "key": "marketId",
+      "id": 13,
+      "key": "awardId",
       "stage": "unavailable"
     },
     {
@@ -143,6 +183,50 @@
   "visited": [
     {
       "kind": "CopilotComponent",
+      "id": 12,
+      "alias": "ViewMyPayslipCopilotComponent",
+      "guid": "057c1ccb-7e53-4fae-99ae-58baf34a146c",
+      "mode": "inline",
+      "route": "hr/pay-statements",
+      "parameters": false,
+      "headings": [
+        "Your pay statement.",
+        "Oct 1 – Oct 31, 2026"
+      ],
+      "layout": "hr-pay-statements-inline-information"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 12,
+      "alias": "ViewMyPayslipCopilotComponent",
+      "guid": "057c1ccb-7e53-4fae-99ae-58baf34a146c",
+      "mode": "inline",
+      "route": "hr/pay-statements",
+      "parameters": true,
+      "headings": [
+        "Your pay statement.",
+        "Oct 1 – Oct 31, 2026"
+      ],
+      "layout": "hr-pay-statements-inline-information"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 12,
+      "alias": "ViewMyPayslipCopilotComponent",
+      "guid": "057c1ccb-7e53-4fae-99ae-58baf34a146c",
+      "mode": "full",
+      "route": "hr/pay-statements",
+      "primaryTab": "HRWeb",
+      "parameters": true,
+      "headings": [
+        "Your pay statement.",
+        "Oct 1 – Oct 31, 2026",
+        "Earnings & deductions"
+      ],
+      "layout": "hr-pay-statements-full-information"
+    },
+    {
+      "kind": "CopilotComponent",
       "id": 21,
       "alias": "FindTroubleshootingGuideCopilotComponent",
       "guid": "1170607c-8322-42c8-8d51-5227fa18defe",
@@ -176,6 +260,7 @@
       "guid": "1170607c-8322-42c8-8d51-5227fa18defe",
       "mode": "full",
       "route": "tech/guides",
+      "primaryTab": "TechWeb",
       "parameters": true,
       "headings": [
         "Reconnect a second screen",
@@ -200,46 +285,43 @@
     },
     {
       "kind": "CopilotComponent",
-      "id": 12,
-      "alias": "ViewMyPayslipCopilotComponent",
-      "guid": "057c1ccb-7e53-4fae-99ae-58baf34a146c",
+      "id": 5,
+      "alias": "FindPublishedGuidanceCopilotComponent",
+      "guid": "21fbf32e-c837-4060-b6af-cf8819f81f73",
       "mode": "inline",
-      "route": "hr/pay-statements",
+      "route": "company/guidance",
       "parameters": false,
       "headings": [
-        "Your pay statement.",
-        "Oct 1 – Oct 31, 2026"
+        "The field guide"
       ],
-      "layout": "hr-pay-statements-inline-information"
+      "layout": "company-5-inline"
     },
     {
       "kind": "CopilotComponent",
-      "id": 12,
-      "alias": "ViewMyPayslipCopilotComponent",
-      "guid": "057c1ccb-7e53-4fae-99ae-58baf34a146c",
+      "id": 5,
+      "alias": "FindPublishedGuidanceCopilotComponent",
+      "guid": "21fbf32e-c837-4060-b6af-cf8819f81f73",
       "mode": "inline",
-      "route": "hr/pay-statements",
+      "route": "company/guidance",
       "parameters": true,
       "headings": [
-        "Your pay statement.",
-        "Oct 1 – Oct 31, 2026"
+        "The field guide"
       ],
-      "layout": "hr-pay-statements-inline-information"
+      "layout": "company-5-inline"
     },
     {
       "kind": "CopilotComponent",
-      "id": 12,
-      "alias": "ViewMyPayslipCopilotComponent",
-      "guid": "057c1ccb-7e53-4fae-99ae-58baf34a146c",
+      "id": 5,
+      "alias": "FindPublishedGuidanceCopilotComponent",
+      "guid": "21fbf32e-c837-4060-b6af-cf8819f81f73",
       "mode": "full",
-      "route": "hr/pay-statements",
+      "route": "company/guidance",
+      "primaryTab": "Home",
       "parameters": true,
       "headings": [
-        "Your pay statement.",
-        "Oct 1 – Oct 31, 2026",
-        "Earnings & deductions"
+        "The field guide"
       ],
-      "layout": "hr-pay-statements-full-information"
+      "layout": "company-5-full"
     },
     {
       "kind": "CopilotComponent",
@@ -274,51 +356,13 @@
       "guid": "15094742-3c56-4d7c-a7ee-7662e5e099c2",
       "mode": "full",
       "route": "tech/equipment-request",
+      "primaryTab": "TechWeb",
       "parameters": true,
       "headings": [
         "Equip your workspace",
         "Fit for your desk"
       ],
       "layout": "tech-equipment-request-full-draft"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 5,
-      "alias": "FindPublishedGuidanceCopilotComponent",
-      "guid": "21fbf32e-c837-4060-b6af-cf8819f81f73",
-      "mode": "inline",
-      "route": "company/guidance",
-      "parameters": false,
-      "headings": [
-        "The field guide"
-      ],
-      "layout": "company-5-inline"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 5,
-      "alias": "FindPublishedGuidanceCopilotComponent",
-      "guid": "21fbf32e-c837-4060-b6af-cf8819f81f73",
-      "mode": "inline",
-      "route": "company/guidance",
-      "parameters": true,
-      "headings": [
-        "The field guide"
-      ],
-      "layout": "company-5-inline"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 5,
-      "alias": "FindPublishedGuidanceCopilotComponent",
-      "guid": "21fbf32e-c837-4060-b6af-cf8819f81f73",
-      "mode": "full",
-      "route": "company/guidance",
-      "parameters": true,
-      "headings": [
-        "The field guide"
-      ],
-      "layout": "company-5-full"
     },
     {
       "kind": "CopilotComponent",
@@ -354,6 +398,7 @@
       "guid": "25cdcb6c-e3c5-4ce9-a1ef-27ad7bf1c3db",
       "mode": "full",
       "route": "hr/leave-decisions",
+      "primaryTab": "HRWeb",
       "parameters": true,
       "headings": [
         "Review time off.",
@@ -395,6 +440,7 @@
       "guid": "2ed6570c-eb3e-494d-8593-8d779a49ac49",
       "mode": "full",
       "route": "tech/app-access",
+      "primaryTab": "TechWeb",
       "parameters": true,
       "headings": [
         "Request app access",
@@ -404,85 +450,6 @@
     },
     {
       "kind": "CopilotComponent",
-      "id": 10,
-      "alias": "ShowRequiredLearningCopilotComponent",
-      "guid": "36e8b6f7-c3c3-482c-96b5-93455247d9a6",
-      "mode": "inline",
-      "route": "hr/learning",
-      "parameters": false,
-      "headings": [
-        "Your learning path."
-      ],
-      "layout": "hr-learning-inline-information"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 10,
-      "alias": "ShowRequiredLearningCopilotComponent",
-      "guid": "36e8b6f7-c3c3-482c-96b5-93455247d9a6",
-      "mode": "inline",
-      "route": "hr/learning",
-      "parameters": true,
-      "headings": [
-        "Your learning path.",
-        "Before the room fills"
-      ],
-      "layout": "hr-learning-inline-selection"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 10,
-      "alias": "ShowRequiredLearningCopilotComponent",
-      "guid": "36e8b6f7-c3c3-482c-96b5-93455247d9a6",
-      "mode": "full",
-      "route": "hr/learning",
-      "parameters": true,
-      "headings": [
-        "Your learning path.",
-        "Make meetings work for everyone",
-        "Before the room fills"
-      ],
-      "layout": "hr-learning-full-selection"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 8,
-      "alias": "CompareSalesPerformanceCopilotComponent",
-      "guid": "36f1abc9-64e7-452f-8692-1d613621669c",
-      "mode": "inline",
-      "route": "business/scorecard",
-      "parameters": false,
-      "headings": [
-        "Covered regions: 96.6% of phased plan."
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 8,
-      "alias": "CompareSalesPerformanceCopilotComponent",
-      "guid": "36f1abc9-64e7-452f-8692-1d613621669c",
-      "mode": "inline",
-      "route": "business/scorecard",
-      "parameters": true,
-      "headings": [
-        "EMEA: 79.5% of phased plan."
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 8,
-      "alias": "CompareSalesPerformanceCopilotComponent",
-      "guid": "36f1abc9-64e7-452f-8692-1d613621669c",
-      "mode": "full",
-      "route": "business/scorecard",
-      "parameters": true,
-      "headings": [
-        "EMEA: 79.5% of phased plan.",
-        "$7.0m booked."
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
       "id": 22,
       "alias": "SubmitItTicketCopilotComponent",
       "guid": "342d2e9f-b3d8-4170-85bd-9f2c1306ebdc",
@@ -514,6 +481,7 @@
       "guid": "342d2e9f-b3d8-4170-85bd-9f2c1306ebdc",
       "mode": "full",
       "route": "tech/ticket-intake",
+      "primaryTab": "TechWeb",
       "parameters": true,
       "headings": [
         "Report an IT problem",
@@ -556,6 +524,7 @@
       "guid": "365dcf79-ba29-4ae3-8395-8ac74280c58f",
       "mode": "full",
       "route": "hr/time-balance",
+      "primaryTab": "HRWeb",
       "parameters": true,
       "headings": [
         "Your time-away ledger.",
@@ -577,6 +546,87 @@
         "20 days available"
       ],
       "layout": "hr-time-balance-inline-information"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 8,
+      "alias": "CompareSalesPerformanceCopilotComponent",
+      "guid": "36f1abc9-64e7-452f-8692-1d613621669c",
+      "mode": "inline",
+      "route": "business/scorecard",
+      "parameters": false,
+      "headings": [
+        "Covered regions: 96.6% of phased plan."
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 8,
+      "alias": "CompareSalesPerformanceCopilotComponent",
+      "guid": "36f1abc9-64e7-452f-8692-1d613621669c",
+      "mode": "inline",
+      "route": "business/scorecard",
+      "parameters": true,
+      "headings": [
+        "EMEA: 79.5% of phased plan."
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 8,
+      "alias": "CompareSalesPerformanceCopilotComponent",
+      "guid": "36f1abc9-64e7-452f-8692-1d613621669c",
+      "mode": "full",
+      "route": "business/scorecard",
+      "primaryTab": "Business",
+      "parameters": true,
+      "headings": [
+        "EMEA: 79.5% of phased plan.",
+        "$7.0m booked."
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 10,
+      "alias": "ShowRequiredLearningCopilotComponent",
+      "guid": "36e8b6f7-c3c3-482c-96b5-93455247d9a6",
+      "mode": "inline",
+      "route": "hr/learning",
+      "parameters": false,
+      "headings": [
+        "Your learning path."
+      ],
+      "layout": "hr-learning-inline-information"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 10,
+      "alias": "ShowRequiredLearningCopilotComponent",
+      "guid": "36e8b6f7-c3c3-482c-96b5-93455247d9a6",
+      "mode": "inline",
+      "route": "hr/learning",
+      "parameters": true,
+      "headings": [
+        "Your learning path.",
+        "Before the room fills"
+      ],
+      "layout": "hr-learning-inline-selection"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 10,
+      "alias": "ShowRequiredLearningCopilotComponent",
+      "guid": "36e8b6f7-c3c3-482c-96b5-93455247d9a6",
+      "mode": "full",
+      "route": "hr/learning",
+      "primaryTab": "HRWeb",
+      "parameters": true,
+      "headings": [
+        "Your learning path.",
+        "Make meetings work for everyone",
+        "Before the room fills"
+      ],
+      "layout": "hr-learning-full-selection"
     },
     {
       "kind": "CopilotComponent",
@@ -611,6 +661,7 @@
       "guid": "388955ee-6240-4eda-aa71-540e8c54a803",
       "mode": "full",
       "route": "tech/service-health",
+      "primaryTab": "TechWeb",
       "parameters": true,
       "headings": [
         "Guest Wi-Fi in Redmond",
@@ -651,6 +702,7 @@
       "guid": "524a29cf-9ccb-4367-85a3-035080b6c6a6",
       "mode": "full",
       "route": "isolated/explore",
+      "primaryTab": "Home",
       "parameters": true,
       "headings": [
         "What can I ask?"
@@ -659,45 +711,6 @@
     },
     {
       "kind": "CopilotComponent",
-      "id": 11,
-      "alias": "PrepareBenefitsReviewCopilotComponent",
-      "guid": "5b41bc72-8ec7-4a99-815e-0f6c97b2b9b5",
-      "mode": "inline",
-      "route": "hr/benefits",
-      "parameters": false,
-      "headings": [
-        "Plan your benefits review."
-      ],
-      "layout": "hr-benefits-inline-information"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 11,
-      "alias": "PrepareBenefitsReviewCopilotComponent",
-      "guid": "5b41bc72-8ec7-4a99-815e-0f6c97b2b9b5",
-      "mode": "inline",
-      "route": "hr/benefits",
-      "parameters": true,
-      "headings": [
-        "Plan your benefits review."
-      ],
-      "layout": "hr-benefits-inline-information"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 11,
-      "alias": "PrepareBenefitsReviewCopilotComponent",
-      "guid": "5b41bc72-8ec7-4a99-815e-0f6c97b2b9b5",
-      "mode": "full",
-      "route": "hr/benefits",
-      "parameters": true,
-      "headings": [
-        "Plan your benefits review."
-      ],
-      "layout": "hr-benefits-full-information"
-    },
-    {
-      "kind": "CopilotComponent",
       "id": 1,
       "alias": "FindCompanyEventsCopilotComponent",
       "guid": "3e5303d4-729b-4e8d-9993-0c5380e7646b",
@@ -729,6 +742,7 @@
       "guid": "3e5303d4-729b-4e8d-9993-0c5380e7646b",
       "mode": "full",
       "route": "company/events",
+      "primaryTab": "Home",
       "parameters": true,
       "headings": [
         "Upcoming events",
@@ -739,46 +753,43 @@
     },
     {
       "kind": "CopilotComponent",
-      "id": 16,
-      "alias": "CheckTeamCoverageCopilotComponent",
-      "guid": "8bc9f5e8-1d5d-4152-b20f-a79c235adcfc",
+      "id": 11,
+      "alias": "PrepareBenefitsReviewCopilotComponent",
+      "guid": "5b41bc72-8ec7-4a99-815e-0f6c97b2b9b5",
       "mode": "inline",
-      "route": "hr/coverage",
+      "route": "hr/benefits",
       "parameters": false,
       "headings": [
-        "Plan team coverage.",
-        "Cover needed"
+        "Plan your benefits review."
       ],
-      "layout": "hr-coverage-inline-selection"
+      "layout": "hr-benefits-inline-information"
     },
     {
       "kind": "CopilotComponent",
-      "id": 16,
-      "alias": "CheckTeamCoverageCopilotComponent",
-      "guid": "8bc9f5e8-1d5d-4152-b20f-a79c235adcfc",
+      "id": 11,
+      "alias": "PrepareBenefitsReviewCopilotComponent",
+      "guid": "5b41bc72-8ec7-4a99-815e-0f6c97b2b9b5",
       "mode": "inline",
-      "route": "hr/coverage",
+      "route": "hr/benefits",
       "parameters": true,
       "headings": [
-        "Plan team coverage.",
-        "Cover needed"
+        "Plan your benefits review."
       ],
-      "layout": "hr-coverage-inline-selection"
+      "layout": "hr-benefits-inline-information"
     },
     {
       "kind": "CopilotComponent",
-      "id": 16,
-      "alias": "CheckTeamCoverageCopilotComponent",
-      "guid": "8bc9f5e8-1d5d-4152-b20f-a79c235adcfc",
+      "id": 11,
+      "alias": "PrepareBenefitsReviewCopilotComponent",
+      "guid": "5b41bc72-8ec7-4a99-815e-0f6c97b2b9b5",
       "mode": "full",
-      "route": "hr/coverage",
+      "route": "hr/benefits",
+      "primaryTab": "HRWeb",
       "parameters": true,
       "headings": [
-        "Plan team coverage.",
-        "Week of Nov 30, 2026",
-        "Cover needed"
+        "Plan your benefits review."
       ],
-      "layout": "hr-coverage-full-selection"
+      "layout": "hr-benefits-full-information"
     },
     {
       "kind": "CopilotComponent",
@@ -813,6 +824,7 @@
       "guid": "680208b9-7e54-4374-b2f8-b7681d17ffe9",
       "mode": "full",
       "route": "hr/hr-support",
+      "primaryTab": "HRWeb",
       "parameters": true,
       "headings": [
         "Ask HR privately.",
@@ -823,6 +835,90 @@
     },
     {
       "kind": "CopilotComponent",
+      "id": 16,
+      "alias": "CheckTeamCoverageCopilotComponent",
+      "guid": "8bc9f5e8-1d5d-4152-b20f-a79c235adcfc",
+      "mode": "inline",
+      "route": "hr/coverage",
+      "parameters": false,
+      "headings": [
+        "Plan team coverage.",
+        "Cover needed"
+      ],
+      "layout": "hr-coverage-inline-selection"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 16,
+      "alias": "CheckTeamCoverageCopilotComponent",
+      "guid": "8bc9f5e8-1d5d-4152-b20f-a79c235adcfc",
+      "mode": "inline",
+      "route": "hr/coverage",
+      "parameters": true,
+      "headings": [
+        "Plan team coverage.",
+        "Cover needed"
+      ],
+      "layout": "hr-coverage-inline-selection"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 16,
+      "alias": "CheckTeamCoverageCopilotComponent",
+      "guid": "8bc9f5e8-1d5d-4152-b20f-a79c235adcfc",
+      "mode": "full",
+      "route": "hr/coverage",
+      "primaryTab": "HRWeb",
+      "parameters": true,
+      "headings": [
+        "Plan team coverage.",
+        "Week of Nov 30, 2026",
+        "Cover needed"
+      ],
+      "layout": "hr-coverage-full-selection"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 3,
+      "alias": "MapSalesMarketsCopilotComponent",
+      "guid": "84dc7c31-e8c6-47fa-97cf-f34f2e5595b0",
+      "mode": "inline",
+      "route": "business/markets",
+      "parameters": false,
+      "headings": [
+        "Germany is $1.6m below phased plan.",
+        "Germany"
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 3,
+      "alias": "MapSalesMarketsCopilotComponent",
+      "guid": "84dc7c31-e8c6-47fa-97cf-f34f2e5595b0",
+      "mode": "inline",
+      "route": "business/markets",
+      "parameters": true,
+      "headings": [
+        "Germany is $1.6m below phased plan.",
+        "Germany"
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 3,
+      "alias": "MapSalesMarketsCopilotComponent",
+      "guid": "84dc7c31-e8c6-47fa-97cf-f34f2e5595b0",
+      "mode": "full",
+      "route": "business/markets",
+      "primaryTab": "Business",
+      "parameters": true,
+      "headings": [
+        "Germany is $1.6m below phased plan.",
+        "Gap by market"
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
       "id": 13,
       "alias": "ShowMyVestingCopilotComponent",
       "guid": "99201260-9a9d-4f2f-abd5-b3917efa6df7",
@@ -856,6 +952,7 @@
       "guid": "99201260-9a9d-4f2f-abd5-b3917efa6df7",
       "mode": "full",
       "route": "hr/rewards",
+      "primaryTab": "HRWeb",
       "parameters": true,
       "headings": [
         "Your vesting timeline.",
@@ -863,45 +960,6 @@
         "Units & illustration"
       ],
       "layout": "hr-rewards-full-information"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 3,
-      "alias": "MapSalesMarketsCopilotComponent",
-      "guid": "84dc7c31-e8c6-47fa-97cf-f34f2e5595b0",
-      "mode": "inline",
-      "route": "business/markets",
-      "parameters": false,
-      "headings": [
-        "Germany is $1.6m below phased plan.",
-        "Germany"
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 3,
-      "alias": "MapSalesMarketsCopilotComponent",
-      "guid": "84dc7c31-e8c6-47fa-97cf-f34f2e5595b0",
-      "mode": "inline",
-      "route": "business/markets",
-      "parameters": true,
-      "headings": [
-        "Germany is $1.6m below phased plan.",
-        "Germany"
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 3,
-      "alias": "MapSalesMarketsCopilotComponent",
-      "guid": "84dc7c31-e8c6-47fa-97cf-f34f2e5595b0",
-      "mode": "full",
-      "route": "business/markets",
-      "parameters": true,
-      "headings": [
-        "Germany is $1.6m below phased plan.",
-        "Gap by market"
-      ]
     },
     {
       "kind": "CopilotComponent",
@@ -936,6 +994,7 @@
       "guid": "a9f89e52-f7da-4d6d-9c66-6c60a65da68d",
       "mode": "full",
       "route": "company/news",
+      "primaryTab": "Home",
       "parameters": true,
       "headings": [
         "Design stories",
@@ -976,6 +1035,7 @@
       "guid": "bcdcaafa-1147-4673-8bf5-183cd744dfe7",
       "mode": "full",
       "route": "tech/manager-trends",
+      "primaryTab": "TechWeb",
       "parameters": true,
       "headings": [
         "See the friction.\nHelp the flow.",
@@ -1017,6 +1077,7 @@
       "guid": "c0dde3df-c9cf-4f7b-af63-c20344a0f84f",
       "mode": "full",
       "route": "company/room-booking",
+      "primaryTab": "Home",
       "parameters": true,
       "headings": [
         "Find a room",
@@ -1057,6 +1118,7 @@
       "guid": "c386f97a-dac6-41db-b901-8a9befe14b03",
       "mode": "full",
       "route": "tech/equipment-decisions",
+      "primaryTab": "TechWeb",
       "parameters": true,
       "headings": [
         "27-inch studio display",
@@ -1097,6 +1159,7 @@
       "guid": "c98f0a0b-5a5f-4d06-bf4c-dc1e554891c0",
       "mode": "full",
       "route": "tech/devices",
+      "primaryTab": "TechWeb",
       "parameters": true,
       "headings": [
         "Studio laptop 14",
@@ -1137,6 +1200,7 @@
       "guid": "d5c7e051-917b-4862-95cd-bc602204e42c",
       "mode": "full",
       "route": "tech/manager-flow",
+      "primaryTab": "TechWeb",
       "parameters": true,
       "headings": [
         "Trace support flow",
@@ -1147,11 +1211,51 @@
     },
     {
       "kind": "CopilotComponent",
+      "id": 6,
+      "alias": "PrepareGrowthActionCopilotComponent",
+      "guid": "e319ced2-b094-4907-931c-c4a971ea6479",
+      "mode": "inline",
+      "route": "business/actions",
+      "parameters": false,
+      "headings": [
+        "Give the finding an owner."
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 6,
+      "alias": "PrepareGrowthActionCopilotComponent",
+      "guid": "e319ced2-b094-4907-931c-c4a971ea6479",
+      "mode": "inline",
+      "route": "business/actions",
+      "parameters": true,
+      "headings": [
+        "Give the finding an owner."
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 6,
+      "alias": "PrepareGrowthActionCopilotComponent",
+      "guid": "e319ced2-b094-4907-931c-c4a971ea6479",
+      "mode": "full",
+      "route": "business/actions",
+      "primaryTab": "Business",
+      "parameters": true,
+      "headings": [
+        "Give the finding an owner.",
+        "4 Dec 2026",
+        "0 recorded actions"
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
       "id": 30,
       "alias": "OpenEmployeeHubCopilotComponent",
       "guid": "e35ea73d-54a4-4c27-ab9c-9cf0de709615",
       "mode": "inline",
       "route": "company/home",
+      "primaryTab": "Microsoft home",
       "parameters": false,
       "headings": [
         "Microsoft home"
@@ -1164,6 +1268,7 @@
       "guid": "e35ea73d-54a4-4c27-ab9c-9cf0de709615",
       "mode": "inline",
       "route": "tech/home",
+      "primaryTab": "TechWeb",
       "parameters": true,
       "headings": [
         "TechWeb"
@@ -1176,6 +1281,7 @@
       "guid": "e35ea73d-54a4-4c27-ab9c-9cf0de709615",
       "mode": "full",
       "route": "tech/home",
+      "primaryTab": "TechWeb",
       "parameters": true,
       "headings": [
         "More flow.\nLess friction.",
@@ -1191,6 +1297,7 @@
       "guid": "e35ea73d-54a4-4c27-ab9c-9cf0de709615",
       "mode": "full",
       "route": "company/home",
+      "primaryTab": "Home",
       "parameters": true,
       "headings": [
         "A world of\npossibility.\nMade by us.",
@@ -1206,6 +1313,7 @@
       "guid": "e35ea73d-54a4-4c27-ab9c-9cf0de709615",
       "mode": "full",
       "route": "hr/home",
+      "primaryTab": "HRWeb",
       "parameters": true,
       "headings": [
         "Good morning,\nTest colleague.",
@@ -1221,6 +1329,7 @@
       "guid": "e35ea73d-54a4-4c27-ab9c-9cf0de709615",
       "mode": "full",
       "route": "tech/home",
+      "primaryTab": "TechWeb",
       "parameters": true,
       "headings": [
         "More flow.\nLess friction.",
@@ -1236,6 +1345,7 @@
       "guid": "e35ea73d-54a4-4c27-ab9c-9cf0de709615",
       "mode": "full",
       "route": "business/home",
+      "primaryTab": "Business",
       "parameters": true,
       "headings": [
         "Where growth\nneeds attention.",
@@ -1243,44 +1353,6 @@
         "Gap by market"
       ],
       "layout": "business-operating-review"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 6,
-      "alias": "PrepareGrowthActionCopilotComponent",
-      "guid": "e319ced2-b094-4907-931c-c4a971ea6479",
-      "mode": "inline",
-      "route": "business/actions",
-      "parameters": false,
-      "headings": [
-        "Give the finding an owner."
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 6,
-      "alias": "PrepareGrowthActionCopilotComponent",
-      "guid": "e319ced2-b094-4907-931c-c4a971ea6479",
-      "mode": "inline",
-      "route": "business/actions",
-      "parameters": true,
-      "headings": [
-        "Give the finding an owner."
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 6,
-      "alias": "PrepareGrowthActionCopilotComponent",
-      "guid": "e319ced2-b094-4907-931c-c4a971ea6479",
-      "mode": "full",
-      "route": "business/actions",
-      "parameters": true,
-      "headings": [
-        "Give the finding an owner.",
-        "4 Dec 2026",
-        "0 recorded actions"
-      ]
     },
     {
       "kind": "CopilotComponent",
@@ -1315,6 +1387,7 @@
       "guid": "e44acf2c-939d-4797-8d83-51bdcced943d",
       "mode": "full",
       "route": "tech/my-requests",
+      "primaryTab": "TechWeb",
       "parameters": true,
       "headings": [
         "Display flickers after waking",
@@ -1353,11 +1426,50 @@
       "guid": "ec028c80-f8a6-4af6-903e-4a3b2ce9a195",
       "mode": "full",
       "route": "business/leads",
+      "primaryTab": "Business",
       "parameters": true,
       "headings": [
         "8 of 60 partner leads became opportunities.",
         "From intake to outcome",
         "Opportunity yield"
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 7,
+      "alias": "ExplainForecastMovementCopilotComponent",
+      "guid": "feb28b52-11f3-4c6d-b43e-de6307768087",
+      "mode": "inline",
+      "route": "business/forecast",
+      "parameters": false,
+      "headings": [
+        "Germany’s forecast fell to $5.6m."
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 7,
+      "alias": "ExplainForecastMovementCopilotComponent",
+      "guid": "feb28b52-11f3-4c6d-b43e-de6307768087",
+      "mode": "inline",
+      "route": "business/forecast",
+      "parameters": true,
+      "headings": [
+        "Germany’s forecast fell to $5.6m."
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 7,
+      "alias": "ExplainForecastMovementCopilotComponent",
+      "guid": "feb28b52-11f3-4c6d-b43e-de6307768087",
+      "mode": "full",
+      "route": "business/forecast",
+      "primaryTab": "Business",
+      "parameters": true,
+      "headings": [
+        "Germany’s forecast fell to $5.6m.",
+        "Slippage: −$1.0m."
       ]
     },
     {
@@ -1394,6 +1506,7 @@
       "guid": "f7c08ef1-3c94-4c7f-a076-ef369e9e1d47",
       "mode": "full",
       "route": "hr/time-request",
+      "primaryTab": "HRWeb",
       "parameters": true,
       "headings": [
         "Request time off.",
@@ -1401,43 +1514,6 @@
         "Entitlement ledger"
       ],
       "layout": "hr-time-request-full-draft"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 7,
-      "alias": "ExplainForecastMovementCopilotComponent",
-      "guid": "feb28b52-11f3-4c6d-b43e-de6307768087",
-      "mode": "inline",
-      "route": "business/forecast",
-      "parameters": false,
-      "headings": [
-        "Germany’s forecast fell to $5.6m."
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 7,
-      "alias": "ExplainForecastMovementCopilotComponent",
-      "guid": "feb28b52-11f3-4c6d-b43e-de6307768087",
-      "mode": "inline",
-      "route": "business/forecast",
-      "parameters": true,
-      "headings": [
-        "Germany’s forecast fell to $5.6m."
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 7,
-      "alias": "ExplainForecastMovementCopilotComponent",
-      "guid": "feb28b52-11f3-4c6d-b43e-de6307768087",
-      "mode": "full",
-      "route": "business/forecast",
-      "parameters": true,
-      "headings": [
-        "Germany’s forecast fell to $5.6m.",
-        "Slippage: −$1.0m."
-      ]
     },
     {
       "kind": "WebPart",
@@ -1451,6 +1527,19 @@
         "48 received · 33 resolved"
       ],
       "layout": "tech-manager-trends-inline-information"
+    },
+    {
+      "kind": "WebPart",
+      "id": 18,
+      "alias": "HrSupportWebPart",
+      "guid": "0241bf6c-63d6-470b-97ba-239f9a101abf",
+      "mode": "inline",
+      "route": "hr/hr-support",
+      "parameters": true,
+      "headings": [
+        "Ask HR privately."
+      ],
+      "layout": "hr-hr-support-inline-draft"
     },
     {
       "kind": "WebPart",
@@ -1469,19 +1558,6 @@
     },
     {
       "kind": "WebPart",
-      "id": 18,
-      "alias": "HrSupportWebPart",
-      "guid": "0241bf6c-63d6-470b-97ba-239f9a101abf",
-      "mode": "inline",
-      "route": "hr/hr-support",
-      "parameters": true,
-      "headings": [
-        "Ask HR privately."
-      ],
-      "layout": "hr-hr-support-inline-draft"
-    },
-    {
-      "kind": "WebPart",
       "id": 29,
       "alias": "HubCapabilitiesWebPart",
       "guid": "0c4b15da-7547-4d27-83f1-2ee02b0c3bf1",
@@ -1495,28 +1571,17 @@
     },
     {
       "kind": "WebPart",
-      "id": 9,
-      "alias": "LeadConversionFlowWebPart",
-      "guid": "1ea2e51f-7a25-4c4e-87cc-d19a5d3b7a6c",
+      "id": 17,
+      "alias": "LeaveApprovalsWebPart",
+      "guid": "25828882-31e8-4352-8790-4cdc95386c7f",
       "mode": "inline",
-      "route": "business/leads",
+      "route": "hr/leave-decisions",
       "parameters": true,
       "headings": [
-        "8 of 60 partner leads became opportunities."
-      ]
-    },
-    {
-      "kind": "WebPart",
-      "id": 15,
-      "alias": "TimeOffRequestWebPart",
-      "guid": "358af55f-7333-498f-82b4-f9be0882318b",
-      "mode": "inline",
-      "route": "hr/time-request",
-      "parameters": true,
-      "headings": [
-        "Request time off."
+        "Review time off.",
+        "Maya Reed"
       ],
-      "layout": "hr-time-request-inline-draft"
+      "layout": "hr-leave-decisions-inline-draft"
     },
     {
       "kind": "WebPart",
@@ -1535,17 +1600,28 @@
     },
     {
       "kind": "WebPart",
-      "id": 17,
-      "alias": "LeaveApprovalsWebPart",
-      "guid": "25828882-31e8-4352-8790-4cdc95386c7f",
+      "id": 15,
+      "alias": "TimeOffRequestWebPart",
+      "guid": "358af55f-7333-498f-82b4-f9be0882318b",
       "mode": "inline",
-      "route": "hr/leave-decisions",
+      "route": "hr/time-request",
       "parameters": true,
       "headings": [
-        "Review time off.",
-        "Maya Reed"
+        "Request time off."
       ],
-      "layout": "hr-leave-decisions-inline-draft"
+      "layout": "hr-time-request-inline-draft"
+    },
+    {
+      "kind": "WebPart",
+      "id": 9,
+      "alias": "LeadConversionFlowWebPart",
+      "guid": "1ea2e51f-7a25-4c4e-87cc-d19a5d3b7a6c",
+      "mode": "inline",
+      "route": "business/leads",
+      "parameters": true,
+      "headings": [
+        "8 of 60 partner leads became opportunities."
+      ]
     },
     {
       "kind": "WebPart",
@@ -1558,20 +1634,6 @@
       "headings": [
         "Germany’s forecast fell to $5.6m."
       ]
-    },
-    {
-      "kind": "WebPart",
-      "id": 14,
-      "alias": "LeaveBalanceWebPart",
-      "guid": "4e653978-5557-4dcc-b507-56d9d1e46679",
-      "mode": "inline",
-      "route": "hr/time-balance",
-      "parameters": true,
-      "headings": [
-        "Your time-away ledger.",
-        "20 days available"
-      ],
-      "layout": "hr-time-balance-inline-information"
     },
     {
       "kind": "WebPart",
@@ -1613,6 +1675,33 @@
     },
     {
       "kind": "WebPart",
+      "id": 14,
+      "alias": "LeaveBalanceWebPart",
+      "guid": "4e653978-5557-4dcc-b507-56d9d1e46679",
+      "mode": "inline",
+      "route": "hr/time-balance",
+      "parameters": true,
+      "headings": [
+        "Your time-away ledger.",
+        "20 days available"
+      ],
+      "layout": "hr-time-balance-inline-information"
+    },
+    {
+      "kind": "WebPart",
+      "id": 11,
+      "alias": "BenefitsReviewWebPart",
+      "guid": "6c889f8b-6337-41f4-8f69-92db39cc929e",
+      "mode": "inline",
+      "route": "hr/benefits",
+      "parameters": true,
+      "headings": [
+        "Plan your benefits review."
+      ],
+      "layout": "hr-benefits-inline-information"
+    },
+    {
+      "kind": "WebPart",
       "id": 3,
       "alias": "SalesMarketMapWebPart",
       "guid": "6149f9cb-13b4-4f7a-99af-547712ea7cfb",
@@ -1639,19 +1728,6 @@
     },
     {
       "kind": "WebPart",
-      "id": 11,
-      "alias": "BenefitsReviewWebPart",
-      "guid": "6c889f8b-6337-41f4-8f69-92db39cc929e",
-      "mode": "inline",
-      "route": "hr/benefits",
-      "parameters": true,
-      "headings": [
-        "Plan your benefits review."
-      ],
-      "layout": "hr-benefits-inline-information"
-    },
-    {
-      "kind": "WebPart",
       "id": 30,
       "alias": "MicrosoftHomeWorkspaceWebPart",
       "guid": "77aff969-01f4-45b9-bf8a-c6fcd29fc7e1",
@@ -1672,6 +1748,7 @@
       "guid": "7a2e07b7-bdfc-4442-aa61-005171754688",
       "mode": "full",
       "route": "company/home",
+      "primaryTab": "Home",
       "parameters": false,
       "headings": [
         "A world of\npossibility.\nMade by us.",
@@ -1721,20 +1798,6 @@
     },
     {
       "kind": "WebPart",
-      "id": 12,
-      "alias": "MyPayslipWebPart",
-      "guid": "91419b71-f7ed-4633-92c9-77e0a8e15ff4",
-      "mode": "inline",
-      "route": "hr/pay-statements",
-      "parameters": true,
-      "headings": [
-        "Your pay statement.",
-        "Oct 1 – Oct 31, 2026"
-      ],
-      "layout": "hr-pay-statements-inline-information"
-    },
-    {
-      "kind": "WebPart",
       "id": 2,
       "alias": "CompanyNewsWebPart",
       "guid": "94c59136-9bd3-496f-85c3-8a3376dc6b5d",
@@ -1748,16 +1811,17 @@
     },
     {
       "kind": "WebPart",
-      "id": 4,
-      "alias": "RoomBookingWebPart",
-      "guid": "a4f63910-e0f3-41ce-b2b8-c485e245b41d",
+      "id": 12,
+      "alias": "MyPayslipWebPart",
+      "guid": "91419b71-f7ed-4633-92c9-77e0a8e15ff4",
       "mode": "inline",
-      "route": "company/room-booking",
+      "route": "hr/pay-statements",
       "parameters": true,
       "headings": [
-        "Find a room"
+        "Your pay statement.",
+        "Oct 1 – Oct 31, 2026"
       ],
-      "layout": "company-4-inline"
+      "layout": "hr-pay-statements-inline-information"
     },
     {
       "kind": "WebPart",
@@ -1774,15 +1838,16 @@
     },
     {
       "kind": "WebPart",
-      "id": 6,
-      "alias": "GrowthActionPlanWebPart",
-      "guid": "af37118a-522b-421d-9df3-51d8a0ef631b",
+      "id": 4,
+      "alias": "RoomBookingWebPart",
+      "guid": "a4f63910-e0f3-41ce-b2b8-c485e245b41d",
       "mode": "inline",
-      "route": "business/actions",
+      "route": "company/room-booking",
       "parameters": true,
       "headings": [
-        "Give the finding an owner."
-      ]
+        "Find a room"
+      ],
+      "layout": "company-4-inline"
     },
     {
       "kind": "WebPart",
@@ -1796,6 +1861,18 @@
         "Guest Wi-Fi in Redmond"
       ],
       "layout": "tech-service-health-inline-information"
+    },
+    {
+      "kind": "WebPart",
+      "id": 6,
+      "alias": "GrowthActionPlanWebPart",
+      "guid": "af37118a-522b-421d-9df3-51d8a0ef631b",
+      "mode": "inline",
+      "route": "business/actions",
+      "parameters": true,
+      "headings": [
+        "Give the finding an owner."
+      ]
     },
     {
       "kind": "WebPart",
@@ -1855,19 +1932,6 @@
     },
     {
       "kind": "WebPart",
-      "id": 5,
-      "alias": "PolicyGuidanceWebPart",
-      "guid": "fd488af6-3193-4cca-8e47-66e491046b2d",
-      "mode": "inline",
-      "route": "company/guidance",
-      "parameters": true,
-      "headings": [
-        "The field guide"
-      ],
-      "layout": "company-5-inline"
-    },
-    {
-      "kind": "WebPart",
       "id": 13,
       "alias": "MyVestingWebPart",
       "guid": "fb9e0b3b-3076-40e1-bb82-df51baab9ca0",
@@ -1893,6 +1957,19 @@
         "Connect the display directly to the powered dock and select its USB-C input."
       ],
       "layout": "tech-guides-inline-information"
+    },
+    {
+      "kind": "WebPart",
+      "id": 5,
+      "alias": "PolicyGuidanceWebPart",
+      "guid": "fd488af6-3193-4cca-8e47-66e491046b2d",
+      "mode": "inline",
+      "route": "company/guidance",
+      "parameters": true,
+      "headings": [
+        "The field guide"
+      ],
+      "layout": "company-5-inline"
     }
   ]
 }

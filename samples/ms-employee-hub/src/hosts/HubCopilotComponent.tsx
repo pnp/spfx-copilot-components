@@ -23,6 +23,7 @@ export abstract class HubCopilotComponent extends BaseCopilotComponent<Record<st
     this.root.render(<HostFrame key={this.context.pageContext.user?.loginName} entry={this.entry} document={container.ownerDocument}
       prefix={`hub-${this.context.instanceId}-`} parsed={parsed} dark={this.hostContext.theme === 'dark'}
       displayName={this.context.pageContext.user?.displayName || 'Colleague'} mode={this.hostContext.displayMode === 'fullscreen' ? 'full' : 'inline'}
+      viewport={this.hostContext.containerDimensions}
       port={this.port} resize={this.resize} expand={this.hostContext.availableDisplayModes?.some(m => m === 'fullscreen') ? this.expand : undefined} />);
   }
   protected async onTeardown(): Promise<void> { this.release(); }

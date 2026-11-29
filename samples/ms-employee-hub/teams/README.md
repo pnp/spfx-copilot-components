@@ -2,6 +2,8 @@
 
 Choose **Employee Hub** for one app that switches among all four workspaces, or choose a fixed app to open just its named workspace. Each row is a separate Teams app with a stable identity, its own icon pair, and one personal tab. There are no channel, meeting or group-chat tabs. The 29 focused SharePoint web parts are not Teams apps.
 
+The all-up app keeps **Home · HRWeb · TechWeb · Business** at the top of both landing and detail pages. The Microsoft logo returns to Home; selecting a workspace opens its landing. In a fixed app the logo returns to that app's landing, without exposing other workspaces. Changing these screens requires the updated SPFx solution, not a new Teams app identity.
+
 | Teams app / source folder | What opens | App ZIP | App ID and SPFx component ID |
 |---|---|---|---|
 | [Employee Hub](hub/) | All-up hub with workspace switching | [employee-hub-hub.zip](hub/employee-hub-hub.zip) | `7a2e07b7-bdfc-4442-aa61-005171754688` |

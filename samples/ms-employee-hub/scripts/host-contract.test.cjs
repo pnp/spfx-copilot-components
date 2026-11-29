@@ -66,16 +66,42 @@ test('selected support flow and forecast keep their units, populations and priva
   assert.equal(flow.denominator,24);assert.equal(flow.sourceDenominator,8);
   assert.equal(snapshot({entry:27,stage:'denied',evidence:e},'full').structuredContent.evidence,undefined);
 });
-test('size reporter coalesces commits but reports growth, shrink, equal size, rejection/retry and teardown', async () => {
-  const frames = new Map(), measured = []; let tick = 0, failure = 0, accept = true, height = 220, mutate;
+test('host resize echoes settle; content commits still report and a transport failure waits for explicit retry', async () => {
+  const frames = new Map(), timers = new Map(), measured = []; let tick = 0, failure = 0, height = 220, mutate, resize, finish;
   class MO { constructor(cb) { mutate = cb; } observe() {} disconnect() {} }
-  const win = { MutationObserver: MO, requestAnimationFrame: cb => { frames.set(++tick, cb); return tick; }, cancelAnimationFrame: i => frames.delete(i), addEventListener() {}, removeEventListener() {} };
-  const body = {getBoundingClientRect:()=>({width:350,height:height-50}),scrollWidth:350,get scrollHeight(){return height-50;}};
-  const el = { ownerDocument: { defaultView: win }, querySelector() { return body; }, getBoundingClientRect: () => ({ width: 390, height }), scrollWidth: 390, get scrollHeight() { return height; }, addEventListener() {}, removeEventListener() {} };
-  const observer = watchSize(el, async (w, h) => { assert.equal(w,390,'Sending the padded body width back to the host would progressively shrink the frame'); measured.push(h); return accept; }, () => { failure++; });
+  const win = { parent: {}, innerWidth: 390, innerHeight: 160, MutationObserver: MO, requestAnimationFrame: cb => { frames.set(++tick, cb); return tick; }, cancelAnimationFrame: i => frames.delete(i),
+    setTimeout: cb=>{timers.set(++tick,cb);return tick;}, clearTimeout:i=>timers.delete(i), addEventListener(type, cb) { if (type === 'resize') resize = cb; }, removeEventListener() {} };
+  const el = { ownerDocument: { defaultView: win }, querySelector() { return null; }, getBoundingClientRect: () => ({ width: 375, height }), scrollWidth: 410, get scrollHeight() { return height; }, addEventListener() {}, removeEventListener() {} };
+  const observer = watchSize(el, (w, h) => { measured.push([w,h]); return new Promise(resolve=>{finish=resolve;}); }, () => { failure++; });
   const flush = async () => { for (const [n, cb] of [...frames]) { frames.delete(n); cb(); } await Promise.resolve(); };
-  await flush(); height = 330; mutate(); mutate(); await flush(); height = 110; mutate(); await flush(); accept = false; mutate(); await flush(); accept = true; observer.schedule(); await flush(); observer.schedule(); observer.stop(); await flush();
-  assert.deepEqual(measured, [220,330,110,110,110]); assert.equal(failure, 1);
+  const stable = async () => { await flush(); for(const [n,cb] of [...timers]){timers.delete(n);cb();} await flush(); };
+  const settle = async ok => { finish(ok); await Promise.resolve(); await stable(); };
+  const commit = () => mutate([{type:'childList'}]);
+  observer.configure('inline');await stable();
+  for(let i=0;i<20;i++){resize();await flush();}
+  await settle(true);
+  for(let i=0;i<20;i++){resize();await flush();}
+  assert.deepEqual(measured,[[390,220]],'A scrollbar, overflowing child or host height echo must not renegotiate frame width or repeat the request');
+  height=330;commit();commit();await stable();height=150;commit();height=110;commit();await flush();
+  await settle(true);await settle(true);
+  assert.deepEqual(measured,[[390,220],[390,330],[390,110]],'Only the latest intrinsic height should follow a pending request');
+  for(const h of [109.5,109,109.5,109]){height=h;resize();await stable();}
+  assert.equal(measured.length,3,'Rounding across a one-pixel boundary should not move the card');
+  commit();await stable();await settle(false);
+  height=250;commit();resize();await flush();
+  assert.equal(measured.length,4,'The rejection UI must not retry its own failed request');assert.equal(failure,1);
+  observer.retry();await stable();assert.deepEqual(measured.at(-1),[390,250]);
+  win.innerWidth=900;height=700;observer.configure('full',500);await stable();
+  assert.equal(measured.length,5,'Expansion waits for outstanding inline transport');
+  await settle(false);assert.deepEqual(measured.at(-1),[900,500]);assert.equal(failure,1,'An old inline failure must not pause full screen');
+  observer.configure('fixed');resize();commit();await settle(false);assert.equal(measured.length,6);assert.equal(failure,1);
+  observer.configure('inline');win.innerWidth=390;await flush();
+  observer.configure('full');win.innerWidth=850;await stable();
+  assert.deepEqual(measured.slice(6),[[850,700]],'A timer from the intermediate mode must not dispatch');
+  observer.configure('full',1000);await settle(true);
+  assert.equal(measured.length,7,'An unconstraining host update is not a content redraw, even during dispatch');
+  observer.configure('full',699);await stable();assert.deepEqual(measured.at(-1),[850,699]);
+  resize();observer.stop();await settle(false);assert.equal(measured.length,8);assert.equal(failure,1);
 });
 test('only the authorized Business landing shares the selected market amounts and population',()=>{
   const data={bookings:{bookedUsd:3200000,planUsd:4800000,asOf:'2026-11-26'},filters:{marketId:'DE',channel:'partner'},evidence:{unit:'leads',numerator:8,denominator:60}};
