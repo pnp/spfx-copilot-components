@@ -2,7 +2,7 @@
 
 Ask how German partner leads converted this quarter. Change **Partner** to **Inbound**, and the chart, exact counts and denominator change together. Expand the selected ribbon into Business, prepare a follow-up against that very cut and confirm one session action. The action changes the register, not the historical report.
 
-Employee Hub is an SPFx **1.24.2** sample with four authored workspaces: **Microsoft home**, **HRweb**, **TechWeb** and **Business**. The first is a workplace journal, the second is a personal service desk for working life, the third follows devices and support conversations, and the fourth is a commercial operating review. The employee portals use supplied Microsoft campaign photography and the official light/dark wordmarks. **The contributor confirmed rights on 2026-11-28 to use and redistribute the supplied assets with this sample, including source, packages, screenshots and recordings.** This does not establish publisher verification or tenant deployment approval. Business figures and employee records are fictional; campaign subjects are not identified as those employees.
+Employee Hub is an SPFx **1.24.2** sample with four authored workspaces: **Microsoft home**, **HRweb**, **TechWeb** and **Business**. The first is a workplace journal, the second is a personal service desk for working life, the third follows devices and support conversations, and the fourth is a commercial operating review. The employee portals use supplied Microsoft campaign photography and the official light/dark wordmarks.
 
 ## Screenshots
 
@@ -114,7 +114,7 @@ npm run review:candidate
 
 [Three-minute keynote](Employee-Hub-3-Minute-Demo.md) · [Ten-minute business journey](Employee-Hub-10-Minute-Demo.md) · [Five-minute developer walkthrough](Employee-Hub-5-Minute-Tech-Demo.md) · [30-tool prompt and collision matrix](Employee-Hub-Demo-Prompts.md) · [Designer and rehearsal guide](docs/designer-rehearsal.md) · [Pilot setup, signed-in acceptance and rollback](docs/pilot-install.md).
 
-**Sample history:** Contoso is the sample developer. SPFx solution `1.0.0.0` was the local UX baseline; `1.0.0.1` added input/session continuity fixes and target-configured packaging. `1.0.0.2` adds the five App Catalog screenshots and keeps Teams authoring files outside the solution package. `npm run review:candidate` captures the current UI before building and verifies that the packaged screenshots match the linked PNGs. The [gallery manifest](assets/sample.json) identifies the sample's PnP source and download destinations. `source: pnp` classifies the gallery entry; it does not change the Contoso solution or app publisher.
+**Sample history:** Contoso is the sample developer. SPFx solution `1.0.0.0` was the local UX baseline; `1.0.0.1` added input/session continuity fixes and target-configured packaging. `1.0.0.2` adds the five App Catalog screenshots and keeps Teams authoring files outside the solution package. The 2026-11-29 documentation update simplifies the README introduction; package versions and assets are unchanged. `npm run review:candidate` captures the current UI before building and verifies that the packaged screenshots match the linked PNGs. The [gallery manifest](assets/sample.json) identifies the sample's PnP source and download destinations. `source: pnp` classifies the gallery entry; it does not change the Contoso solution or app publisher.
 
 ## Implementation map
 
