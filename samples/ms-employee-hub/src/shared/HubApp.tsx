@@ -13,11 +13,13 @@ const Business=React.lazy(()=>import(/* webpackChunkName: "hub-business" */ './b
 const bodies={company:Company,hr:HR,tech:Tech,business:Business};
 export interface HubAppProps {
   entry:number; mode:'inline'|'full'; inputs?:HubInputs; landing?:Workspace; fixed?:boolean;
+  workspaceNavigation:boolean;
   displayName?:string; onExpand?:()=>void; onDiscuss?:(summary:string)=>void;
   rehearsalSession?:HubSession;
 }
 interface Route {id:number;workspace:Workspace;inputs:HubInputs;selection?:string}
 const defaultInputs:HubInputs={};
+const tabLabels:Record<Workspace,string>={...workspaceNames,company:'Home',hr:'HRWeb'};
 function Report({entry,stage,route}:{entry:number;stage:HubVisibleScope['stage'];route?:string}):React.ReactNode {
   useHubVisibleScope(React.useMemo(()=>({entry,stage,route}),[entry,stage,route]));
   return null;
@@ -97,12 +99,19 @@ function Instance(p:HubAppProps&{session:HubSession}):React.ReactElement {
   const visibleWorkspaces=workspaces.filter(w=>canOpen(30,w,p.session));
   const destinations=catalog.filter(c=>c.workspace===workspace&&c.id<29&&canOpen(c.id,workspace,p.session));
   const Body=route.id===29?Explorer:bodies[workspace];
-  const chooser=home&&!p.fixed&&p.entry===30&&!denied?<nav aria-label="Workspaces" className={styles.switcher}>{visibleWorkspaces.map(w=><button key={w} aria-current={w===workspace?'page':undefined} onClick={()=>{if(w!==workspace)go(30,{landing:w});}}>{workspaceNames[w]}</button>)}</nav>:null;
-  const showHomeLink=mode==='full'&&!denied&&route.id!==29&&(!home||Boolean(route.inputs.section&&route.inputs.section!=='Today'));
+  const canSwitchWorkspaces=!p.fixed&&p.workspaceNavigation;
+  const atLanding=home&&(!route.inputs.section||route.inputs.section==='Today');
+  const openWorkspace=(w:Workspace):void=>{if(w!==workspace||!atLanding)go(30,{landing:w});};
+  const chooser=canSwitchWorkspaces&&!invalidRoot&&(mode==='full'||(home&&p.entry===30&&!denied))?<nav aria-label="Workspaces" className={styles.switcher}>{visibleWorkspaces.map(w=><button type="button" key={w} aria-current={w===workspace?'page':undefined} onClick={()=>openWorkspace(w)}>{mode==='full'?tabLabels[w]:workspaceNames[w]}</button>)}</nav>:null;
+  const logoHome=canSwitchWorkspaces?'company':workspace;
+  const wordmark=<span className={styles.wordmark} role="img" aria-label="Microsoft"/>;
+  const showHomeLink=mode==='full'&&!denied&&route.id!==29&&!atLanding;
   const discuss=!home&&!denied&&cap?.discussion==='visible-summary'&&p.onDiscuss?<button onClick={()=>p.onDiscuss?.(`Explain how to interpret the visible ${title} view. Do not start another task or perform an action.`)}>Discuss this view</button>:null;
   return <main className={styles.root} data-hub-mode={mode} data-workspace={workspace} data-route={home?`${workspace}/home`:cap?.route} ref={region}>
     <header className={styles.top}>
-      <div className={styles.brand}>{mode==='full'&&<span className={styles.wordmark} role="img" aria-label="Microsoft"/>}<span ref={header} tabIndex={-1}>{showHomeLink?<button type="button" className={styles.mastLink} onClick={()=>go(30,{landing:workspace})}>{workspaceNames[workspace]}</button>:home&&mode==='inline'?'Employee Hub':title}</span></div>
+      <div className={styles.brand}>{mode==='full'&&(!invalidRoot&&canOpen(30,logoHome,p.session)
+        ?<button type="button" className={styles.logoLink} aria-label={`Microsoft: Go to ${tabLabels[logoHome]}${logoHome==='company'?'':' home'}`} onClick={()=>openWorkspace(logoHome)}>{wordmark}</button>:wordmark)}
+        <span ref={header} tabIndex={-1}>{showHomeLink?<button type="button" className={styles.mastLink} aria-label={`Open ${workspaceNames[workspace]} landing`} onClick={()=>openWorkspace(workspace)}>{workspaceNames[workspace]}</button>:home&&mode==='inline'?'Employee Hub':title}</span></div>
       {mode==='full'&&chooser}
       <div className={styles.actions}>{stack.length>1&&<button onClick={back}>Back</button>}{discuss}{mode==='inline'&&p.onExpand&&!denied&&<button onClick={p.onExpand} aria-label={`Expand ${title}`}>Expand <span aria-hidden="true">↗</span></button>}</div>
     </header>
@@ -117,7 +126,7 @@ function Instance(p:HubAppProps&{session:HubSession}):React.ReactElement {
         if(ElementType&&e.target instanceof ElementType&&e.target.closest('[data-workspace-navigation]'))return;
         if(cap?.operation==='prepare'||cap?.operation==='decide')setEditRisk(true);
       }}>
-        <ScopeReporter.Provider value={report}><React.Suspense fallback={<p role="status">Opening {title}…</p>}><Body id={home?0:route.id} mode={mode} inputs={route.inputs} session={scoped} navigate={go} onExpand={mode==='inline'?p.onExpand:undefined} restoredSelection={route.selection} canSwitchWorkspaces={!p.fixed&&p.entry===30}/></React.Suspense></ScopeReporter.Provider>
+        <ScopeReporter.Provider value={report}><React.Suspense fallback={<p role="status" data-hub-opening="">Opening {title}…</p>}><Body id={home?0:route.id} mode={mode} inputs={route.inputs} session={scoped} navigate={go} onExpand={mode==='inline'?p.onExpand:undefined} restoredSelection={route.selection} canSwitchWorkspaces={canSwitchWorkspaces}/></React.Suspense></ScopeReporter.Provider>
       </div></>}
     </>}
   </main>;

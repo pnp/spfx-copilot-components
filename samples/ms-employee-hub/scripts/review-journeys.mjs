@@ -5,6 +5,7 @@ export async function rehearse(page,url,images,cue){
   const steps=[];
   const open=async(entry,params={})=>{await page.setViewportSize({width:1280,height:cue?960:840});await page.goto(url+'?'+new URLSearchParams({bare:'1',entry:String(entry),mode:'inline',clock:'2026-11-27T09:00:00Z',...params}));};
   const heading=name=>page.getByRole('heading',{name});
+  const nav=page.getByRole('navigation',{name:'Workspaces',exact:true});
   for(let run=1;run<=2;run++){
     await open(9,{marketId:'DE',channel:'Partner'});
     await heading(/8 of 60 partner leads/i).waitFor();
@@ -15,6 +16,8 @@ export async function rehearse(page,url,images,cue){
     await channel.selectOption('partner');await heading(/8 of 60 partner leads/i).waitFor();
     await page.getByRole('button',{name:/Qualified → Opportunity created: 8 of 60/i}).focus();await page.keyboard.press('Enter');
     await page.getByRole('button',{name:'Expand Lead conversion'}).click();await heading('Opportunity yield').waitFor();
+    assert.deepEqual(await nav.getByRole('button').allTextContents(),['Home','HRWeb','TechWeb','Business']);
+    assert.equal(await nav.locator('[aria-current="page"]').innerText(),'Business');
     assert.match(await page.locator('main').innerText(),/12\/40/);
     await cue?.('03 / Expand the selection','The selected partner ribbon follows into Business alongside the comparable inbound cohort.');
     assert.equal(await channel.inputValue(),'partner');
@@ -145,8 +148,8 @@ export async function rehearse(page,url,images,cue){
   steps.push('Company newsroom saves, scoped search, geographic office-to-room handoff, corporate objectives and 21 inspectable public closing prices.');
   await open(30,{mode:'full',landing:'business',actor:'employee'});await heading('This view is unavailable').waitFor();
   assert.equal(await page.getByText(/Germany accounts for/).count(),0);
+  assert.equal(await nav.getByRole('button',{name:'Business'}).count(),0);
   await open(30,{mode:'full',landing:'company'});
-  const nav=page.getByRole('navigation',{name:'Workspaces',exact:true});
   await nav.getByRole('button',{name:'Business',exact:true}).click();await page.locator('main[data-route="business/home"]').waitFor();
   const mast=page.locator('main > header [tabindex="-1"]');assert.equal(await mast.innerText(),'Business');
   assert.doesNotMatch(await page.locator('main').innerText(),/Business SLT/i);
@@ -156,14 +159,19 @@ export async function rehearse(page,url,images,cue){
   await page.getByRole('button',{name:'Discuss this view'}).click();
   const transcript=page.getByRole('status').filter({hasText:'Local bridge transcript'});
   await transcript.waitFor();assert.doesNotMatch(await transcript.innerText(),/Rehearsal-only private note/);
-  await page.getByRole('button',{name:'Back',exact:true}).click();
+  await nav.getByRole('button',{name:'HRWeb',exact:true}).click();
   const keep=page.getByRole('button',{name:'Keep editing'});assert.equal(await keep.evaluate(e=>e.ownerDocument.activeElement===e),true);
   await page.keyboard.press('Enter');assert.equal(await page.getByLabel('What happened?').inputValue(),'Rehearsal-only private note.');
-  await page.getByRole('button',{name:'Back',exact:true}).click();await page.getByRole('button',{name:'Discard and continue'}).click();await page.locator('main[data-route="tech/home"]').waitFor();
+  await page.getByRole('button',{name:'Microsoft: Go to Home',exact:true}).click();await page.getByRole('button',{name:'Discard and continue'}).click();await page.locator('main[data-route="company/home"]').waitFor();
   for(const landing of ['company','hr','tech','business']){
     await open(30,{mode:'full',landing,fixed:'1'});await page.locator(`main[data-route="${landing}/home"]`).waitFor();
     assert.equal(await nav.count(),0);
+    if(landing==='tech'){
+      await page.getByRole('button',{name:'Get IT help',exact:true}).click();
+      await page.getByRole('button',{name:'Microsoft: Go to TechWeb home',exact:true}).click();await page.locator('main[data-route="tech/home"]').waitFor();
+      assert.equal(await nav.count(),0);
+    }
   }
-  steps.push('All-up workspace switching, four fixed homes, denied Business access, keyboard draft protection and redacted discussion.');
+  steps.push('Contextual expansion and four primary tabs, logo-to-Home and cross-tab draft protection, four fixed homes, denied Business access and redacted discussion.');
   return steps;
 }

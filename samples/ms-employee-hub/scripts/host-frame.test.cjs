@@ -35,15 +35,21 @@ test('Copilot waits for host mode, preserves selection across theme change, and 
   try {
     assert.match(h.target.textContent, /8 of 60/);
     await h.click('Expand'); assert.equal(expands, 1); assert.equal(h.target.querySelector('main').dataset.hubMode, 'inline');
+    assert.equal(h.target.querySelector('nav[aria-label="Workspaces"]'),null);
     const channel = [...h.target.querySelectorAll('select')].find(el => [...el.options].some(o => o.value === 'inbound'));
     await React.act(async () => { channel.value = 'inbound'; channel.dispatchEvent(new h.doc.defaultView.Event('change', { bubbles: true })); });
     await h.render({ dark: true, mode: 'full' });
     assert.match(h.target.textContent, /12 of 40/);
+    const nav=h.target.querySelector('nav[aria-label="Workspaces"]');
+    assert.deepEqual([...nav.querySelectorAll('button')].map(b=>b.textContent),['Home','HRWeb','TechWeb','Business']);
+    assert.equal(nav.querySelector('[aria-current="page"]').textContent,'Business');
     assert(h.doc.head.querySelector('style[data-make-styles-bucket],style[id]'), 'Fluent styles must reach the iframe document');
     const committed = seen.filter(e => e[0] === 'context').at(-1)[1];
     assert.equal(committed.structuredContent.mode, 'full'); assert.equal(committed.structuredContent.evidence.denominator, 40);
     assert(!seen.some(e => e[0] === 'chat'));
     await h.click('Discuss'); assert.equal(seen.filter(e => e[0] === 'chat').length, 1);
+    await React.act(async()=>button(nav,'Business').click());assert.equal(h.target.querySelector('main').dataset.route,'business/home');
+    await h.click('Microsoft: Go to Home');assert.equal(h.target.querySelector('main').dataset.route,'company/home');
   } finally { await h.close(); }
 });
 test('two authored SharePoint instances expand locally and independently without chat', async t => {
@@ -52,6 +58,7 @@ test('two authored SharePoint instances expand locally and independently without
   try {
     await a.click('Expand');
     assert.equal(a.target.querySelector('main').dataset.hubMode, 'full'); assert.equal(b.target.querySelector('main').dataset.hubMode, 'inline');
+    assert.equal(a.target.querySelector('nav[aria-label="Workspaces"]'),null);
     assert.match(a.target.textContent, /8 of 60/); assert.match(b.target.textContent, /12 of 40/);
     assert(!button(a.target, 'Discuss') && !button(b.target, 'Discuss')); await a.click('Back to page view');
     assert.equal(a.target.querySelector('main').dataset.hubMode, 'inline');

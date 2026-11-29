@@ -1,13 +1,13 @@
 {
   "scope": "Local synthetic review evidence. Source and package evidence are not authenticated host or tenant acceptance.",
-  "generated": "2026-11-28T17:01:17.302Z",
+  "generated": "2026-11-29T14:53:54.994Z",
   "catalog": 30,
   "webParts": 34,
   "largestRawJs": {
-    "name": "ClientSideAssets/employee-hub-webparts_b4fb08aef5c3fccc1346.js",
-    "bytes": 123527
+    "name": "ClientSideAssets/employee-hub-webparts_a348e4ca0169ee4b6d34.js",
+    "bytes": 125292
   },
-  "offlineStudioSha256": "adeab1cbc2857e34edaf9e29a83fee0a219e2ad8d88908413bd1d124d3eab997",
+  "offlineStudioSha256": "a05986596e569ef70bc6d593fe3807f087cedf953f7264f6397a996175c4316b",
   "negativeRoutingPairs": 30,
   "parameterizedExamples": 30,
   "zoomChecks": 64,
@@ -24,7 +24,7 @@
     "Device passport switches both the selected asset and its local campaign/product artwork; laptop on a narrow dark canvas, headset at inline width.",
     "Explorer lists all 28 components with unique, copyable example prompts; search and preview do not invoke a task.",
     "Company newsroom saves, scoped search, geographic office-to-room handoff, corporate objectives and 21 inspectable public closing prices.",
-    "All-up workspace switching, four fixed homes, denied Business access, keyboard draft protection and redacted discussion."
+    "Contextual expansion and four primary tabs, logo-to-Home and cross-tab draft protection, four fixed homes, denied Business access and redacted discussion."
   ],
   "inlineHeightExceptions": [],
   "assets": [
@@ -155,13 +155,13 @@
   "packages": [
     {
       "file": "sharepoint/solution/ms-employee-hub.sppkg",
-      "bytes": 3180822,
-      "sha256": "051cf8f450d640df4f8b9cb4c0f33fc3e416922aba2121cadab43147cf2664ac"
+      "bytes": 3220529,
+      "sha256": "9693fac07f0cd6f0063f11f37fd58b051ecf2fbae955916ef91eb8cf05f114ca"
     },
     {
       "file": "teams/employee-hub.zip",
       "bytes": 10781,
-      "sha256": "a50fbe991e3cde56efbf4d11e2b8a99fe2e9a4a9a5e3fdc460688074343adce3"
+      "sha256": "895e1c16d3eb32a2e4386d976ada40d84408dc769a3a6217654be1020a8b8be8"
     },
     {
       "file": "release/teams/employee-hub-hub.zip",
@@ -205,475 +205,475 @@
       "image": "proof-contact.png",
       "width": 1440,
       "height": 1124,
-      "sha256": "84576089e103a5cb33f28b1d15cef667b04f9a27e427e6943efcc7503266db01"
+      "sha256": "5830304da097109b4cac535bfce34baaed698fb75ff6ada053e768b8ef97ba9a"
     },
     {
       "image": "screens/benefits-checklist.png",
-      "width": 760,
-      "height": 809,
-      "sha256": "d796467203ccfecfd2d5480863195dc09492a0d60db3f8bdb70d8160ca2b3a4d"
+      "width": 745,
+      "height": 808,
+      "sha256": "6fae43daa0719a822cb6abfcb60271dbff129cb3f4535d1444c99476b241ddf6"
     },
     {
       "image": "screens/business-1280-dark.png",
       "width": 1280,
       "height": 840,
-      "sha256": "1310d967006238194c5071916f31e248e937bd62474eb78f450f3339f788a83d"
+      "sha256": "9be320999635f7fd5609369b36eb7bff69d0aa7496b28bf06fac2ef2a1badb82"
     },
     {
       "image": "screens/business-1280.png",
       "width": 1280,
       "height": 840,
-      "sha256": "19ed3e2053405dc62f495c2c139ce356dbbf0d9dc27a9a90d58d8d53a29a63af"
+      "sha256": "d1c134797125e5c823ae3c1e52ba36a40d2e021b8d359a7238b97e182b25bcfd"
     },
     {
       "image": "screens/business-390-dark.png",
       "width": 390,
       "height": 844,
-      "sha256": "fb064fe5c0bcd75eddafd8b450958a6d2117e6a0960ce0b4763545970d66420b"
+      "sha256": "7fb0f688dfab0d207ecfbbe00b5005199fcb177b8ef988f6e3c3ec20d1f1a0a6"
     },
     {
       "image": "screens/business-390.png",
       "width": 390,
       "height": 844,
-      "sha256": "adbe7b4ca9c4108e26ea07c4011d4504c2c03ec9508211eacd0bf691d29ae90d"
+      "sha256": "f7b68d9ce3b4bb5f6866c8be4fcf0ed3913a38fc614fcedf2044b86427116f4c"
     },
     {
       "image": "screens/company-1280-dark.png",
       "width": 1280,
       "height": 840,
-      "sha256": "2ca9f3a16ac6f607122219c6dc3f4215884b5e59a20f7b93726e7c09f2b3e90c"
+      "sha256": "da0db4bce82b767c6b5aa19d93ee815924fded7d820920f41b336ee77783f7b9"
     },
     {
       "image": "screens/company-1280.png",
       "width": 1280,
       "height": 840,
-      "sha256": "e5dcf3110966988d0ed889ab524d0bced4706b990bfda7ea0dc34dc209d257b2"
+      "sha256": "121ae4916f47a397bb516fae7904ab95bfb1704b63952d2b9fc61e45fcd5a2f0"
     },
     {
       "image": "screens/company-390-dark.png",
       "width": 390,
       "height": 844,
-      "sha256": "12bf326d9673b35a0f3e00b68731ffc1a2afb19bd7c417995201b20ef294254e"
+      "sha256": "6d0ac972e0dba7ddf88358bb3aa1843eec4ff24188b62ddd7bd7483d2ffdbbea"
     },
     {
       "image": "screens/company-390.png",
       "width": 390,
       "height": 844,
-      "sha256": "40e82eb43093c58b1991f32bcdfa4e6cd8a3a77211047d6289971eff7d50a97d"
+      "sha256": "0f52597f70fe0857aae0c7936964edc5e1e1fb5a548b2811befcf6ac7da7f71e"
     },
     {
       "image": "screens/device-headset.png",
-      "width": 760,
-      "height": 527,
-      "sha256": "8bfd5fe33a9cb380d8783e7ab5743a3f5b55f47f6461726984ea3c08d7d86c04"
+      "width": 745,
+      "height": 526,
+      "sha256": "c81d840b3e7719b7f8bb9e65ed82f2e5b198c7c5f276f77189a63d8472ee79df"
     },
     {
       "image": "screens/device-passport-phone.png",
-      "width": 390,
+      "width": 375,
       "height": 708,
-      "sha256": "ccba8be26f45e7ebd2e83a68419bfff699555da7c5850c85af0bd00d617998af"
+      "sha256": "ffb9e46636c0c38079b60a862ef8467e8232be21722e1e164ddc604c5c156080"
     },
     {
       "image": "screens/hr-1280-dark.png",
       "width": 1280,
       "height": 840,
-      "sha256": "a654e169f490977c2be166fdd075aa73e2c6ac22972b044845cf27744ffe9561"
+      "sha256": "c76a48597e55aa60d8732b8bdc962f8bc6febd70c7d8c6341cd35bf9b6651459"
     },
     {
       "image": "screens/hr-1280.png",
       "width": 1280,
       "height": 840,
-      "sha256": "b1d98d7fa2ccf93a7e3449d70ce7f72125a10df83e7a8baa1277c15ec5f8358e"
+      "sha256": "ab121ec46a282c76bbb36fbfb26b7a74ce8186698665d3f859554602ea721799"
     },
     {
       "image": "screens/hr-390-dark.png",
       "width": 390,
       "height": 844,
-      "sha256": "4949b79128fe8df6fdf6d8358eedd07dbd4c39bf6f203f7a48ac5c9977e90472"
+      "sha256": "035d648a1d45bca09707c09f0da3ce5fc15a8dcaa31401434b31b01bd1bdef47"
     },
     {
       "image": "screens/hr-390.png",
       "width": 390,
       "height": 844,
-      "sha256": "166314d61659e31a9935646589e621104c80b096551a81abfb3389c522cb6ca1"
+      "sha256": "9cff8578c510050175af3c31402edcdd0ae556253b957655dda5b0f4a84156b8"
     },
     {
       "image": "screens/keynote-receipt.png",
       "width": 1280,
       "height": 840,
-      "sha256": "6c0178c67ca124b35a3612cf52d28ab65d1cb2a3a5d96cf45738fd140e955d2e"
+      "sha256": "4e229b9da7a73d94a1f649b1e9bbf61f747fd2749b94746dbebc842d606270d3"
     },
     {
       "image": "screens/learning-in-progress.png",
-      "width": 760,
-      "height": 790,
-      "sha256": "77a3dd2856af9d4401c650c902fc78c7be967b2b9b982c2e8f8343d28066cc3e"
+      "width": 745,
+      "height": 788,
+      "sha256": "a1d1a720449ecaa8d4e673b5281197c6c39346646e7b4ebcdddbaa64e75a4077"
     },
     {
       "image": "screens/leave-decision-detail.png",
-      "width": 760,
-      "height": 685,
-      "sha256": "8daa05c566eb71ca0ac5e5c9210d925ffb3e9bb1f76fdc18c8bcaf6fb4f0270f"
+      "width": 745,
+      "height": 684,
+      "sha256": "c2eaa0452e536bb4fb860bf990824136b8c548bae320b6867149abf81184a8c8"
     },
     {
       "image": "screens/leave-decision-updated.png",
-      "width": 760,
-      "height": 839,
-      "sha256": "0916f2002d525a8c634baeabc68ae5ed40fe83e012e1dbfb2e4e50e397f7a8ff"
+      "width": 745,
+      "height": 837,
+      "sha256": "8f775a9b710a55c65e1bb012811c7555f4420708aff6174c0c0be4a490be63ed"
     },
     {
       "image": "screens/news-story-open.png",
-      "width": 760,
-      "height": 735,
-      "sha256": "c5b35cfb478ba54e8b155ef58d800e6470bae41603e99cf53ceea67d2b7c52da"
+      "width": 745,
+      "height": 729,
+      "sha256": "16d4b4af95b97891478f76f307660cbadcc10cacebf2c0875b84da1062fd9c64"
     },
     {
       "image": "screens/pay-split-revealed.png",
-      "width": 760,
-      "height": 828,
-      "sha256": "649f5b5081b5668fe0bff4d605b17e9fa61044f21f186b26440f074b2d37c3b0"
+      "width": 745,
+      "height": 825,
+      "sha256": "df4cd57392a7800bee303987125de2540149c0a972fc0bc0870558cdf0e003be"
     },
     {
       "image": "screens/room-receipt.png",
-      "width": 760,
-      "height": 611,
-      "sha256": "06356acfe135baaa6910b748a22119fa6925db5ee8514bca90687a6026995b69"
+      "width": 745,
+      "height": 647,
+      "sha256": "81b8f1115d63098013ef209d6be5c154e85d4fbf5ec3ff18b4cbe505049fac65"
     },
     {
       "image": "screens/room-review.png",
-      "width": 760,
-      "height": 645,
-      "sha256": "95db0bc374a8e6f972ccf48cff426fc080503d3596c39bebb637beda1ea51fc0"
+      "width": 745,
+      "height": 681,
+      "sha256": "4976e71bd6c2e49a2b7bd7229ecadc4127bc6ad81ee6d659806359c1245bccc1"
     },
     {
       "image": "screens/room-search-results.png",
-      "width": 760,
-      "height": 485,
-      "sha256": "b39f876e446c1a828166d11582a6707e1e813ae6ba587943dda3592f27610c3a"
+      "width": 745,
+      "height": 483,
+      "sha256": "5877f77a20e033e37f38be9d8e13d40740e1bfc64734f58c9820a6ae1b9767f4"
     },
     {
       "image": "screens/task-01-full-1280.png",
       "width": 1280,
       "height": 840,
-      "sha256": "3cdc06e7b56d07758c4bcdaefb7390ef554da28d2fa095e1e67622a3247c6e80"
+      "sha256": "4c6497b62cd290f06e41191108dcf948a32ca8b6365f21ece2160a8dfd319a13"
     },
     {
       "image": "screens/task-01-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "37aec054b59a7dff19858c58870794e316e205f6484407cc96cddddba1cd6a03"
+      "sha256": "0eaac845b60069b17a358e71d9007f98ad6ddf2bb373d83e6255f35d22db5a97"
     },
     {
       "image": "screens/task-02-full-1280.png",
       "width": 1280,
       "height": 840,
-      "sha256": "62ac1dd07e173d68b7ce8bd63b723770319910546123ff91e715b99ed58fbdd5"
+      "sha256": "d4a56615e636c3ef538bb51ca9042f5665fda1cc728f06c03dc02091ef23ad27"
     },
     {
       "image": "screens/task-02-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "d1488736baa5f3622092d5b73d52fc7cb5dd5bbf6dde3e1d79dba69f9c2e9bb8"
+      "sha256": "557734b7791ca92f19c3ce7ab41952a10299907067d56a79552f3fb7f10fab2a"
     },
     {
       "image": "screens/task-03-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "66c96d414eac042ee17c94cc75b2013ab2fab3935eef67364acf65e8d04e677a"
+      "sha256": "a70e1901fca2e4818475198a40416111e6cc6ce4afe3578b246a5c2584420f3c"
     },
     {
       "image": "screens/task-04-full-1280.png",
       "width": 1280,
       "height": 840,
-      "sha256": "ff69c0f1917c6bc5f8f4bdf43a39d706cddefc9b974f178e3253c5d68831cf1a"
+      "sha256": "c8c06ada8106df4c7ac4c404449fe002a4060598194e55c2a1904108567bbdd6"
     },
     {
       "image": "screens/task-04-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "7adea5dc911fd9aef8be52b3b96ec2b5ad5a4fab7714beaa4914a53baa9457c1"
+      "sha256": "224639a33773f7ea05957b3dc27f9f954812cfdb8dcb52852dfae30e622d6da5"
     },
     {
       "image": "screens/task-05-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "390dcd70cf5c48a3ceb61298ed6a82143829491fafdcd2cbe9406e50f8b45859"
+      "sha256": "83e8485df1a573e51ed8289ed6f53283a84a8e681c4d6eafee6039affb6cfcbf"
     },
     {
       "image": "screens/task-06-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "8f89654b72d1be0c1537a586a0b51bfe51bd51f41d7cf30d6e8e9f548ca89eef"
+      "sha256": "e2a3975da2e026197572a11a45b4e604be17159ea5e7d479b19097a135a23fb4"
     },
     {
       "image": "screens/task-07-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "49b86f622fcd2247ed09637b75fd6c2d7c6fbee46c9a998963defe4e5a5e4e38"
+      "sha256": "bac754956b98a2a12f60b318b793fccfe83a4b4197dc26b78f8aa2fe61a22d57"
     },
     {
       "image": "screens/task-08-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "61f9d3397005a18babb6db7729e49c988d1cafcbc44408d8476c2907c4d282de"
+      "sha256": "975cb30288992a0a18fbf138db9784e56f5e4a696e8fa4c65106c43a76c44d78"
     },
     {
       "image": "screens/task-09-full-1280.png",
       "width": 1280,
       "height": 840,
-      "sha256": "2501937dcdd944cc728c55fe66c89216bc5fa6e73acc33531669deadff5c839f"
+      "sha256": "cdd783191bb7b2150f10270e3db3c30c92a3f22199f87ba7d7edb437be853f5b"
     },
     {
       "image": "screens/task-09-full-390.png",
       "width": 390,
       "height": 844,
-      "sha256": "25aec98df4dea58caccbc6e46d39086e23a4afc5f29e993f9f01b67412816be3"
+      "sha256": "6145cc0c4280c209e008de090d7436df918ea98aa4b0d43b6d0a46dfa2753935"
     },
     {
       "image": "screens/task-09-inline-1280.png",
       "width": 1280,
       "height": 840,
-      "sha256": "c98804c308fa89d8554f251848201347f8322ce108c1383c3a436a9f85af7624"
+      "sha256": "0ca9bb810dc7d0b7fcef89b40d48689c23373ec35101d6ccc4034487b7e5da85"
     },
     {
       "image": "screens/task-09-inline-390.png",
       "width": 390,
       "height": 844,
-      "sha256": "e4e043d4c1d88c368dd766d324a2f26f7189ca36cd728f9661f282041e2d7bc4"
+      "sha256": "f62bdbc0fcd5c78a7e396e274291bf8163a16e9a3850579b8814ec396e260449"
     },
     {
       "image": "screens/task-09-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "ed4816b05c6bbce58b8950462add54067c26440a4020be3583e6ce188fe75fa3"
+      "sha256": "4a91030598412cc96f98f5546093f57211961c9bfd31f734a811c2b2af945421"
     },
     {
       "image": "screens/task-10-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "63d63eee3a2f28b866e8f4e14f5cc4b050f2e290f54432d6759d6a84638797b6"
+      "sha256": "b39488ecd3b3181416fe14ae8cccb9f825144dfaa588756e6a09c0beb6f84e40"
     },
     {
       "image": "screens/task-11-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "936c9f92cbbce96427516ed98a5c5fb014aaaeb3c8b379cc0dd70b5b4997952f"
+      "sha256": "194c2764650b1752bb6e55a8c3d8254513f70f70860f28b0d022f00ffd239d7d"
     },
     {
       "image": "screens/task-12-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "9a0ca5c33830de873a5bd4bfc0bbc549588e12996349530444ddfe64221a967b"
+      "sha256": "97d78baf71a1ce9960f78dc231c02ea39abb7fc756ef8e7b9cdfabf1ad74ad8f"
     },
     {
       "image": "screens/task-13-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "1fa9e7109057a7e3771f7fa8929ce0db4ca5c3df3c8b69bb5fcefd840c384e5e"
+      "sha256": "3d0b302851bdc139370d4a89ac8ad2fb34bf31bfaec06aaa1758f4a4614cb157"
     },
     {
       "image": "screens/task-14-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "32af79c250b55779f9a62a748aff4e79370114c08bf2aeab78707562aeead5fb"
+      "sha256": "16aef8ea8bf7828b1cef250ab3daee63ca98dc679ed06de2d9e5ca5fdf2f7337"
     },
     {
       "image": "screens/task-15-full-1280.png",
       "width": 1280,
       "height": 840,
-      "sha256": "9e47416556995dcf7994a8f9c6436b3370a612564230fe31006a8ab649a25e59"
+      "sha256": "2356525e2867b9e9b56b7276b4317954c32c168b81f68570d8158d056da25505"
     },
     {
       "image": "screens/task-15-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "dc96e60f326ab22b11e8e7be44ca19c6121b4956de7d691fc2663ff3d15e565d"
+      "sha256": "7d00e5147158b433610b7c90aa448c8b2b52d62af81ca0226b38ca298961a05a"
     },
     {
       "image": "screens/task-16-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "0aabf7d5ffe323c97d5eb91f238ec3f9b303f75a10da2d28a1e093777e2f2f5e"
+      "sha256": "675f57d925f7e1cc1c98069f722d19b53b0cd5c73f8b4c927440ccf2ea21de51"
     },
     {
       "image": "screens/task-17-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "7822343b5450d57b179423c014c57c72f904e6c1eed8ef7826660837176d01c9"
+      "sha256": "32120c793337d44a43f5bf98dd98a10d25acd5aa87029569ece61cb5f144c920"
     },
     {
       "image": "screens/task-18-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "1b1162638413736f888be92cc023f28e1b0999e83888d8ce2a46acb7eb216d1d"
+      "sha256": "1743da0fb2cb3e17d832746be3eccf7eb689bd781e26280aa4ec870c12483059"
     },
     {
       "image": "screens/task-19-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "193efc7eebf2a64bb6b247e4ed028a0314d55f598bf13fd6755861995a1b8477"
+      "sha256": "da51178ba8afee9657754f60a91582115203a282dd43f8d6979083d4aca0ba11"
     },
     {
       "image": "screens/task-20-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "4b60f521867ec2b7373ec4354a183f5289b71c512d2e42c94d65de3a3916a8a0"
+      "sha256": "bda859e78c633fc3371600f1384ba8ff9f9f144f5429771dd2ed8f0fc001c370"
     },
     {
       "image": "screens/task-21-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "b9075f58db8e7e1ae7ae83780a0922983e362619f9b2a5027d2a5218ed41a163"
+      "sha256": "c2f8c18b2d381a72268fa6d7b7ebd32352ecc00c90e9175b3cb65cb00c08e58b"
     },
     {
       "image": "screens/task-22-full-1280.png",
       "width": 1280,
       "height": 840,
-      "sha256": "89e6a0e9fdd9600f87c4f5246b4fd163e9548aec533df55070eaf89127bfc7f5"
+      "sha256": "c55f1f4470c6d21ad03cd58211e413967039857d90bc015df7cf3aafef3435be"
     },
     {
       "image": "screens/task-22-full-390.png",
       "width": 390,
       "height": 844,
-      "sha256": "fd4d35da9d8c77c392a7058edb20510642749cb5d1996ccfc583b92a815cbc3d"
+      "sha256": "cf0b0b844c0d1e0e20a51016021ce5753d1b68587569657c565eb582f5742ac1"
     },
     {
       "image": "screens/task-22-inline-1280.png",
       "width": 1280,
       "height": 840,
-      "sha256": "9a92d40414d0f1e200985dde4515eb6a86b4591838594ff1f53d9ef9ed30ce65"
+      "sha256": "c107f5e0adb787d5e7eb9ef706c0110cc2f728c6b6b7b2ad74ed8ccf2f985984"
     },
     {
       "image": "screens/task-22-inline-390.png",
       "width": 390,
       "height": 844,
-      "sha256": "9c6b250e9b20336fe3db899d4f2e9d57557be1386078cad284e16b8191eddc72"
+      "sha256": "fd9b5d85a639a5766e40290975f264f4d9288da07df226bd3bb1e5577f685ba4"
     },
     {
       "image": "screens/task-22-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "aeef6301412583f794e0f975e5067a270739741b2480fe713998bb70a300b5f5"
+      "sha256": "6f6d0819eba1d7f9526c36f58752c1e904a095c6e780204acb03d8d778ef5ed2"
     },
     {
       "image": "screens/task-23-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "b39af73ccc6ec64deb1aa00a15bcf1cd9ea35ee10024c5bd4b65ac26d573ecff"
+      "sha256": "59599652795fc5d7398621fb863ef5e0127855fc737759a30f69d37cad5fb07f"
     },
     {
       "image": "screens/task-24-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "656350058d94c8aa052a60be6842d543b3c6a34c69c02c4853de147f6209cd86"
+      "sha256": "2e1af22eed976bd89b60844e059b6ff449e5b301fbd704f760e0dddf036ad961"
     },
     {
       "image": "screens/task-25-full-1280.png",
       "width": 1280,
       "height": 840,
-      "sha256": "bf0e60bd5c05ac39b6884d3c15fc9f0a7d161b71d9aa3cdcd38857ef2c5eb95e"
+      "sha256": "db4c553efc2512d19b07c5cf84efe8cb2b587ed6aecc86a339350a040343e51d"
     },
     {
       "image": "screens/task-25-full-390.png",
       "width": 390,
       "height": 844,
-      "sha256": "f59d8d281785fc897ede9e9016eb140bc9a5c6c0d3b0d43f8815e78edc552a8a"
+      "sha256": "505665f87a80b7e80bacb885f95745cc1a609b70c4e9398a2bf1168c5dc96feb"
     },
     {
       "image": "screens/task-25-inline-1280.png",
       "width": 1280,
       "height": 840,
-      "sha256": "766f16f9c8e6779bf22c7754262b4e2517a83ad61b28f543ad30f4471e832a4c"
+      "sha256": "3913a16112b2a05c6ecdde02e5e62101d374c02c8c4035e6285f2b058af6a5f8"
     },
     {
       "image": "screens/task-25-inline-390.png",
       "width": 390,
       "height": 844,
-      "sha256": "0c22324d88f3ea0938ca3a50a56a5435bd265c706a8b945989bd2d90609062b3"
+      "sha256": "9cb87f5752f1e15c3f962e2c019681e3682578a81f1e7214ee08b1fadd187999"
     },
     {
       "image": "screens/task-25-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "36d5ebb97253a29532e7ba0d17bf3b73b7527eec471a757d213f9ba209a4a355"
+      "sha256": "9677ffa05cc5e1ec9a840e1d8e436aa81dee438220634b24da03a5487c279b50"
     },
     {
       "image": "screens/task-26-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "e417b39278b4038fe6d353041265fe0ddf0796e633b07b1db9a90985cc564498"
+      "sha256": "b99c23ec16944f7c9e1a96efd39fcdbaa24ef32f5719829684ce4eeb6f7a380a"
     },
     {
       "image": "screens/task-27-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "6adc6cd729466b445e4f06f08dde9ed63d306f0219f3ca5545d28462189358f3"
+      "sha256": "40ccb39e562b6ad8db2771b9dde8e44bdf2eb81924a831f2a1a6c7f0e15ad12a"
     },
     {
       "image": "screens/task-28-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "3adbc3906cb351ac140da32f61611b268fd1976fff0b3b25720e4ec63af12291"
+      "sha256": "2df2a8e9c4d75f5c0a57d26f56db050cd3b6c1aafa4e315746346eb575e3eda4"
     },
     {
       "image": "screens/task-29-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "7c973a863d0eaa7551d1a1e83fcfc8890358d797bb33bba50c222412280e2cd4"
+      "sha256": "610a1a08b825354d7f362f954ad0b1bc9d49e6f293f3f77754c8fce7aedbfe80"
     },
     {
       "image": "screens/task-30-inline-760.png",
       "width": 760,
       "height": 840,
-      "sha256": "1fa5d78a2b020e143be88a934bd78094b44b8420bd6645e0b79ab92e0c499e41"
+      "sha256": "840d25842e58bff5313adab520fd45def34ca516bc2c55756cfeb0ade8119574"
     },
     {
       "image": "screens/tech-1280-dark.png",
       "width": 1280,
       "height": 840,
-      "sha256": "0c2b3a2883127dbbb99118d36843bbd081ecf380261abe2c61d82f97bf6811d9"
+      "sha256": "6941a0f0d1693d53e62012adefb2abec2e2751982f29e644d78c1d34f2b60f0b"
     },
     {
       "image": "screens/tech-1280.png",
       "width": 1280,
       "height": 840,
-      "sha256": "2af1c8512c30ed59b22e31baea8de9bba2abce61010420e4debaf13a5d19d33b"
+      "sha256": "4a7d38df682e73253065297db83768a00a8d0526af08a8c9c09dd8e516a77c6d"
     },
     {
       "image": "screens/tech-390-dark.png",
       "width": 390,
       "height": 844,
-      "sha256": "5e1d9fd99a2f680aa17a06c971561211963fcb1eb168e09ab34d0526309b9999"
+      "sha256": "83e206624975a6fb7b7cadb24bf033e589698964ea255c9c7e99202db9172792"
     },
     {
       "image": "screens/tech-390.png",
       "width": 390,
       "height": 844,
-      "sha256": "ab31879c237eec67a4c50f20ff4dd164bc8aa64714990f84b7fb6161c48d36aa"
+      "sha256": "0144fd0fa2245e3e96e91aa7d52c14874a832369d2c21cf06326ebee5232a46a"
     },
     {
       "image": "screens/time-off-review.png",
-      "width": 760,
-      "height": 593,
-      "sha256": "cb18b128a84d65b7b067f6ba1fae6ba024b852435faa34ead08193d40f0fe636"
+      "width": 745,
+      "height": 591,
+      "sha256": "f8074920a13066f5313fced7584868d9cbf1f9cc24ea3547c2e5d927aee88db7"
     },
     {
       "image": "screens/time-off-submitted.png",
-      "width": 760,
-      "height": 567,
-      "sha256": "b28a719a6763eae151109954dc9d6067e8f93444de26bfd23385cc2d72e77cc2"
+      "width": 745,
+      "height": 565,
+      "sha256": "9031697802e70c578426d1548681f6879d204d95e248c3321a6767ec4608d233"
     },
     {
       "image": "workspace-contact.png",
       "width": 1440,
       "height": 1124,
-      "sha256": "ea850f02063145432fa02d96db4cb7e5228f068fc20fe48498d72ea4a4335c6b"
+      "sha256": "9154a08fdc8db396ad536fa2751ce16e8c88630edc69af3e9bab2a25fb6db02a"
     },
     {
       "image": "workspace-phone.png",
       "width": 1440,
       "height": 950,
-      "sha256": "a890b019f0d2efa69fd284a44df955b6c8c03c05b8d35c2839a2754b83e256ed"
+      "sha256": "117c10422ebbe31ee689e63716f92f1397aa1792c891bb52fd05363b7f0de0bb"
     }
   ]
 }

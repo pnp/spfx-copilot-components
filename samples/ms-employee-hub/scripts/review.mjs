@@ -20,7 +20,7 @@ export async function buildReview(){
     return {contents,loader:global?'css':'global-css',resolveDir:path.dirname(p)};
   });}}]});
   const js=result.outputFiles.find(f=>f.path.endsWith('.js')).text.replace(/<\/script/gi,'<\\/script');
-  const css=result.outputFiles.find(f=>f.path.endsWith('.css'))?.text||'';
+  const css='html{scrollbar-gutter:stable}'+(result.outputFiles.find(f=>f.path.endsWith('.css'))?.text||'');
   await fs.mkdir(dir,{recursive:true});
   await fs.writeFile(path.join(dir,'index.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Employee Hub · Local review</title><style>html,body{margin:0}body{font:16px/1.5 "Segoe UI",sans-serif}.review-frame{min-height:100vh}.review-controls{padding:10px clamp(12px,3vw,48px);background:#292641;color:#faf8ff}.review-controls summary{cursor:pointer;font-weight:650}.review-controls small{font-size:.64rem;letter-spacing:.13em;margin-left:10px}.review-controls>div{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:6px 0}.review-controls label{font-size:.74rem;display:grid;gap:2px}.review-controls button,.review-controls select{max-width:100%;padding:5px;border-radius:4px;border:0}.review-controls label:first-child{max-width:100%}${css}</style><div id="root"></div><script>${js}</script></html>`);
   return path.join(dir,'index.html');
