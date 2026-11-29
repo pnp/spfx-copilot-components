@@ -1,6 +1,6 @@
 # Microsoft Employee Hub | implementation tracker
 
-**Objective:** build one SPFx sample where an employee or leader can ask a specific question in Copilot, edit the answer inline, expand into the right workspace without starting over, and explicitly complete a simulated action. SharePoint, Teams and the Cowork plug-in expose the same capabilities and synthetic records, not four implementations.
+**Objective:** help an employee request time off, book a room or understand sales by describing the need in Copilot. Resolve that intent to a focused UX component, expand into the right workspace without starting over, and explicitly complete a simulated action. SharePoint, Teams and the Cowork plug-in reuse the experiences and synthetic records. The wider modernization story adds Outlook and current enterprise sources as integration goals, not implemented hosts or synchronized transactions.
 
 **Current checkpoint: local SLT validation candidate; not cleared for a tenant rollout or live keynote.** Use the [rehearsal scripts and package links](README.md#slt-rehearsal-material). The compiled checks load actual SPFx exports using simulated callbacks; only an authorized signed-in host can establish real Copilot routing, installation, focus and discovery.
 
@@ -16,10 +16,16 @@ SPFx **1.0.0.2**, 3,180,822 bytes; SHA-256 `051cf8f450d640df4f8b9cb4c0f33fc3e416
 - [x] #14 publishes the selected entitlement year without balances, #21 the current public guide step, and Business the selected market/cut and aggregate units. Selecting or advancing does not send chat.
 - [x] Corrected #03/#23/#27 negative ownership; packaged descriptions include bidirectional sibling boundaries. Both agents share the ordered starters and clarify/no-call rule. [Every prompt, scoped input and expected destination](Employee-Hub-Demo-Prompts.md) is available for signed-in replay.
 - [x] Replaced the Toolkit plug-in project with the [flat manual Cowork setup](employee-hub-plugin/README.md) from the Zava pattern. Fixed plug-in identity, literal instructions, 12 starters and original icons; both entry points dynamically discover the Employee Hub solution. The [offline ZIP](employee-hub-plugin/employee-hub-local-review.zip) contains only the five authored files. Tenant-specific settings are applied to a separate archive, never to the checked-in source. Release checks cover both the review package and the isolated eight-artifact pilot build; neither constitutes a tenant installation.
-- [x] Added the [three-minute](Employee-Hub-3-Minute-Demo.md), [business](Employee-Hub-10-Minute-Demo.md), [technical](Employee-Hub-5-Minute-Tech-Demo.md) and [designer](docs/designer-rehearsal.md) guides, local gallery metadata, generated release evidence and the [restricted-pilot acceptance/rollback procedure](docs/pilot-install.md).
+- [x] Added the [business keynote](Employee-Hub-5-Minute-Business-Demo.md), [extended employee journey](Employee-Hub-10-Minute-Demo.md), [technical](Employee-Hub-5-Minute-Tech-Demo.md) and [designer](docs/designer-rehearsal.md) guides, local gallery metadata, generated release evidence and the [restricted-pilot acceptance/rollback procedure](docs/pilot-install.md).
 - [x] **Asset rights - 2026-11-28:** the contributor confirmed rights to use and redistribute the supplied assets with this sample, including source, packages, screenshots and recordings. [Media provenance](src/shared/media/sources.json) records this confirmation. This supersedes earlier local-only media restrictions, not tenant, publisher or live-stage gates.
 - [ ] **Pilot administrator / publisher:** supply the approved tenant and legal URLs and authorize installation; then build the actual configured artifacts. No target-specific distribution for a real tenant has been produced.
 - [ ] **Host reviewers / SLT:** record actual model-selected tool and properties, pilot install and 12 landing/host results under Gate 5, plus the product owner's visual and timed rehearsal decisions. No authenticated pass, real transaction, deployment or publishing is claimed.
+
+### Employee-first story revision - 2026-11-29
+
+- [x] Reframed the README and gallery around personal time off, meeting-room booking and sales insight, with Copilot intent resolution as the primary experience.
+- [x] Expanded the business keynote to five minutes with spoken narration, three employee needs, visual staging and shared-entry-point choice. Aligned the longer journey, technical setup and linked rehearsal material.
+- [x] Distinguished the connected, up-to-date intranet vision across Copilot, SharePoint, Teams and Outlook from the sample's synthetic data, session-local actions and shipped host scope. No runtime, agent, media or package-version change is part of this documentation revision.
 
 **How to track:** leave a checkbox open until its exit condition passes. Add a dated evidence entry with the reviewer, build/seed revision, command or host scenario, and a link to the result. For a blocked check, leave it open and record the reason, owner and next action. A local harness, a valid package and a signed-in host prove different things.
 
