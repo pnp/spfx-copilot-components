@@ -40,6 +40,7 @@
     .tw-heading > p:last-child:not(.tw-kicker) { color: var(--tw-muted); margin: .7rem 0 0; max-width: 63ch; }
     .tw-panel > svg { display: block; width: 100%; height: auto; max-height: 12rem; margin: .5rem 0; }
     .tw-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin: .7rem 0 0; }
+    .tw-actions.tw-return { margin: 0 0 1rem; }
     button.tw-primary { background: var(--colorBrandBackground, #2456b8); border-color: transparent; color: var(--colorNeutralForegroundOnBrand, #fff); }
     .tw-notice { display: flex; align-items: center; width: 100%; gap: .85rem; padding: .85rem 1rem; background: var(--tw-notice); color: var(--tw-notice-text); border-color: transparent; }
     .tw-notice > span:nth-child(2) { flex: 1; }
@@ -47,6 +48,10 @@
     .tw-split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; gap: clamp(1rem, 3.6%, 3rem); }
     .tw-records { display: grid; list-style: none; padding: 0; margin: .85rem 0; gap: .65rem; }
     button.tw-listrow { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 1rem; align-items: center; text-align: left; width: 100%; padding: 1rem 1.15rem; border-radius: .7rem; }
+    button.tw-listrow.tw-withperson { grid-template-columns: auto minmax(0,1fr) auto; column-gap: .75rem; }
+    .tw-person { display: flex; gap: .65rem; align-items: center; margin-block-end: .8rem; }
+    .tw-person small { display: block; color: var(--tw-muted); }
+    .tw-post-author { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: center; margin-block-end: .3rem; }
     .tw-rowcopy { display: grid; grid-template-columns: minmax(0,1fr); gap: .28rem; line-height: 1.4; }
     .tw-rowcopy strong { font-size: 1.08rem; line-height: 1.3; font-weight: 640; }
     .tw-rowmeta { font-size: .78rem; font-weight: 600; color: var(--tw-muted); }

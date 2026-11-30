@@ -1,0 +1,26 @@
+.avatar {
+  width: 1.65rem;
+  aspect-ratio: 1;
+  flex: none;
+  align-self: center;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--colorNeutralBackground4, #e8ebf3);
+  color: var(--colorNeutralForeground1, #202942);
+  font: 650 .7rem/1 "Segoe UI", sans-serif;
+
+  &[data-size="medium"] { width: 2.65rem; font-size: 1rem; }
+  &[data-size="large"] { width: 3.5rem; font-size: 1.15rem; }
+  &[data-sheet="hr"] { background-image: url('./media/hr-profiles.jpg'); background-size: 600% 100%; }
+  &[data-sheet="tech"] { background-image: url('./media/tech-profiles.jpg'); background-size: 400% 100%; }
+}
+
+.label {
+  display: inline-flex;
+  gap: .45rem;
+  align-items: center;
+  vertical-align: middle;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}

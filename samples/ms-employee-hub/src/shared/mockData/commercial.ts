@@ -156,7 +156,7 @@ export interface Evidence {
 }
 export interface ActionFields { evidenceId: string; workstream: string; owner: string; checkpoint: string; due: string }
 export interface ActionReceipt {
-  readonly id: string; readonly evidence: Evidence; readonly fields: Readonly<ActionFields>; readonly at: string; readonly actor: string;
+  readonly id: string; readonly evidence: Evidence; readonly fields: Readonly<ActionFields>; readonly at: string; readonly actor: string; readonly actorId: string;
 }
 interface Register { evidence: readonly Evidence[]; receipts: readonly ActionReceipt[] }
 const empty: Register = Object.freeze({ evidence: Object.freeze([]), receipts: Object.freeze([]) });
@@ -225,7 +225,7 @@ export function recordAction(session: HubSession, fields: ActionFields, confirme
   if (message || !evidence) return { ok: false, message: message || 'Select fresh evidence.', checkedAt: now.getTime() };
   const prior = data.receipts.find(r => r.evidence.id === evidence.id);
   if (prior) return { ok: true, receipt: prior };
-  const receipt: ActionReceipt = Object.freeze({ id: `SLT-${1001 + data.receipts.length}`, evidence, fields: Object.freeze({ ...fields }), at: s.now.toISOString(), actor: s.actor.displayName });
+  const receipt: ActionReceipt = Object.freeze({ id: `SLT-${1001 + data.receipts.length}`, evidence, fields: Object.freeze({ ...fields }), at: s.now.toISOString(), actor: s.actor.displayName, actorId: s.actor.id });
   s.memory.set(registerKey(s), { ...data, receipts: Object.freeze(data.receipts.concat(receipt)) });
   return { ok: true, receipt };
 }

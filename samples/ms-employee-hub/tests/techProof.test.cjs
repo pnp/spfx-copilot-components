@@ -66,3 +66,49 @@ test('manager sees evidence and can edit before confirmation; employee landing c
     ui.draw({ id: 25, inputs: { requestId: 'EQ-4102', reviewer: true } }); assert.match(ui.text(), /Access denied/); assert.ok(!ui.text().includes('Robin Lake'));
   } finally { ui.close(); }
 });
+
+test('returning from equipment review clears the draft and preserves the independent queue', () => {
+  const s = session('alex', true); const ui = mount(25, s, { requestId: 'EQ-4102' });
+  try {
+    const detail = ui.el.querySelector('.tw-person [data-photo=true]');
+    assert.ok(detail); assert.equal(detail.getAttribute('aria-hidden'), 'true');
+    ui.field('Decision note', 'Abandoned decision note.');
+    ui.click('Request changes'); ui.click('Review decision'); ui.click('Back to decision queue');
+    assert.equal(document.activeElement.textContent, 'Equipment decisions');
+    assert.equal(ui.el.querySelector('[aria-pressed=true]').textContent, 'Pending');
+    assert.equal(api.reviewOrder(s, 'EQ-4102').revision, 1);
+    const rows = [...ui.el.querySelectorAll('.tw-listrow')];
+    assert.equal(rows.length, 2);
+    const robin = rows.find(row => row.textContent.includes('Robin Lake'));
+    assert.equal(robin.querySelector('[data-photo=true]').style.backgroundPosition, detail.style.backgroundPosition);
+    assert.notEqual(rows.find(row => row.textContent.includes('Devon Hale')).querySelector('[data-photo=true]').style.backgroundPosition, detail.style.backgroundPosition);
+    ui.click(robin.textContent.trim());
+    assert.equal(ui.el.querySelector('textarea').value, '');
+    assert.equal(ui.el.querySelector('[aria-pressed=true]').textContent, 'Approve');
+
+    ui.draw({ inputs: { requestId: 'EQ-4110', status: 'Approved' } });
+    assert.match(ui.text(), /not assigned to you/);
+    assert.doesNotMatch(ui.text(), /Fern Wells/);
+    assert.equal(ui.el.querySelectorAll('[data-photo=true]').length, 0);
+    ui.click('Back to decision queue');
+    assert.equal(ui.el.querySelector('[aria-pressed=true]').textContent, 'Approved');
+    assert.match(ui.text(), /No approved requests/);
+  } finally { ui.close(); }
+});
+
+test('ticket contact retains a portrait in the thread but a queue and renamed actor are not assigned one', () => {
+  const s = session('alex', true); const ui = mount(23, s, { ticketId: 'IT-2048' });
+  try {
+    const owner = () => [...ui.el.querySelectorAll('dd')].find(dd => /Mina|triage/.test(dd.textContent));
+    const [requester, contact] = ui.el.querySelectorAll('.tw-post-author [aria-hidden=true]');
+    assert.equal(requester.textContent, 'AL');
+    assert.equal(requester.hasAttribute('data-photo'), false);
+    assert.equal(contact.getAttribute('data-photo'), 'true');
+    assert.equal(owner().querySelector('[data-photo=true]').style.backgroundPosition, contact.style.backgroundPosition);
+    ui.field('Reply to the service desk', 'The desk dock is connected.');
+    ui.click('Send reply');
+    assert.equal(owner().textContent, 'Workplace triage');
+    assert.equal(owner().querySelector('[aria-hidden=true]'), null);
+    assert.equal(ui.el.querySelectorAll('.tw-post-author [data-photo=true]').length, 1);
+  } finally { ui.close(); }
+});

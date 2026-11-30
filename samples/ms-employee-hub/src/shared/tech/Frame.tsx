@@ -5,6 +5,8 @@ import { techDate, TechError, techMessage } from '../mockData/technology';
 import styles from './Tech.module.scss';
 import { WorkspaceNav } from './WorkspaceNav';
 import { TechIcon } from './Art';
+import { Avatar } from '../Avatar';
+import type { PersonIdentity } from '../Avatar';
 
 export type Props = SurfaceProps;
 export type Stage = 'information' | 'selection' | 'draft' | 'review' | 'receipt' | 'denied' | 'unavailable';
@@ -55,10 +57,10 @@ export function RecordChoices({label, value, rows, choose}: {label: string; valu
 export function Alert({ message }: { message: string }): React.ReactElement {
   return message ? <p className="tw-alert" role="alert">{message}</p> : <></>;
 }
-export interface RecordLink { id: string; meta: string; title: string; detail: string; open: () => void; badge?: string; icon?: 'chat' | 'device'; }
+export interface RecordLink { id: string; meta: string; title: string; detail: React.ReactNode; open: () => void; badge?: string; icon?: 'chat' | 'device'; person?: PersonIdentity; }
 export function RecordList({ rows }: { rows: RecordLink[] }): React.ReactElement {
-  return <ul className="tw-records">{rows.map(row => <li key={row.id}><button type="button" className={`tw-listrow${row.icon ? ' tw-withicon' : ''}`} onClick={row.open}>
-    {row.icon && <i className="tw-rowicon"><TechIcon name={row.icon}/></i>}
+  return <ul className="tw-records">{rows.map(row => <li key={row.id}><button type="button" className={`tw-listrow${row.person ? ' tw-withperson' : row.icon ? ' tw-withicon' : ''}`} onClick={row.open}>
+    {row.person ? <Avatar {...row.person} size="medium"/> : row.icon && <i className="tw-rowicon"><TechIcon name={row.icon}/></i>}
     <span className="tw-rowcopy"><span className="tw-rowmeta">{row.meta}</span>{' '}<strong>{row.title}</strong>{' '}<span className="tw-rowdetail">{row.detail}</span></span>
     {row.badge && <span className="tw-statuspill">{row.badge}</span>}
     <span className="tw-rowarrow" aria-hidden="true">→</span>

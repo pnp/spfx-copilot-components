@@ -5,7 +5,7 @@
 **Current checkpoint: local SLT validation candidate; not cleared for a tenant rollout or live keynote.** Use the [rehearsal scripts and package links](README.md#slt-rehearsal-material). The compiled checks load actual SPFx exports using simulated callbacks; only an authorized signed-in host can establish real Copilot routing, installation, focus and discovery.
 
 <!-- release-fingerprint -->
-SPFx **1.0.0.6**, 3,220,618 bytes; SHA-256 `b383e2ad907bf68d9afebb8f4c600f73c02230c9aabdb862103717277c192c45`. 30 Copilot tools, 34 web parts, five personal Teams apps and one separate Cowork plug-in. [Package fingerprints and evidence](assets/release-evidence.json).
+SPFx **1.0.0.7**, 3,258,489 bytes; SHA-256 `cfd4569544904c1004812d9b805ea2e5517bf84746d23422f023e93fdbf21006`. 30 Copilot tools, 34 web parts, five personal Teams apps and one separate Cowork plug-in. [Package fingerprints and evidence](assets/release-evidence.json).
 <!-- /release-fingerprint -->
 
 ### Contextual navigation and inline sizing - 2026-11-29
