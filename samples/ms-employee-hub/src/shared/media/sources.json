@@ -6,6 +6,7 @@
     {"file":"device-laptop.png","collection":"zava-it-concierge","original":"src/shared/assets/products/surface-laptop.png","usage":"Illustrative product-family cutout from the local sample, not the employee's exact model.","bytes":24357,"sha256":"aac7c77a8ca0ab0cf7843a05f7bf03d5183e54e90a479486d18cb551b9617550"},
     {"file":"device-headphones.png","collection":"microsoft/fluentui-emoji","original":"assets/Headphone/3D/headphone_3d.png","license":"MIT; see fluent-emoji-LICENSE.txt.","bytes":27986,"sha256":"e7c26d433340b1706f20c733558da412cbf70b1a95048d51a80eb0ed2c0a02c9"},
     {"file":"hr-profiles.jpg","collection":"zava-one-hub","original":"assets/media/faces","entry":"Johanna-Lorenz, Diego-Siciliani, Joni-Sherman, Lee-Gu, Megan-Bowen, Grady-Archie","usage":"Illustrative fictional profiles only. Six center crops, in order; lineage is recorded in the reference sample's assets/media-provenance.json.","bytes":33795,"sha256":"53b55dd9ffe65b786ce0e8c113361947a5917984ca9d02ef99840dcd576ddc79"},
+    {"file":"tech-profiles.jpg","collection":"zava-one-hub","original":"assets/media/faces","entry":"Nestor-Wilke, Pradeep-Gupta, Isaiah-Langer, Miriam-Graham","usage":"Illustrative fictional profiles only. Four 144px center crops for the equipment requesters and service desk contact, in order; lineage is recorded in the reference sample's assets/media-provenance.json.","bytes":28184,"sha256":"9ef5e3e2cbbf0dc793d9d46225aaad762a27479b4a9f60c6c854f8c76647e026"},
     {
       "file": "company-cover.jpg",
       "collection": "microsoft",

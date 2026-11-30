@@ -16,6 +16,7 @@ for (const ext of ['.ts', '.tsx']) require.extensions[ext] = (module, filename) 
   });
   module._compile(outputText, filename);
 };
+require.extensions['.scss'] = module => { module.exports = {}; };
 const c = require('../src/shared/mockData/commercial.ts');
 const Business = require('../src/shared/business/Business.tsx').default;
 const { leadGeometry } = require('../src/shared/business/LeadReview.tsx');

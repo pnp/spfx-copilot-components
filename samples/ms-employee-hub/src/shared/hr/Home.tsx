@@ -6,6 +6,7 @@ import {
 } from '../mockData/people';
 import { Action, useStage } from './Frame';
 import Portrait from './Portrait';
+import { Avatar } from '../Avatar';
 
 type SymbolName = 'privacy' | 'sun' | 'reward' | 'book' | 'people';
 export function Mark({name}: {name: SymbolName}): React.ReactElement {
@@ -32,12 +33,13 @@ export default function Home(p: SurfaceProps): React.ReactElement {
   const w = benefitWindow(s, 'current'), checklist = benefitChecklist(s, 'health', 'current');
   const team = allowedTeam(s), forecast = team ? coverage(s, team, 'next') : undefined, queue = team ? reviewQueue(s, 'pending') : undefined;
   const dates = [0,1,2,3,4].map(i => shiftDay(week,i));
+  const displayName = s.actor.displayName.trim();
   return <section className="hrw-home hrw-edition" data-layout={`hr-personal-home-${p.mode}-information`} aria-label="HRweb home">
     <div className="hrw-mast"><span className="hrw-kicker"><i aria-hidden="true"/> Your personal HRweb <span>/</span> Working life</span>
       <span className="hrw-private-tag"><Mark name="privacy"/>Personal workspace</span></div>
     <section className="hrw-hero" aria-label="Welcome">
       <div className="hrw-welcome"><span className="hrw-kicker">Your space to thrive <span>/</span> {dayLabel(date)}</span>
-        <h2>{s.actor.displayName.trim() ? <>{greeting},<br/><em>{s.actor.displayName.trim()}.</em></> : <>{greeting}.</>}</h2>
+        <h2>{displayName ? <>{greeting},<em className="hrw-welcome-name"><Avatar id={s.actor.id} name={displayName} size="medium"/><span>{displayName}.</span></em></> : <>{greeting}.</>}</h2>
         <p>A little clarity for today.<br/>More room for what comes next.</p>
         <Action onClick={() => steps.length ? navigate(steps[0].id, steps[0].inputs) : navigate(15)}>
           {steps.length ? 'Open my next step' : 'Plan time away'} <span aria-hidden="true">→</span></Action>

@@ -2,10 +2,11 @@ import * as React from 'react';
 import type { SurfaceProps } from '../types';
 import {
   allowedTeam, canReview, commandId, coverage, dayLabel, decideLeave, decisionValidation, leaveActionSession, monday,
-  leaveName, peopleSource, requesterProfile, reviewEvidence, reviewQueue, shiftDay, teamLabel, today
+  leaveName, peopleSource, requesterRole, reviewEvidence, reviewQueue, shiftDay, teamLabel, today
 } from '../mockData/people';
 import type { CoverageDay } from '../mockData/people';
 import { Action, Choices, Detail, ErrorNote, Field, Receipt, Source, Task, valueOf } from './Frame';
+import { Avatar, PersonLabel } from '../Avatar';
 
 function Denied({p}: {p: SurfaceProps}): React.ReactElement {
   return <Task p={p} slug={p.id === 16 ? 'coverage' : 'leave-decisions'} label="Workplace resources" title="Assigned reviewers only."
@@ -45,10 +46,6 @@ export function Coverage(p: SurfaceProps): React.ReactElement {
     <Source>{peopleSource.calendar} · Capacity forecast · No individual absence reasons</Source>
   </Task>;
 }
-function RequesterAvatar({name, profile}: {name: string; profile: ReturnType<typeof requesterProfile>}): React.ReactElement {
-  return <span className="hrw-avatar" aria-hidden="true" data-photo={profile ? true : undefined}
-    style={profile ? {backgroundPosition: `${profile.tile * 20}% center`} : undefined}>{!profile && name.slice(0, 1)}</span>;
-}
 export function Review(p: SurfaceProps): React.ReactElement {
   const [status, filter] = React.useState(valueOf(p, 'status', 'all'));
   const [query, search] = React.useState('');
@@ -74,22 +71,21 @@ export function Review(p: SurfaceProps): React.ReactElement {
     !inQueue && item.ok && item.value.row.status === 'pending' ? 'draft' : 'selection';
   return <Task p={p} slug="leave-decisions" label="Manager / Assigned requests" title={inQueue ? 'Time-off reviews.' : 'Review time off.'} lead="Select a colleague’s request to check coverage and record a decision." stage={stage} scope={{filters:{status}}}
     backAction={inQueue ? undefined : {label: 'Back to requests', onClick: () => selectRow('')}}>
-    {receipt && <Receipt title="Decision recorded in this session" reference={receipt}>{item.ok && item.value.row.employeeName} · {decision === 'approved' ? 'Approved' : 'Declined'}. The request and entitlement are updated below and in the employee’s ledger.</Receipt>}
+    {receipt && <Receipt title="Decision recorded in this session" reference={receipt}>{item.ok && <><PersonLabel person={{ id: item.value.row.employeeId, name: item.value.row.employeeName }}/> · </>}{decision === 'approved' ? 'Approved' : 'Declined'}. The request and entitlement are updated below and in the employee’s ledger.</Receipt>}
     {inQueue ? <><div className="hrw-ledger-controls"><Choices label="Filter requests by status" value={status}
       items={(['all','pending','approved','declined'] as const).map(s => [s,`${s==='all'?'All':s[0].toUpperCase()+s.slice(1)} (${all.ok ? all.value.filter(r=>s==='all'||r.status===s).length : 0})`])}
       onChange={s=>{filter(s);setLimit(4);selectRow('');}}/><Field label="Find a requester"><input type="search" value={query} onChange={e=>{search(e.target.value);setLimit(4);}} placeholder="Name or request ID"/></Field></div>
-      {rows.ok ? <ul className="hrw-review-queue" aria-label="Assigned leave requests">{visible.slice(0,limit).map(r=>{
-        const profile=requesterProfile(r.employeeId);
-        return <li key={r.id}><button type="button" className="hrw-review-row" data-updated={!!receipt && r.id===id} onClick={()=>selectRow(r.id)}>
-          <RequesterAvatar name={r.employeeName} profile={profile}/>
-          <span className="hrw-person"><strong>{r.employeeName}</strong><small>{profile?.role || 'Team member'} · {r.id}</small></span>
+      {rows.ok ? <ul className="hrw-review-queue" aria-label="Assigned leave requests">{visible.slice(0,limit).map(r=>
+        <li key={r.id}><button type="button" className="hrw-review-row" data-updated={!!receipt && r.id===id} onClick={()=>selectRow(r.id)}>
+          <Avatar id={r.employeeId} name={r.employeeName} size="medium"/>
+          <span className="hrw-person"><strong>{r.employeeName}</strong><small>{requesterRole(r.employeeId)} · {r.id}</small></span>
           <span className="hrw-request-dates"><strong>{r.start===r.end?dayLabel(r.start):`${dayLabel(r.start,true)} – ${dayLabel(r.end)}`}</strong><small>{leaveName[r.type]} · {r.days.length} {r.days.length===1?'workday':'workdays'}</small></span>
-          <b className="hrw-status" data-status={r.status}>{r.status==='pending'?'Pending':r.status==='approved'?'Approved':'Declined'}</b><span aria-hidden="true">›</span></button></li>;
-      })}</ul> : <ErrorNote>{rows.message}</ErrorNote>}
+          <b className="hrw-status" data-status={r.status}>{r.status==='pending'?'Pending':r.status==='approved'?'Approved':'Declined'}</b><span aria-hidden="true">›</span></button></li>
+      )}</ul> : <ErrorNote>{rows.message}</ErrorNote>}
       {visible.length>limit&&<Action secondary onClick={()=>setLimit(limit+4)}>Show more requests</Action>}
       {rows.ok&&!visible.length&&<p role="status">{query?'No requests match this search.':'No assigned requests match this status.'}</p>}</> :
       (matches || prepared) && item.ok ? <div className="hrw-columns"><article className="hrw-paper">
-          <header className="hrw-review-heading"><RequesterAvatar name={item.value.row.employeeName} profile={requesterProfile(item.value.row.employeeId)}/>
+          <header className="hrw-review-heading"><Avatar id={item.value.row.employeeId} name={item.value.row.employeeName} size="large"/>
             <div><span className="hrw-kicker">{item.value.row.id} · Revision {item.value.row.revision} · {item.value.row.status}</span>
               <h3>{item.value.row.employeeName}</h3></div></header>
           <p>{dayLabel(item.value.row.start)} – {dayLabel(item.value.row.end)} · {item.value.row.days.length} working {item.value.row.days.length === 1 ? 'day' : 'days'}</p>

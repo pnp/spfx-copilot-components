@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { PersonLabel } from '../Avatar';
 import type { SurfaceProps } from '../types';
 import {
   allowedTeam, balance, commandId, coverage, dayLabel, defaultRange, leaveActionSession, leaveName, leaveTypes,
@@ -80,6 +81,8 @@ export function TimeRequest(p: SurfaceProps): React.ReactElement {
   const short = forecast?.ok ? forecast.value.filter(d => d.band === 'Cover needed').length : undefined;
   const requests = listing ? myTimeAway(p.session) : [];
   const annual = listing ? balance(p.session, 'annual', 'current') : undefined;
+  const approver = leaveApprover(p.session);
+  const approverLabel = approver.person ? <PersonLabel person={approver.person}>{approver.label}</PersonLabel> : approver.label;
   return <Task p={p} slug="time-request" label="Time off / Private to you" title={listing ? 'Your time off.' : receipt ? 'Time off submitted.' : review ? 'Review your time away.' : 'Request time off.'}
     lead={receipt ? 'Your request is pending a separate review.' : 'Try a date range and see its effect on your available time.'} stage={stage}
     backAction={stage === 'draft' ? {label: 'Back to requests', onClick: showRequests} : undefined}>
@@ -89,11 +92,11 @@ export function TimeRequest(p: SurfaceProps): React.ReactElement {
         <li key={r.id}><time dateTime={r.start}>{dayLabel(r.start, true)}</time><span><strong>{leaveName[r.type]} · {r.start === r.end ? dayLabel(r.start) : `${dayLabel(r.start,true)} – ${dayLabel(r.end)}`}</strong>
           <small>{r.workingDays} working {r.workingDays === 1 ? 'day' : 'days'} · {r.id}</small></span><b data-status={r.status}>{r.status === 'pending' ? 'Pending approval' : r.status === 'approved' ? 'Approved' : 'Declined'}</b></li>)}</ul>
       {!requests.length && <p>No time-off requests submitted yet.</p>}{requests.length > limit && <Action secondary onClick={() => setLimit(limit+3)}>Show more requests</Action>}</> :
-      receipt ? <><Receipt title="Request received in this session" reference={receipt}>{leaveName[draft.type as keyof typeof leaveName]} · {dayLabel(draft.start)} – {dayLabel(draft.end)} · {review?.quote.days.length} working {review?.quote.days.length === 1 ? 'day' : 'days'}. Pending approval from {leaveApprover(p.session)}. No HR system was contacted.</Receipt>
+      receipt ? <><Receipt title="Request received in this session" reference={receipt}>{leaveName[draft.type as keyof typeof leaveName]} · {dayLabel(draft.start)} – {dayLabel(draft.end)} · {review?.quote.days.length} working {review?.quote.days.length === 1 ? 'day' : 'days'}. Pending approval from {approverLabel}. No HR system was contacted.</Receipt>
       <div className="hrw-actions"><Action onClick={showRequests}>View submitted requests</Action><Action secondary onClick={() => p.navigate(14, {leaveType: draft.type, period: draft.start.slice(0, 4) === today(p.session).slice(0, 4) ? 'current' : 'next'})}>See updated ledger</Action></div></> :
       <div className="hrw-columns"><article className="hrw-paper">{p.mode === 'full' && <span className="hrw-kicker">{review ? '02 / Review' : '01 / Choose dates'}</span>}
         {review ? <><h3>{leaveName[review.quote.draft.type as keyof typeof leaveName]}</h3>
-          <p>{dayLabel(draft.start)} – {dayLabel(draft.end)}<br/>Approver: {leaveApprover(p.session)}.</p>{draft.note?.trim() && <blockquote className="hrw-private-text">{draft.note.trim()}</blockquote>}</> :
+          <p>{dayLabel(draft.start)} – {dayLabel(draft.end)}<br/>Approver: {approverLabel}.</p>{draft.note?.trim() && <blockquote className="hrw-private-text">{draft.note.trim()}</blockquote>}</> :
           <>{p.mode === 'full' && <h3>When would you like to be away?</h3>}<TypeField type={draft.type} select={type => edit({type})}/>
             <div className="hrw-dates"><Field label="Start date"><input type="date" value={draft.start} min={shiftDay(today({...p.session, now:basis}), 1)} onChange={e => edit({start: e.target.value})}/></Field>
               <Field label="End date"><input type="date" value={draft.end} min={draft.start} onChange={e => edit({end: e.target.value})}/></Field></div>

@@ -1,4 +1,5 @@
 import type { SurfaceProps } from '../types';
+import type { PersonIdentity } from '../Avatar';
 import { rehearsalLead } from './session';
 
 type Session = SurfaceProps['session'];
@@ -43,10 +44,10 @@ export const guides = [
 ] as const;
 export type Guide = (typeof guides)[number];
 export interface Device { id: string; type: string; name: string; alias: string; posture: string; checkIn: string; refresh: string; }
-export interface Post { author: string; body: string; at: string; }
+export interface Post { author: string; person?: PersonIdentity; body: string; at: string; }
 export interface Ticket {
   id: string; owner: string; title: string; category: string; deviceId: string; guideId: string; impact: string;
-  status: 'Open' | 'Resolved'; queue: string; next: string; updated: string; revision: number; thread: readonly Post[];
+  status: 'Open' | 'Resolved'; queue: string; next: string; nextPerson?: PersonIdentity; updated: string; revision: number; thread: readonly Post[];
 }
 export interface Order {
   id: string; owner: string; requester: string; assignee: string; itemId: string; rationale: string;
@@ -104,15 +105,16 @@ function store(s: Session): Store {
   let data = s.memory.get(storeKey) as Store | undefined;
   if (!data) {
     const updated = shifted(s.now, -1);
+    const contact = { id: 'mina', name: 'Mina' };
     data = {
       primary: s.actor.id, preferences: new Map(), access: [], orders: seedOrders(s),
       devices: [
         { id: 'work-laptop', type: 'Laptop', name: 'Studio laptop 14', alias: 'Primary work device', posture: 'Update ready', checkIn: shifted(s.now, -0.02), refresh: shifted(s.now, 98) },
         { id: 'work-headset', type: 'Headset', name: 'Focus headset', alias: 'Desk audio', posture: 'Up to date', checkIn: shifted(s.now, -0.4), refresh: shifted(s.now, 203) }
       ],
-      tickets: [{ id: 'IT-2048', owner: s.actor.id, title: 'Display flickers after waking', deviceId: 'work-laptop', category: 'Hardware', guideId: '', impact: 'One device', status: 'Open', queue: 'Workplace', next: 'Mina · Workplace', updated, revision: 1, thread: [
+      tickets: [{ id: 'IT-2048', owner: s.actor.id, title: 'Display flickers after waking', deviceId: 'work-laptop', category: 'Hardware', guideId: '', impact: 'One device', status: 'Open', queue: 'Workplace', next: 'Mina · Workplace', nextPerson: contact, updated, revision: 1, thread: [
         { author: 'You', body: 'The second screen briefly goes dark after the laptop wakes.', at: shifted(s.now, -2) },
-        { author: 'Mina · Workplace', body: 'I am checking the dock firmware against the supported display profile.', at: updated }
+        { author: 'Mina · Workplace', person: contact, body: 'I am checking the dock firmware against the supported display profile.', at: updated }
       ] }]
     };
     s.memory.set(storeKey, data);
@@ -198,7 +200,7 @@ export function updateConversation(s: Session, id: string, rev: number, action: 
   if ((action === 'Reopen') !== (row.status === 'Resolved')) fail('invalid', 'This action is not available in the current ticket state.');
   const at = s.now.toISOString();
   const message = action === 'Reply' ? text(body, 'Reply', 3) : action === 'Resolve' ? 'Marked resolved by the requester.' : 'Reopened by the requester.';
-  const next: Ticket = { ...row, status: action === 'Resolve' ? 'Resolved' : 'Open', next: action === 'Resolve' ? 'No action needed' : `${row.queue} triage`, updated: at, revision: row.revision + 1, thread: row.thread.concat({ author: 'You', body: message, at }) };
+  const next: Ticket = { ...row, status: action === 'Resolve' ? 'Resolved' : 'Open', next: action === 'Resolve' ? 'No action needed' : `${row.queue} triage`, nextPerson: undefined, updated: at, revision: row.revision + 1, thread: row.thread.concat({ author: 'You', body: message, at }) };
   const data = store(s); data.tickets[data.tickets.indexOf(row)] = next; changed(s); return next;
 }
 export const services = [

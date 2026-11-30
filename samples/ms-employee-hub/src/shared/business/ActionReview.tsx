@@ -4,12 +4,13 @@ import { useHubVisibleScope } from '../../hosts/VisibleScope';
 import { actionError, captureEvidence, channelNames, checkpoints, commercialMarkets, driverNames, drivers, fiscalCut, forecast, leadFlow, nextReview, opportunityLink, ownerRoles, rate, receipts, recordAction, resolveEvidence, signed } from '../mockData/commercial';
 import type { ActionFields, ActionReceipt, Channel, Driver, Evidence, Period, Workstream } from '../mockData/commercial';
 import { Folio, Heading, Keys, MarketFilter, PeriodFilter, printDate, SelectField, Stamp } from './layout';
+import { PersonLabel } from '../Avatar';
 
 function Citation({ evidence: e }: { evidence: Evidence }): React.ReactElement {
   return <div className="slt-citation"><Keys n="E">Original evidence</Keys><strong>{e.citation}</strong><p><b>{e.market}</b> · {e.quarter} · cut {e.asOf} UTC</p></div>;
 }
 function Receipt({ r, compact }: { r: ActionReceipt; compact: boolean }): React.ReactElement {
-  const history = <><dt>Checkpoint</dt><dd>{r.fields.checkpoint}</dd><dt>Recorded by</dt><dd>{r.actor} · <time dateTime={r.at}>{printDate(r.at)} at {r.at.slice(11,16)} UTC</time></dd></>;
+  const history = <><dt>Checkpoint</dt><dd>{r.fields.checkpoint}</dd><dt>Recorded by</dt><dd><PersonLabel person={{ id: r.actorId, name: r.actor }}/> · <time dateTime={r.at}>{printDate(r.at)} at {r.at.slice(11,16)} UTC</time></dd></>;
   return <div><p className="slt-status"><i aria-hidden="true">✓</i> Recorded locally <b>{r.id}</b></p><h3>{r.evidence.title}</h3><Citation evidence={r.evidence}/>
     <dl className="slt-facts"><dt>Accountable role</dt><dd>{r.fields.owner}</dd><dt>Due at review</dt><dd>{r.fields.due} UTC</dd><dt>Revisit</dt><dd>{r.evidence.measure}</dd>
       {!compact && history}</dl>

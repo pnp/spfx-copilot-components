@@ -1,4 +1,5 @@
 import type { HubSession } from '../types';
+import type { PersonIdentity } from '../Avatar';
 import { employeeFixture, rehearsalLead } from './session';
 import { dayKind, referenceClose, shiftDay } from './companyBrief';
 export { dayKind, referenceClose, shiftDay } from './companyBrief';
@@ -49,16 +50,18 @@ function leaveAssignment(employeeId: string): {reviewerId: string; teamId: strin
   return employeeId === peopleSource.reviewerId ? {reviewerId: 'operations-reviewer', teamId: 'operations'} :
     {reviewerId: peopleSource.reviewerId, teamId: peopleSource.teamId};
 }
-export function leaveApprover(s: HubSession): string {
-  return leaveAssignment(s.actor.id).reviewerId === peopleSource.reviewerId ? 'Alex · People manager' : 'Operations people manager';
+export function leaveApprover(s: HubSession): { label: string; person?: PersonIdentity } {
+  return leaveAssignment(s.actor.id).reviewerId === peopleSource.reviewerId ?
+    { label: `${rehearsalLead.displayName} · People manager`, person: { id: rehearsalLead.id, name: rehearsalLead.displayName } } :
+    { label: 'Operations people manager' };
 }
 export type RequestStatus = 'pending' | 'approved' | 'declined';
-const reviewerProfiles: Record<string, {tile: number; role: string}> = {
-  maya: {tile:0,role:'Program manager'}, theo: {tile:1,role:'Experience designer'}, jo: {tile:2,role:'Service designer'},
-  ren: {tile:3,role:'Operations specialist'}, employee: {tile:4,role:'Team member'}, alex: {tile:5,role:'People manager'}
+const reviewerRoles: Record<string, string> = {
+  maya: 'Program manager', theo: 'Experience designer', jo: 'Service designer',
+  ren: 'Operations specialist', employee: 'Team member', alex: 'People manager'
 };
-export function requesterProfile(id: string): {tile: number; role: string} | undefined {
-  return Object.prototype.hasOwnProperty.call(reviewerProfiles, id) ? reviewerProfiles[id] : undefined;
+export function requesterRole(id: string): string {
+  return Object.prototype.hasOwnProperty.call(reviewerRoles, id) ? reviewerRoles[id] : 'Team member';
 }
 type Result<T> = { ok: true; value: T } | { ok: false; message: string };
 const good = <T>(value: T): Result<T> => ({ok: true, value});

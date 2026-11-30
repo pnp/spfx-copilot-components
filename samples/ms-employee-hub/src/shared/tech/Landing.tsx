@@ -2,6 +2,8 @@ import * as React from 'react';
 import { canReview, devices, eligibleOrders, guides, myTickets, serviceHealth, techDate } from '../mockData/technology';
 import { DeviceArt, TechIcon } from './Art';
 import { Frame, Heading, Primary, Props, RecordList } from './Frame';
+import { PersonLabel } from '../Avatar';
+import { NextOwner } from './Conversation';
 
 export function Home(p: Props): React.ReactElement {
   const inventory = devices(p.session); const device = inventory[0];
@@ -11,6 +13,7 @@ export function Home(p: Props): React.ReactElement {
   const help = (): void => p.navigate(22, device ? { deviceId: device.id } : {});
   const hour = p.session.now.getHours();
   const salutation = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const { id, displayName } = p.session.actor;
   if (p.mode === 'inline') return <Frame p={p} route="service-home" stage="information"><Heading kicker="Employee technology desk" title="More flow. Less friction." lead={`Active conversations: ${conversations.length}. Assigned devices: ${inventory.length}.`}/><div className="tw-actions"><Primary onClick={help}>Get IT help</Primary><button type="button" onClick={() => p.navigate(23)}>All my requests</button></div></Frame>;
   const shortcuts = [
     { title: 'Something not working?', detail: 'Start a support request', icon: 'chat', open: help },
@@ -21,7 +24,7 @@ export function Home(p: Props): React.ReactElement {
   return <Frame p={p} route="service-home" stage="information">
     <div className="tw-edition"><span>Employee technology desk</span><time dateTime={p.session.now.toISOString()}>{techDate(p.session.now.toISOString())}</time></div>
     <div className="tw-welcome">
-      <div className="tw-welcomecopy"><p className="tw-kicker">{salutation}{p.session.actor.displayName ? `, ${p.session.actor.displayName}` : ''}</p>
+      <div className="tw-welcomecopy"><p className="tw-kicker">{displayName ? <PersonLabel person={{ id, name: displayName }}>{salutation}, {displayName}</PersonLabel> : salutation}</p>
         <h1 data-tech-heading tabIndex={-1}>More flow.<br/><em>Less friction.</em></h1>
         <p className="tw-deck">Your technology should open doors.<br/>Let’s keep your work moving.</p>
         <div className="tw-welcomeactions"><Primary onClick={help}><TechIcon name="plus"/>Get IT help</Primary><button className="tw-textlink" type="button" onClick={() => p.navigate(23)}>All my requests <TechIcon name="arrow"/></button></div>
@@ -35,7 +38,7 @@ export function Home(p: Props): React.ReactElement {
     {notice && <button className="tw-notice tw-campusnotice" type="button" onClick={() => p.navigate(20, { serviceId: notice.id, officeId: notice.office })}><TechIcon name="bell"/><span><b>A note for your campus day</b><small>{notice.label} · {notice.site}. {notice.event}</small></span><span className="tw-noticego">View service update <TechIcon name="arrow"/></span></button>}
     <div className="tw-shortcuts">{shortcuts.map(s => <button key={s.title} type="button" onClick={s.open} aria-label={s.title}><TechIcon name={s.icon}/><span><b>{s.title}</b><small>{s.detail}</small></span><TechIcon name="launch"/></button>)}</div>
     <div className="tw-daygrid"><section><p className="tw-kicker">Active conversations</p><div className="tw-sectionhead"><h2>Right where you left off.</h2><button className="tw-textlink" type="button" onClick={() => p.navigate(23)}>View requests <TechIcon name="arrow"/></button></div>
-      {conversations.length ? <RecordList rows={conversations.slice(0, 3).map(t => ({ id: t.id, meta: `${t.id} / ${t.category} support`, title: t.title, detail: `Next owner: ${t.next}`, badge: t.status, icon: 'chat', open: () => p.navigate(23, { ticketId: t.id }) }))}/> : <p>No open tickets need attention.</p>}
+      {conversations.length ? <RecordList rows={conversations.slice(0, 3).map(t => ({ id: t.id, meta: `${t.id} / ${t.category} support`, title: t.title, detail: <>Next owner: <NextOwner row={t}/></>, badge: t.status, icon: 'chat', open: () => p.navigate(23, { ticketId: t.id }) }))}/> : <p>No open tickets need attention.</p>}
     </section><aside className="tw-devicefeature"><p className="tw-kicker">Your everyday companion</p><h2>A little care.<br/>A lot of good work.</h2>
       {device ? <><DeviceArt type={device.type}/><div className="tw-devicecaption"><div><strong>{device.name}</strong><small>{device.alias}</small></div><span className="tw-statuspill">{device.posture}</span></div></> : <p>No devices are assigned in this session.</p>}
       <div className="tw-actions"><button type="button" className="tw-textlink" onClick={() => p.navigate(19)}>Your device details <TechIcon name="arrow"/></button><button type="button" className="tw-textlink" onClick={() => p.navigate(24)}>Order equipment</button></div>
