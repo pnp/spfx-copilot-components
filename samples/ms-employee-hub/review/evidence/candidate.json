@@ -1,13 +1,13 @@
 {
   "scope": "Local synthetic review evidence. Source and package evidence are not authenticated host or tenant acceptance.",
-  "generated": "2026-11-29T14:53:54.994Z",
+  "generated": "2026-11-30T15:03:45.075Z",
   "catalog": 30,
   "webParts": 34,
   "largestRawJs": {
-    "name": "ClientSideAssets/employee-hub-webparts_a348e4ca0169ee4b6d34.js",
+    "name": "ClientSideAssets/employee-hub-webparts_4f794caee3c09d3d08f5.js",
     "bytes": 125292
   },
-  "offlineStudioSha256": "a05986596e569ef70bc6d593fe3807f087cedf953f7264f6397a996175c4316b",
+  "offlineStudioSha256": "187f219f47ba518198dc2449ba6b2406e8e1bf0545e9c680408555b7b626db48",
   "negativeRoutingPairs": 30,
   "parameterizedExamples": 30,
   "zoomChecks": 64,
@@ -20,7 +20,7 @@
     "Latest news lists three published stories; keyboard expansion, bookmarking and the full reader retain the chosen story.",
     "Location-based room search, explicit selection and confirmation, retained full-screen criteria and same-slot conflict on a second search.",
     "Mandatory learning timeline and recorded section, isolated benefits planning windows, and explicitly revealed, re-masked pay split.",
-    "Personal request history → dated request with optional private handoff → confirmation and pending row; independent manager searches a photographed requester and sees the confirmed decision on the updated row.",
+    "Personal request history → dated request → confirmation and pending row; manager decision with a retained portrait and updated row. Both return actions sit clear of the content and restore keyboard focus without clearing the assigned queue search.",
     "Device passport switches both the selected asset and its local campaign/product artwork; laptop on a narrow dark canvas, headset at inline width.",
     "Explorer lists all 28 components with unique, copyable example prompts; search and preview do not invoke a task.",
     "Company newsroom saves, scoped search, geographic office-to-room handoff, corporate objectives and 21 inspectable public closing prices.",
@@ -155,13 +155,13 @@
   "packages": [
     {
       "file": "sharepoint/solution/ms-employee-hub.sppkg",
-      "bytes": 3220529,
-      "sha256": "9693fac07f0cd6f0063f11f37fd58b051ecf2fbae955916ef91eb8cf05f114ca"
+      "bytes": 3220618,
+      "sha256": "b383e2ad907bf68d9afebb8f4c600f73c02230c9aabdb862103717277c192c45"
     },
     {
       "file": "teams/employee-hub.zip",
       "bytes": 10781,
-      "sha256": "895e1c16d3eb32a2e4386d976ada40d84408dc769a3a6217654be1020a8b8be8"
+      "sha256": "ebb4b0237e1b7ffb9cedb5804bee5446899e8783d89ca3effe437c22f98ac3c4"
     },
     {
       "file": "release/teams/employee-hub-hub.zip",
@@ -312,14 +312,14 @@
     {
       "image": "screens/leave-decision-detail.png",
       "width": 745,
-      "height": 684,
-      "sha256": "c2eaa0452e536bb4fb860bf990824136b8c548bae320b6867149abf81184a8c8"
+      "height": 700,
+      "sha256": "83ba67053e526b70b9fdc15acbf7c8734886c3fa02710ded31ec95219ea6937d"
     },
     {
       "image": "screens/leave-decision-updated.png",
       "width": 745,
       "height": 837,
-      "sha256": "8f775a9b710a55c65e1bb012811c7555f4420708aff6174c0c0be4a490be63ed"
+      "sha256": "5b9c9fe77d149aa644a0ed847d60eb381bae22af56c6e343fa369f2e3bc8363c"
     },
     {
       "image": "screens/news-story-open.png",

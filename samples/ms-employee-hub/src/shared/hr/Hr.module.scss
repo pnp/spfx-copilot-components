@@ -89,6 +89,7 @@
     .hrw-welcome p { color: var(--hr-muted); font-size: clamp(1.09rem, 2.05cqw, 1.78rem); line-height: 1.38; letter-spacing: -.025em; margin: .9em 0 1.1em; }
     .hrw-first-due { display: block; margin-top: .6rem; color: var(--hr-muted); font-size: .79rem; }
     .hrw-actions, .hrw-tools { display: flex; gap: .65rem; flex-wrap: wrap; align-items: center; }
+    .hrw-task-back { margin-block-end: 1rem; }
     .hrw-primary, .hrw-secondary { border-radius: .4rem; font-weight: 625; padding: .62rem 1rem; min-height: 2.55rem; line-height: 1.3; }
     .hrw-primary { border: 1px solid transparent; background: var(--hr-action); color: var(--hr-on-action); }
     .hrw-primary span { padding-inline-start: .45rem; }

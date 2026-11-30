@@ -84,8 +84,21 @@ export async function rehearse(page,url,images,cue){
   legend.forEach((text,i)=>assert(Math.abs(coverage[i]/10-Number(text.match(/([\d.]+)%/)[1]))<.16));await capture('pay-split-revealed.png');
   await page.getByRole('button',{name:'Hide values'}).click();assert.equal(await pie.count(),0);
   steps.push('Mandatory learning timeline and recorded section, isolated benefits planning windows, and explicitly revealed, re-masked pay split.');
+  const backToRequests=page.getByRole('button',{name:'Back to requests',exact:true});
+  const assertReturnSpacing=async()=>{
+    const [back,body]=await Promise.all([backToRequests.boundingBox(),page.locator('.hrw-paper').boundingBox()]);
+    assert.ok(back&&body,'The return button and content are visible');
+    assert.ok(Math.abs(back.x-body.x)<1,'The return button aligns with the content');
+    assert.ok(body.y-back.y-back.height>=12,'The return button clears the content border and keyboard focus outline');
+  };
+  const returnToRequests=async title=>{
+    await backToRequests.press('Enter');
+    assert.equal(await heading(title).evaluate(el=>el===el.ownerDocument.activeElement),true);
+  };
   await open(15,{actor:'employee'});await inlineWidth();const mine=page.getByRole('list',{name:'Your submitted time-off requests'});
   assert.equal(await mine.getByRole('listitem').count(),3);await page.getByRole('button',{name:'Request new time off'}).click();
+  await assertReturnSpacing();await returnToRequests('Your time off.');
+  await page.getByRole('button',{name:'Request new time off'}).click();
   await page.getByRole('button',{name:'Sick leave',exact:true}).click();await page.getByLabel('Start date',{exact:true}).fill('2026-11-30');await page.getByLabel('End date',{exact:true}).fill('2026-12-01');
   await page.getByLabel('Note for your manager (optional)').fill('Coverage handoff arranged.');await page.getByRole('button',{name:'Review request'}).click();
   await heading('2 eligible workdays').waitFor();await capture('time-off-review.png');await page.getByRole('button',{name:'Confirm time-off request'}).click();
@@ -99,13 +112,17 @@ export async function rehearse(page,url,images,cue){
   const jo=assigned.getByRole('button',{name:/Jo Ellis.*TA-104/});
   const portrait=scope=>scope.locator('[data-photo=true]').evaluate(n=>[getComputedStyle(n).backgroundImage,getComputedStyle(n).backgroundPosition]);
   const queuePortrait=await portrait(jo);await jo.click();
+  await page.setViewportSize({width:320,height:844});await assertReturnSpacing();
+  await returnToRequests('Time-off reviews.');
+  assert.equal(await page.getByRole('searchbox',{name:'Find a requester'}).inputValue(),'Jo Ellis');
+  await inlineWidth();await jo.click();await assertReturnSpacing();
   const detailHeader=page.locator('article header').filter({has:heading('Jo Ellis')});
   assert.deepEqual(await portrait(detailHeader),queuePortrait);await capture('leave-decision-detail.png');
   await page.getByRole('button',{name:'Approve',exact:true}).click();await page.getByLabel('Decision note').fill('Coverage checked for this workday.');
-  await page.getByRole('button',{name:'Review decision'}).click();assert.deepEqual(await portrait(detailHeader),queuePortrait);
+  await page.getByRole('button',{name:'Review decision'}).click();await assertReturnSpacing();assert.deepEqual(await portrait(detailHeader),queuePortrait);
   await page.getByRole('button',{name:'Confirm decision'}).click();await heading('Decision recorded in this session').waitFor();
   await page.getByRole('searchbox',{name:'Find a requester'}).fill('');assert.match(await assigned.getByRole('button',{name:/TA-104/}).innerText(),/Approved/);await capture('leave-decision-updated.png');
-  steps.push('Personal request history → dated request with optional private handoff → confirmation and pending row; independent manager searches a photographed requester and sees the confirmed decision on the updated row.');
+  steps.push('Personal request history → dated request → confirmation and pending row; manager decision with a retained portrait and updated row. Both return actions sit clear of the content and restore keyboard focus without clearing the assigned queue search.');
   await open(19);await inlineWidth();
   const deviceArt=()=>page.locator('.tw-device-scene,.tw-device-product').evaluateAll(async ns=>Promise.all(ns.map(async n=>{const img=new Image();img.src=getComputedStyle(n).backgroundImage.slice(5,-2);await img.decode();return [img.naturalWidth,img.naturalHeight];})));
   assert.deepEqual((await deviceArt()).map(([w])=>w),[1400,400]);

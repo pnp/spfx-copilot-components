@@ -1,6 +1,6 @@
 {
-  "sha256": "9693fac07f0cd6f0063f11f37fd58b051ecf2fbae955916ef91eb8cf05f114ca",
-  "bytes": 3220529,
+  "sha256": "b383e2ad907bf68d9afebb8f4c600f73c02230c9aabdb862103717277c192c45",
+  "bytes": 3220618,
   "simulation": "Packaged JS with local synthetic SPFx/bridge callbacks; no authenticated host or model",
   "uniqueComponents": 64,
   "completed": 130,
@@ -74,13 +74,13 @@
       "stage": "unavailable"
     },
     {
-      "id": 5,
-      "key": "resourceId",
+      "id": 24,
+      "key": "itemId",
       "stage": "unavailable"
     },
     {
-      "id": 24,
-      "key": "itemId",
+      "id": 5,
+      "key": "resourceId",
       "stage": "unavailable"
     },
     {
@@ -94,14 +94,14 @@
       "stage": "unavailable"
     },
     {
-      "id": 22,
-      "key": "deviceId",
-      "stage": "draft"
-    },
-    {
       "id": 10,
       "key": "courseId",
       "stage": "unavailable"
+    },
+    {
+      "id": 22,
+      "key": "deviceId",
+      "stage": "draft"
     },
     {
       "id": 20,
@@ -114,14 +114,14 @@
       "stage": "unavailable"
     },
     {
-      "id": 16,
-      "key": "teamId",
-      "stage": "denied"
-    },
-    {
       "id": 3,
       "key": "marketId",
       "stage": "unavailable"
+    },
+    {
+      "id": 16,
+      "key": "teamId",
+      "stage": "denied"
     },
     {
       "id": 13,
@@ -134,23 +134,18 @@
       "stage": "unavailable"
     },
     {
-      "id": 26,
-      "key": "teamId",
-      "stage": "unavailable"
-    },
-    {
       "id": 4,
       "key": "officeId",
       "stage": "draft"
     },
     {
-      "id": 25,
-      "key": "requestId",
+      "id": 26,
+      "key": "teamId",
       "stage": "unavailable"
     },
     {
-      "id": 19,
-      "key": "deviceId",
+      "id": 25,
+      "key": "requestId",
       "stage": "unavailable"
     },
     {
@@ -159,13 +154,13 @@
       "stage": "unavailable"
     },
     {
-      "id": 6,
-      "key": "evidenceId",
+      "id": 19,
+      "key": "deviceId",
       "stage": "unavailable"
     },
     {
-      "id": 23,
-      "key": "ticketId",
+      "id": 6,
+      "key": "evidenceId",
       "stage": "unavailable"
     },
     {
@@ -176,6 +171,11 @@
     {
       "id": 7,
       "key": "marketId",
+      "stage": "unavailable"
+    },
+    {
+      "id": 23,
+      "key": "ticketId",
       "stage": "unavailable"
     }
   ],
@@ -285,46 +285,6 @@
     },
     {
       "kind": "CopilotComponent",
-      "id": 5,
-      "alias": "FindPublishedGuidanceCopilotComponent",
-      "guid": "21fbf32e-c837-4060-b6af-cf8819f81f73",
-      "mode": "inline",
-      "route": "company/guidance",
-      "parameters": false,
-      "headings": [
-        "The field guide"
-      ],
-      "layout": "company-5-inline"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 5,
-      "alias": "FindPublishedGuidanceCopilotComponent",
-      "guid": "21fbf32e-c837-4060-b6af-cf8819f81f73",
-      "mode": "inline",
-      "route": "company/guidance",
-      "parameters": true,
-      "headings": [
-        "The field guide"
-      ],
-      "layout": "company-5-inline"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 5,
-      "alias": "FindPublishedGuidanceCopilotComponent",
-      "guid": "21fbf32e-c837-4060-b6af-cf8819f81f73",
-      "mode": "full",
-      "route": "company/guidance",
-      "primaryTab": "Home",
-      "parameters": true,
-      "headings": [
-        "The field guide"
-      ],
-      "layout": "company-5-full"
-    },
-    {
-      "kind": "CopilotComponent",
       "id": 24,
       "alias": "RequestEquipmentCopilotComponent",
       "guid": "15094742-3c56-4d7c-a7ee-7662e5e099c2",
@@ -363,6 +323,46 @@
         "Fit for your desk"
       ],
       "layout": "tech-equipment-request-full-draft"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 5,
+      "alias": "FindPublishedGuidanceCopilotComponent",
+      "guid": "21fbf32e-c837-4060-b6af-cf8819f81f73",
+      "mode": "inline",
+      "route": "company/guidance",
+      "parameters": false,
+      "headings": [
+        "The field guide"
+      ],
+      "layout": "company-5-inline"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 5,
+      "alias": "FindPublishedGuidanceCopilotComponent",
+      "guid": "21fbf32e-c837-4060-b6af-cf8819f81f73",
+      "mode": "inline",
+      "route": "company/guidance",
+      "parameters": true,
+      "headings": [
+        "The field guide"
+      ],
+      "layout": "company-5-inline"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 5,
+      "alias": "FindPublishedGuidanceCopilotComponent",
+      "guid": "21fbf32e-c837-4060-b6af-cf8819f81f73",
+      "mode": "full",
+      "route": "company/guidance",
+      "primaryTab": "Home",
+      "parameters": true,
+      "headings": [
+        "The field guide"
+      ],
+      "layout": "company-5-full"
     },
     {
       "kind": "CopilotComponent",
@@ -450,44 +450,46 @@
     },
     {
       "kind": "CopilotComponent",
-      "id": 22,
-      "alias": "SubmitItTicketCopilotComponent",
-      "guid": "342d2e9f-b3d8-4170-85bd-9f2c1306ebdc",
+      "id": 10,
+      "alias": "ShowRequiredLearningCopilotComponent",
+      "guid": "36e8b6f7-c3c3-482c-96b5-93455247d9a6",
       "mode": "inline",
-      "route": "tech/ticket-intake",
+      "route": "hr/learning",
       "parameters": false,
       "headings": [
-        "Report an IT problem"
+        "Your learning path."
       ],
-      "layout": "tech-ticket-intake-inline-draft"
+      "layout": "hr-learning-inline-information"
     },
     {
       "kind": "CopilotComponent",
-      "id": 22,
-      "alias": "SubmitItTicketCopilotComponent",
-      "guid": "342d2e9f-b3d8-4170-85bd-9f2c1306ebdc",
+      "id": 10,
+      "alias": "ShowRequiredLearningCopilotComponent",
+      "guid": "36e8b6f7-c3c3-482c-96b5-93455247d9a6",
       "mode": "inline",
-      "route": "tech/ticket-intake",
+      "route": "hr/learning",
       "parameters": true,
       "headings": [
-        "Report an IT problem"
+        "Your learning path.",
+        "Before the room fills"
       ],
-      "layout": "tech-ticket-intake-inline-draft"
+      "layout": "hr-learning-inline-selection"
     },
     {
       "kind": "CopilotComponent",
-      "id": 22,
-      "alias": "SubmitItTicketCopilotComponent",
-      "guid": "342d2e9f-b3d8-4170-85bd-9f2c1306ebdc",
+      "id": 10,
+      "alias": "ShowRequiredLearningCopilotComponent",
+      "guid": "36e8b6f7-c3c3-482c-96b5-93455247d9a6",
       "mode": "full",
-      "route": "tech/ticket-intake",
-      "primaryTab": "TechWeb",
+      "route": "hr/learning",
+      "primaryTab": "HRWeb",
       "parameters": true,
       "headings": [
-        "Report an IT problem",
-        "Studio laptop 14"
+        "Your learning path.",
+        "Make meetings work for everyone",
+        "Before the room fills"
       ],
-      "layout": "tech-ticket-intake-full-draft"
+      "layout": "hr-learning-full-selection"
     },
     {
       "kind": "CopilotComponent",
@@ -549,6 +551,47 @@
     },
     {
       "kind": "CopilotComponent",
+      "id": 22,
+      "alias": "SubmitItTicketCopilotComponent",
+      "guid": "342d2e9f-b3d8-4170-85bd-9f2c1306ebdc",
+      "mode": "inline",
+      "route": "tech/ticket-intake",
+      "parameters": false,
+      "headings": [
+        "Report an IT problem"
+      ],
+      "layout": "tech-ticket-intake-inline-draft"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 22,
+      "alias": "SubmitItTicketCopilotComponent",
+      "guid": "342d2e9f-b3d8-4170-85bd-9f2c1306ebdc",
+      "mode": "inline",
+      "route": "tech/ticket-intake",
+      "parameters": true,
+      "headings": [
+        "Report an IT problem"
+      ],
+      "layout": "tech-ticket-intake-inline-draft"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 22,
+      "alias": "SubmitItTicketCopilotComponent",
+      "guid": "342d2e9f-b3d8-4170-85bd-9f2c1306ebdc",
+      "mode": "full",
+      "route": "tech/ticket-intake",
+      "primaryTab": "TechWeb",
+      "parameters": true,
+      "headings": [
+        "Report an IT problem",
+        "Studio laptop 14"
+      ],
+      "layout": "tech-ticket-intake-full-draft"
+    },
+    {
+      "kind": "CopilotComponent",
       "id": 8,
       "alias": "CompareSalesPerformanceCopilotComponent",
       "guid": "36f1abc9-64e7-452f-8692-1d613621669c",
@@ -584,49 +627,6 @@
         "EMEA: 79.5% of phased plan.",
         "$7.0m booked."
       ]
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 10,
-      "alias": "ShowRequiredLearningCopilotComponent",
-      "guid": "36e8b6f7-c3c3-482c-96b5-93455247d9a6",
-      "mode": "inline",
-      "route": "hr/learning",
-      "parameters": false,
-      "headings": [
-        "Your learning path."
-      ],
-      "layout": "hr-learning-inline-information"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 10,
-      "alias": "ShowRequiredLearningCopilotComponent",
-      "guid": "36e8b6f7-c3c3-482c-96b5-93455247d9a6",
-      "mode": "inline",
-      "route": "hr/learning",
-      "parameters": true,
-      "headings": [
-        "Your learning path.",
-        "Before the room fills"
-      ],
-      "layout": "hr-learning-inline-selection"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 10,
-      "alias": "ShowRequiredLearningCopilotComponent",
-      "guid": "36e8b6f7-c3c3-482c-96b5-93455247d9a6",
-      "mode": "full",
-      "route": "hr/learning",
-      "primaryTab": "HRWeb",
-      "parameters": true,
-      "headings": [
-        "Your learning path.",
-        "Make meetings work for everyone",
-        "Before the room fills"
-      ],
-      "layout": "hr-learning-full-selection"
     },
     {
       "kind": "CopilotComponent",
@@ -835,6 +835,46 @@
     },
     {
       "kind": "CopilotComponent",
+      "id": 3,
+      "alias": "MapSalesMarketsCopilotComponent",
+      "guid": "84dc7c31-e8c6-47fa-97cf-f34f2e5595b0",
+      "mode": "inline",
+      "route": "business/markets",
+      "parameters": false,
+      "headings": [
+        "Germany is $1.6m below phased plan.",
+        "Germany"
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 3,
+      "alias": "MapSalesMarketsCopilotComponent",
+      "guid": "84dc7c31-e8c6-47fa-97cf-f34f2e5595b0",
+      "mode": "inline",
+      "route": "business/markets",
+      "parameters": true,
+      "headings": [
+        "Germany is $1.6m below phased plan.",
+        "Germany"
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 3,
+      "alias": "MapSalesMarketsCopilotComponent",
+      "guid": "84dc7c31-e8c6-47fa-97cf-f34f2e5595b0",
+      "mode": "full",
+      "route": "business/markets",
+      "primaryTab": "Business",
+      "parameters": true,
+      "headings": [
+        "Germany is $1.6m below phased plan.",
+        "Gap by market"
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
       "id": 16,
       "alias": "CheckTeamCoverageCopilotComponent",
       "guid": "8bc9f5e8-1d5d-4152-b20f-a79c235adcfc",
@@ -876,46 +916,6 @@
         "Cover needed"
       ],
       "layout": "hr-coverage-full-selection"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 3,
-      "alias": "MapSalesMarketsCopilotComponent",
-      "guid": "84dc7c31-e8c6-47fa-97cf-f34f2e5595b0",
-      "mode": "inline",
-      "route": "business/markets",
-      "parameters": false,
-      "headings": [
-        "Germany is $1.6m below phased plan.",
-        "Germany"
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 3,
-      "alias": "MapSalesMarketsCopilotComponent",
-      "guid": "84dc7c31-e8c6-47fa-97cf-f34f2e5595b0",
-      "mode": "inline",
-      "route": "business/markets",
-      "parameters": true,
-      "headings": [
-        "Germany is $1.6m below phased plan.",
-        "Germany"
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 3,
-      "alias": "MapSalesMarketsCopilotComponent",
-      "guid": "84dc7c31-e8c6-47fa-97cf-f34f2e5595b0",
-      "mode": "full",
-      "route": "business/markets",
-      "primaryTab": "Business",
-      "parameters": true,
-      "headings": [
-        "Germany is $1.6m below phased plan.",
-        "Gap by market"
-      ]
     },
     {
       "kind": "CopilotComponent",
@@ -1004,6 +1004,47 @@
     },
     {
       "kind": "CopilotComponent",
+      "id": 4,
+      "alias": "BookMeetingRoomCopilotComponent",
+      "guid": "c0dde3df-c9cf-4f7b-af63-c20344a0f84f",
+      "mode": "inline",
+      "route": "company/room-booking",
+      "parameters": false,
+      "headings": [
+        "Find a room"
+      ],
+      "layout": "company-4-inline"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 4,
+      "alias": "BookMeetingRoomCopilotComponent",
+      "guid": "c0dde3df-c9cf-4f7b-af63-c20344a0f84f",
+      "mode": "inline",
+      "route": "company/room-booking",
+      "parameters": true,
+      "headings": [
+        "Find a room"
+      ],
+      "layout": "company-4-inline"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 4,
+      "alias": "BookMeetingRoomCopilotComponent",
+      "guid": "c0dde3df-c9cf-4f7b-af63-c20344a0f84f",
+      "mode": "full",
+      "route": "company/room-booking",
+      "primaryTab": "Home",
+      "parameters": true,
+      "headings": [
+        "Find a room",
+        "The day at a glance."
+      ],
+      "layout": "company-4-full"
+    },
+    {
+      "kind": "CopilotComponent",
       "id": 26,
       "alias": "AnalyzeSupportTrendsCopilotComponent",
       "guid": "bcdcaafa-1147-4673-8bf5-183cd744dfe7",
@@ -1043,47 +1084,6 @@
         "Intake outpaced closures."
       ],
       "layout": "tech-manager-trends-full-information"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 4,
-      "alias": "BookMeetingRoomCopilotComponent",
-      "guid": "c0dde3df-c9cf-4f7b-af63-c20344a0f84f",
-      "mode": "inline",
-      "route": "company/room-booking",
-      "parameters": false,
-      "headings": [
-        "Find a room"
-      ],
-      "layout": "company-4-inline"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 4,
-      "alias": "BookMeetingRoomCopilotComponent",
-      "guid": "c0dde3df-c9cf-4f7b-af63-c20344a0f84f",
-      "mode": "inline",
-      "route": "company/room-booking",
-      "parameters": true,
-      "headings": [
-        "Find a room"
-      ],
-      "layout": "company-4-inline"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 4,
-      "alias": "BookMeetingRoomCopilotComponent",
-      "guid": "c0dde3df-c9cf-4f7b-af63-c20344a0f84f",
-      "mode": "full",
-      "route": "company/room-booking",
-      "primaryTab": "Home",
-      "parameters": true,
-      "headings": [
-        "Find a room",
-        "The day at a glance."
-      ],
-      "layout": "company-4-full"
     },
     {
       "kind": "CopilotComponent",
@@ -1128,47 +1128,6 @@
     },
     {
       "kind": "CopilotComponent",
-      "id": 19,
-      "alias": "InspectMyDeviceCopilotComponent",
-      "guid": "c98f0a0b-5a5f-4d06-bf4c-dc1e554891c0",
-      "mode": "inline",
-      "route": "tech/devices",
-      "parameters": false,
-      "headings": [
-        "Studio laptop 14"
-      ],
-      "layout": "tech-devices-inline-information"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 19,
-      "alias": "InspectMyDeviceCopilotComponent",
-      "guid": "c98f0a0b-5a5f-4d06-bf4c-dc1e554891c0",
-      "mode": "inline",
-      "route": "tech/devices",
-      "parameters": true,
-      "headings": [
-        "Studio laptop 14"
-      ],
-      "layout": "tech-devices-inline-information"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 19,
-      "alias": "InspectMyDeviceCopilotComponent",
-      "guid": "c98f0a0b-5a5f-4d06-bf4c-dc1e554891c0",
-      "mode": "full",
-      "route": "tech/devices",
-      "primaryTab": "TechWeb",
-      "parameters": true,
-      "headings": [
-        "Studio laptop 14",
-        "Plan your update"
-      ],
-      "layout": "tech-devices-full-information"
-    },
-    {
-      "kind": "CopilotComponent",
       "id": 27,
       "alias": "TraceSupportFlowCopilotComponent",
       "guid": "d5c7e051-917b-4862-95cd-bc602204e42c",
@@ -1208,6 +1167,47 @@
         "How to read this flow"
       ],
       "layout": "tech-manager-flow-full-information"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 19,
+      "alias": "InspectMyDeviceCopilotComponent",
+      "guid": "c98f0a0b-5a5f-4d06-bf4c-dc1e554891c0",
+      "mode": "inline",
+      "route": "tech/devices",
+      "parameters": false,
+      "headings": [
+        "Studio laptop 14"
+      ],
+      "layout": "tech-devices-inline-information"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 19,
+      "alias": "InspectMyDeviceCopilotComponent",
+      "guid": "c98f0a0b-5a5f-4d06-bf4c-dc1e554891c0",
+      "mode": "inline",
+      "route": "tech/devices",
+      "parameters": true,
+      "headings": [
+        "Studio laptop 14"
+      ],
+      "layout": "tech-devices-inline-information"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 19,
+      "alias": "InspectMyDeviceCopilotComponent",
+      "guid": "c98f0a0b-5a5f-4d06-bf4c-dc1e554891c0",
+      "mode": "full",
+      "route": "tech/devices",
+      "primaryTab": "TechWeb",
+      "parameters": true,
+      "headings": [
+        "Studio laptop 14",
+        "Plan your update"
+      ],
+      "layout": "tech-devices-full-information"
     },
     {
       "kind": "CopilotComponent",
@@ -1356,47 +1356,6 @@
     },
     {
       "kind": "CopilotComponent",
-      "id": 23,
-      "alias": "TrackMyItTicketCopilotComponent",
-      "guid": "e44acf2c-939d-4797-8d83-51bdcced943d",
-      "mode": "inline",
-      "route": "tech/my-requests",
-      "parameters": false,
-      "headings": [
-        "My IT conversations"
-      ],
-      "layout": "tech-my-requests-inline-information"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 23,
-      "alias": "TrackMyItTicketCopilotComponent",
-      "guid": "e44acf2c-939d-4797-8d83-51bdcced943d",
-      "mode": "inline",
-      "route": "tech/my-requests",
-      "parameters": true,
-      "headings": [
-        "Display flickers after waking"
-      ],
-      "layout": "tech-my-requests-inline-information"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 23,
-      "alias": "TrackMyItTicketCopilotComponent",
-      "guid": "e44acf2c-939d-4797-8d83-51bdcced943d",
-      "mode": "full",
-      "route": "tech/my-requests",
-      "primaryTab": "TechWeb",
-      "parameters": true,
-      "headings": [
-        "Display flickers after waking",
-        "Linked evidence"
-      ],
-      "layout": "tech-my-requests-full-information"
-    },
-    {
-      "kind": "CopilotComponent",
       "id": 9,
       "alias": "TraceLeadConversionCopilotComponent",
       "guid": "ec028c80-f8a6-4af6-903e-4a3b2ce9a195",
@@ -1432,44 +1391,6 @@
         "8 of 60 partner leads became opportunities.",
         "From intake to outcome",
         "Opportunity yield"
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 7,
-      "alias": "ExplainForecastMovementCopilotComponent",
-      "guid": "feb28b52-11f3-4c6d-b43e-de6307768087",
-      "mode": "inline",
-      "route": "business/forecast",
-      "parameters": false,
-      "headings": [
-        "Germany’s forecast fell to $5.6m."
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 7,
-      "alias": "ExplainForecastMovementCopilotComponent",
-      "guid": "feb28b52-11f3-4c6d-b43e-de6307768087",
-      "mode": "inline",
-      "route": "business/forecast",
-      "parameters": true,
-      "headings": [
-        "Germany’s forecast fell to $5.6m."
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 7,
-      "alias": "ExplainForecastMovementCopilotComponent",
-      "guid": "feb28b52-11f3-4c6d-b43e-de6307768087",
-      "mode": "full",
-      "route": "business/forecast",
-      "primaryTab": "Business",
-      "parameters": true,
-      "headings": [
-        "Germany’s forecast fell to $5.6m.",
-        "Slippage: −$1.0m."
       ]
     },
     {
@@ -1516,6 +1437,85 @@
       "layout": "hr-time-request-full-draft"
     },
     {
+      "kind": "CopilotComponent",
+      "id": 7,
+      "alias": "ExplainForecastMovementCopilotComponent",
+      "guid": "feb28b52-11f3-4c6d-b43e-de6307768087",
+      "mode": "inline",
+      "route": "business/forecast",
+      "parameters": false,
+      "headings": [
+        "Germany’s forecast fell to $5.6m."
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 7,
+      "alias": "ExplainForecastMovementCopilotComponent",
+      "guid": "feb28b52-11f3-4c6d-b43e-de6307768087",
+      "mode": "inline",
+      "route": "business/forecast",
+      "parameters": true,
+      "headings": [
+        "Germany’s forecast fell to $5.6m."
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 7,
+      "alias": "ExplainForecastMovementCopilotComponent",
+      "guid": "feb28b52-11f3-4c6d-b43e-de6307768087",
+      "mode": "full",
+      "route": "business/forecast",
+      "primaryTab": "Business",
+      "parameters": true,
+      "headings": [
+        "Germany’s forecast fell to $5.6m.",
+        "Slippage: −$1.0m."
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 23,
+      "alias": "TrackMyItTicketCopilotComponent",
+      "guid": "e44acf2c-939d-4797-8d83-51bdcced943d",
+      "mode": "inline",
+      "route": "tech/my-requests",
+      "parameters": false,
+      "headings": [
+        "My IT conversations"
+      ],
+      "layout": "tech-my-requests-inline-information"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 23,
+      "alias": "TrackMyItTicketCopilotComponent",
+      "guid": "e44acf2c-939d-4797-8d83-51bdcced943d",
+      "mode": "inline",
+      "route": "tech/my-requests",
+      "parameters": true,
+      "headings": [
+        "Display flickers after waking"
+      ],
+      "layout": "tech-my-requests-inline-information"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 23,
+      "alias": "TrackMyItTicketCopilotComponent",
+      "guid": "e44acf2c-939d-4797-8d83-51bdcced943d",
+      "mode": "full",
+      "route": "tech/my-requests",
+      "primaryTab": "TechWeb",
+      "parameters": true,
+      "headings": [
+        "Display flickers after waking",
+        "Linked evidence"
+      ],
+      "layout": "tech-my-requests-full-information"
+    },
+    {
       "kind": "WebPart",
       "id": 26,
       "alias": "SupportTrendsWebPart",
@@ -1527,19 +1527,6 @@
         "48 received · 33 resolved"
       ],
       "layout": "tech-manager-trends-inline-information"
-    },
-    {
-      "kind": "WebPart",
-      "id": 18,
-      "alias": "HrSupportWebPart",
-      "guid": "0241bf6c-63d6-470b-97ba-239f9a101abf",
-      "mode": "inline",
-      "route": "hr/hr-support",
-      "parameters": true,
-      "headings": [
-        "Ask HR privately."
-      ],
-      "layout": "hr-hr-support-inline-draft"
     },
     {
       "kind": "WebPart",
@@ -1558,6 +1545,19 @@
     },
     {
       "kind": "WebPart",
+      "id": 18,
+      "alias": "HrSupportWebPart",
+      "guid": "0241bf6c-63d6-470b-97ba-239f9a101abf",
+      "mode": "inline",
+      "route": "hr/hr-support",
+      "parameters": true,
+      "headings": [
+        "Ask HR privately."
+      ],
+      "layout": "hr-hr-support-inline-draft"
+    },
+    {
+      "kind": "WebPart",
       "id": 29,
       "alias": "HubCapabilitiesWebPart",
       "guid": "0c4b15da-7547-4d27-83f1-2ee02b0c3bf1",
@@ -1568,6 +1568,18 @@
         "What can I ask?"
       ],
       "layout": "explore-inline"
+    },
+    {
+      "kind": "WebPart",
+      "id": 9,
+      "alias": "LeadConversionFlowWebPart",
+      "guid": "1ea2e51f-7a25-4c4e-87cc-d19a5d3b7a6c",
+      "mode": "inline",
+      "route": "business/leads",
+      "parameters": true,
+      "headings": [
+        "8 of 60 partner leads became opportunities."
+      ]
     },
     {
       "kind": "WebPart",
@@ -1613,18 +1625,6 @@
     },
     {
       "kind": "WebPart",
-      "id": 9,
-      "alias": "LeadConversionFlowWebPart",
-      "guid": "1ea2e51f-7a25-4c4e-87cc-d19a5d3b7a6c",
-      "mode": "inline",
-      "route": "business/leads",
-      "parameters": true,
-      "headings": [
-        "8 of 60 partner leads became opportunities."
-      ]
-    },
-    {
-      "kind": "WebPart",
       "id": 7,
       "alias": "ForecastBridgeWebPart",
       "guid": "3983112d-2c84-4616-b3cb-a983c7f10a74",
@@ -1662,19 +1662,6 @@
     },
     {
       "kind": "WebPart",
-      "id": 1,
-      "alias": "CompanyEventsWebPart",
-      "guid": "5140ced1-a39d-42eb-9b66-1f4be1bb814e",
-      "mode": "inline",
-      "route": "company/events",
-      "parameters": true,
-      "headings": [
-        "Upcoming events"
-      ],
-      "layout": "company-1-inline"
-    },
-    {
-      "kind": "WebPart",
       "id": 14,
       "alias": "LeaveBalanceWebPart",
       "guid": "4e653978-5557-4dcc-b507-56d9d1e46679",
@@ -1686,6 +1673,19 @@
         "20 days available"
       ],
       "layout": "hr-time-balance-inline-information"
+    },
+    {
+      "kind": "WebPart",
+      "id": 1,
+      "alias": "CompanyEventsWebPart",
+      "guid": "5140ced1-a39d-42eb-9b66-1f4be1bb814e",
+      "mode": "inline",
+      "route": "company/events",
+      "parameters": true,
+      "headings": [
+        "Upcoming events"
+      ],
+      "layout": "company-1-inline"
     },
     {
       "kind": "WebPart",
@@ -1798,16 +1798,16 @@
     },
     {
       "kind": "WebPart",
-      "id": 2,
-      "alias": "CompanyNewsWebPart",
-      "guid": "94c59136-9bd3-496f-85c3-8a3376dc6b5d",
+      "id": 4,
+      "alias": "RoomBookingWebPart",
+      "guid": "a4f63910-e0f3-41ce-b2b8-c485e245b41d",
       "mode": "inline",
-      "route": "company/news",
+      "route": "company/room-booking",
       "parameters": true,
       "headings": [
-        "Design stories"
+        "Find a room"
       ],
-      "layout": "company-2-inline"
+      "layout": "company-4-inline"
     },
     {
       "kind": "WebPart",
@@ -1838,32 +1838,6 @@
     },
     {
       "kind": "WebPart",
-      "id": 4,
-      "alias": "RoomBookingWebPart",
-      "guid": "a4f63910-e0f3-41ce-b2b8-c485e245b41d",
-      "mode": "inline",
-      "route": "company/room-booking",
-      "parameters": true,
-      "headings": [
-        "Find a room"
-      ],
-      "layout": "company-4-inline"
-    },
-    {
-      "kind": "WebPart",
-      "id": 20,
-      "alias": "ServiceHealthWebPart",
-      "guid": "b3e7c710-3b35-4745-aa8f-8b6e528e5eb6",
-      "mode": "inline",
-      "route": "tech/service-health",
-      "parameters": true,
-      "headings": [
-        "Guest Wi-Fi in Redmond"
-      ],
-      "layout": "tech-service-health-inline-information"
-    },
-    {
-      "kind": "WebPart",
       "id": 6,
       "alias": "GrowthActionPlanWebPart",
       "guid": "af37118a-522b-421d-9df3-51d8a0ef631b",
@@ -1887,6 +1861,45 @@
         "Cover needed"
       ],
       "layout": "hr-coverage-inline-selection"
+    },
+    {
+      "kind": "WebPart",
+      "id": 20,
+      "alias": "ServiceHealthWebPart",
+      "guid": "b3e7c710-3b35-4745-aa8f-8b6e528e5eb6",
+      "mode": "inline",
+      "route": "tech/service-health",
+      "parameters": true,
+      "headings": [
+        "Guest Wi-Fi in Redmond"
+      ],
+      "layout": "tech-service-health-inline-information"
+    },
+    {
+      "kind": "WebPart",
+      "id": 2,
+      "alias": "CompanyNewsWebPart",
+      "guid": "94c59136-9bd3-496f-85c3-8a3376dc6b5d",
+      "mode": "inline",
+      "route": "company/news",
+      "parameters": true,
+      "headings": [
+        "Design stories"
+      ],
+      "layout": "company-2-inline"
+    },
+    {
+      "kind": "WebPart",
+      "id": 19,
+      "alias": "MyDevicesWebPart",
+      "guid": "e0009ade-df62-4cff-878c-a1c5c17362eb",
+      "mode": "inline",
+      "route": "tech/devices",
+      "parameters": true,
+      "headings": [
+        "Studio laptop 14"
+      ],
+      "layout": "tech-devices-inline-information"
     },
     {
       "kind": "WebPart",
@@ -1919,19 +1932,6 @@
     },
     {
       "kind": "WebPart",
-      "id": 19,
-      "alias": "MyDevicesWebPart",
-      "guid": "e0009ade-df62-4cff-878c-a1c5c17362eb",
-      "mode": "inline",
-      "route": "tech/devices",
-      "parameters": true,
-      "headings": [
-        "Studio laptop 14"
-      ],
-      "layout": "tech-devices-inline-information"
-    },
-    {
-      "kind": "WebPart",
       "id": 13,
       "alias": "MyVestingWebPart",
       "guid": "fb9e0b3b-3076-40e1-bb82-df51baab9ca0",
@@ -1946,6 +1946,19 @@
     },
     {
       "kind": "WebPart",
+      "id": 5,
+      "alias": "PolicyGuidanceWebPart",
+      "guid": "fd488af6-3193-4cca-8e47-66e491046b2d",
+      "mode": "inline",
+      "route": "company/guidance",
+      "parameters": true,
+      "headings": [
+        "The field guide"
+      ],
+      "layout": "company-5-inline"
+    },
+    {
+      "kind": "WebPart",
       "id": 21,
       "alias": "TechGuidesWebPart",
       "guid": "fe86c61c-cd22-4899-a892-34eefda543cd",
@@ -1957,19 +1970,6 @@
         "Connect the display directly to the powered dock and select its USB-C input."
       ],
       "layout": "tech-guides-inline-information"
-    },
-    {
-      "kind": "WebPart",
-      "id": 5,
-      "alias": "PolicyGuidanceWebPart",
-      "guid": "fd488af6-3193-4cca-8e47-66e491046b2d",
-      "mode": "inline",
-      "route": "company/guidance",
-      "parameters": true,
-      "headings": [
-        "The field guide"
-      ],
-      "layout": "company-5-inline"
     }
   ]
 }

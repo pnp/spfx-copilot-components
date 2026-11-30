@@ -72,7 +72,8 @@ export function Review(p: SurfaceProps): React.ReactElement {
       (a.status==='pending'?a.start.localeCompare(b.start):b.start.localeCompare(a.start)) || a.id.localeCompare(b.id)) : [];
   const stage = receipt ? 'receipt' : prepared ? 'review' : !rows.ok || (!!id && !matches) ? 'unavailable' :
     !inQueue && item.ok && item.value.row.status === 'pending' ? 'draft' : 'selection';
-  return <Task p={p} slug="leave-decisions" label="Manager / Assigned requests" title={inQueue ? 'Time-off reviews.' : 'Review time off.'} lead="Select a colleague’s request to check coverage and record a decision." stage={stage} scope={{filters:{status}}}>
+  return <Task p={p} slug="leave-decisions" label="Manager / Assigned requests" title={inQueue ? 'Time-off reviews.' : 'Review time off.'} lead="Select a colleague’s request to check coverage and record a decision." stage={stage} scope={{filters:{status}}}
+    backAction={inQueue ? undefined : {label: 'Back to requests', onClick: () => selectRow('')}}>
     {receipt && <Receipt title="Decision recorded in this session" reference={receipt}>{item.ok && item.value.row.employeeName} · {decision === 'approved' ? 'Approved' : 'Declined'}. The request and entitlement are updated below and in the employee’s ledger.</Receipt>}
     {inQueue ? <><div className="hrw-ledger-controls"><Choices label="Filter requests by status" value={status}
       items={(['all','pending','approved','declined'] as const).map(s => [s,`${s==='all'?'All':s[0].toUpperCase()+s.slice(1)} (${all.ok ? all.value.filter(r=>s==='all'||r.status===s).length : 0})`])}
@@ -87,8 +88,7 @@ export function Review(p: SurfaceProps): React.ReactElement {
       })}</ul> : <ErrorNote>{rows.message}</ErrorNote>}
       {visible.length>limit&&<Action secondary onClick={()=>setLimit(limit+4)}>Show more requests</Action>}
       {rows.ok&&!visible.length&&<p role="status">{query?'No requests match this search.':'No assigned requests match this status.'}</p>}</> :
-      <><Action secondary onClick={()=>selectRow('')}>Back to requests</Action>
-        {(matches || prepared) && item.ok ? <div className="hrw-columns"><article className="hrw-paper">
+      (matches || prepared) && item.ok ? <div className="hrw-columns"><article className="hrw-paper">
           <header className="hrw-review-heading"><RequesterAvatar name={item.value.row.employeeName} profile={requesterProfile(item.value.row.employeeId)}/>
             <div><span className="hrw-kicker">{item.value.row.id} · Revision {item.value.row.revision} · {item.value.row.status}</span>
               <h3>{item.value.row.employeeName}</h3></div></header>
@@ -116,7 +116,7 @@ export function Review(p: SurfaceProps): React.ReactElement {
               <div><dt>Available entitlement</dt><dd>{item.value.ledger.available} days</dd></div></dl>
             <p>Pending requests reserve entitlement but do not yet reduce booked availability. Compare available people minus pending requests with the daily target.</p>
             <Action secondary onClick={() => p.navigate(16, {teamId: item.value.row.teamId, week: item.value.row.start})}>Compare the week</Action></aside>}</div> :
-          <p className="hrw-impact" role="status">{!rows.ok ? rows.message : id ? 'No matching request in this assigned queue. Choose another record or status.' : 'No assigned requests match this status.'}</p>}</>}
+          <p className="hrw-impact" role="status">{!rows.ok ? rows.message : id ? 'No matching request in this assigned queue. Choose another record or status.' : 'No assigned requests match this status.'}</p>}
     <Source>Assigned people review · Decisions apply to this session only</Source>
   </Task>;
 }
