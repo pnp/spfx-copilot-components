@@ -81,7 +81,8 @@ export function TimeRequest(p: SurfaceProps): React.ReactElement {
   const requests = listing ? myTimeAway(p.session) : [];
   const annual = listing ? balance(p.session, 'annual', 'current') : undefined;
   return <Task p={p} slug="time-request" label="Time off / Private to you" title={listing ? 'Your time off.' : receipt ? 'Time off submitted.' : review ? 'Review your time away.' : 'Request time off.'}
-    lead={receipt ? 'Your request is pending a separate review.' : 'Try a date range and see its effect on your available time.'} stage={stage}>
+    lead={receipt ? 'Your request is pending a separate review.' : 'Try a date range and see its effect on your available time.'} stage={stage}
+    backAction={stage === 'draft' ? {label: 'Back to requests', onClick: showRequests} : undefined}>
     {listing ? <><div className="hrw-actions"><Action onClick={() => {setDraft({start:'',end:'',type:'annual'}); list(false);}}>Request new time off</Action>
       {annual?.ok && <span className="hrw-balance-badge">{annual.value.available} annual leave days available</span>}</div>
       <h3 className="hrw-list-title">Submitted requests</h3><ul className="hrw-request-list" aria-label="Your submitted time-off requests">{requests.slice(0, limit).map(r =>
@@ -93,7 +94,7 @@ export function TimeRequest(p: SurfaceProps): React.ReactElement {
       <div className="hrw-columns"><article className="hrw-paper">{p.mode === 'full' && <span className="hrw-kicker">{review ? '02 / Review' : '01 / Choose dates'}</span>}
         {review ? <><h3>{leaveName[review.quote.draft.type as keyof typeof leaveName]}</h3>
           <p>{dayLabel(draft.start)} – {dayLabel(draft.end)}<br/>Approver: {leaveApprover(p.session)}.</p>{draft.note?.trim() && <blockquote className="hrw-private-text">{draft.note.trim()}</blockquote>}</> :
-          <><Action secondary onClick={showRequests}>Back to requests</Action>{p.mode === 'full' && <h3>When would you like to be away?</h3>}<TypeField type={draft.type} select={type => edit({type})}/>
+          <>{p.mode === 'full' && <h3>When would you like to be away?</h3>}<TypeField type={draft.type} select={type => edit({type})}/>
             <div className="hrw-dates"><Field label="Start date"><input type="date" value={draft.start} min={shiftDay(today({...p.session, now:basis}), 1)} onChange={e => edit({start: e.target.value})}/></Field>
               <Field label="End date"><input type="date" value={draft.end} min={draft.start} onChange={e => edit({end: e.target.value})}/></Field></div>
             <Field label="Note for your manager (optional)"><textarea rows={2} maxLength={240} placeholder="Add handoff or coverage details. No medical information needed." value={draft.note || ''} onChange={e => edit({note:e.target.value})}/></Field></>}

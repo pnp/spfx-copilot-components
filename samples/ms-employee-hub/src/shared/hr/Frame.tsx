@@ -11,20 +11,24 @@ export function useStage(entry: number, stage: Stage, route?: string): void {
 export function valueOf(p: SurfaceProps, field: string, fallback: string): string {
   return p.inputs[field] === undefined ? fallback : String(p.inputs[field]);
 }
-export function Task({p, slug, label, title, lead, stage = 'information', scope, children}: React.PropsWithChildren<{
-  p: SurfaceProps; slug: string; label: string; title: string; lead: string; stage?: Stage; scope?: Pick<HubVisibleScope,'filters'|'progress'>
+export function Task({p, slug, label, title, lead, stage = 'information', scope, backAction, children}: React.PropsWithChildren<{
+  p: SurfaceProps; slug: string; label: string; title: string; lead: string; stage?: Stage; scope?: Pick<HubVisibleScope,'filters'|'progress'>;
+  backAction?: { label: string; onClick: () => void };
 }>): React.ReactElement {
   useHubVisibleScope({entry:p.id,stage,...scope});
   const headline = React.useId();
   const heading = React.useRef<HTMLHeadingElement>(null);
-  const previous = React.useRef(stage);
+  const canGoBack = !!backAction;
+  const previous = React.useRef({stage, canGoBack});
   React.useLayoutEffect(() => {
-    if (previous.current !== stage && (stage === 'review' || stage === 'draft')) heading.current?.focus();
-    previous.current = stage;
-  }, [stage]);
+    if ((previous.current.stage !== stage && (stage === 'review' || stage === 'draft')) ||
+        (previous.current.canGoBack && !canGoBack && stage === 'selection')) heading.current?.focus();
+    previous.current = {stage, canGoBack};
+  }, [stage, canGoBack]);
   return <section className="hrw-task" aria-labelledby={headline} data-hr-book={slug} data-layout={`hr-${slug}-${p.mode}-${stage}`}>
     <header className="hrw-task-title"><span className="hrw-kicker">HRweb <span aria-hidden="true">/</span> {label}</span>
       <h2 id={headline} ref={heading} tabIndex={-1}>{title}</h2>{(p.mode === 'full' || stage === 'denied') && <p>{lead}</p>}</header>
+    {backAction && <div className="hrw-actions hrw-task-back"><Action secondary onClick={backAction.onClick}>{backAction.label}</Action></div>}
     {children}
   </section>;
 }
