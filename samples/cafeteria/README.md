@@ -29,7 +29,7 @@ All tools use bundled synthetic data. No SharePoint lists, Microsoft Graph permi
 
 ## Compatibility
 
-![SPFx 1.24.0-beta.5](https://img.shields.io/badge/SPFx-1.24.0--beta.5-yellow.svg)
+![SPFx 1.24.2](https://img.shields.io/badge/SPFx-1.24.2-green.svg)
 ![Node.js 22](https://img.shields.io/badge/Node.js-22.x-339933.svg)
 ![React 18](https://img.shields.io/badge/React-18-61DAFB.svg)
 
