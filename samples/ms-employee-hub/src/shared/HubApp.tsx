@@ -1,21 +1,28 @@
 import * as React from 'react';
 import { catalog, isWorkspace, workspaceNames, workspaces } from './catalog';
 import { newSession } from './mockData/session';
-import type { HubInputs, HubSession, Workspace } from './types';
+import type { HubInputs, HubSession, SurfaceProps, Workspace } from './types';
 import { ScopeReporter, useHubVisibleScope, type HubVisibleScope } from '../hosts/VisibleScope';
 import Explorer from './Explorer';
 import styles from './Hub.module.scss';
 
-const Company=React.lazy(()=>import(/* webpackChunkName: "hub-company" */ './company/Company'));
-const HR=React.lazy(()=>import(/* webpackChunkName: "hub-hr" */ './hr/HR'));
-const Tech=React.lazy(()=>import(/* webpackChunkName: "hub-tech" */ './tech/Tech'));
-const Business=React.lazy(()=>import(/* webpackChunkName: "hub-business" */ './business/Business'));
-const bodies={company:Company,hr:HR,tech:Tech,business:Business};
+const loadBodies={
+  company:()=>import(/* webpackChunkName: "hub-company" */ './company/Company'),
+  hr:()=>import(/* webpackChunkName: "hub-hr" */ './hr/HR'),
+  tech:()=>import(/* webpackChunkName: "hub-tech" */ './tech/Tech'),
+  business:()=>import(/* webpackChunkName: "hub-business" */ './business/Business')
+};
+const bodies={company:React.lazy(loadBodies.company),hr:React.lazy(loadBodies.hr),tech:React.lazy(loadBodies.tech),business:React.lazy(loadBodies.business)};
+export interface HubBody { workspace:Workspace; Component:React.ComponentType<SurfaceProps> }
+export async function loadHubBody(workspace:Workspace):Promise<HubBody> {
+  return {workspace,Component:(await loadBodies[workspace]()).default};
+}
 export interface HubAppProps {
   entry:number; mode:'inline'|'full'; inputs?:HubInputs; landing?:Workspace; fixed?:boolean;
   workspaceNavigation:boolean;
   displayName?:string; onExpand?:()=>void; onDiscuss?:(summary:string)=>void;
   rehearsalSession?:HubSession;
+  initialBody?:HubBody;
 }
 interface Route {id:number;workspace:Workspace;inputs:HubInputs;selection?:string}
 const defaultInputs:HubInputs={};
@@ -98,7 +105,7 @@ function Instance(p:HubAppProps&{session:HubSession}):React.ReactElement {
   const title=home?workspaceNames[workspace]:cap?.title||'Unavailable';
   const visibleWorkspaces=workspaces.filter(w=>canOpen(30,w,p.session));
   const destinations=catalog.filter(c=>c.workspace===workspace&&c.id<29&&canOpen(c.id,workspace,p.session));
-  const Body=route.id===29?Explorer:bodies[workspace];
+  const Body=route.id===29?Explorer:p.initialBody?.workspace===workspace?p.initialBody.Component:bodies[workspace];
   const canSwitchWorkspaces=!p.fixed&&p.workspaceNavigation;
   const atLanding=home&&(!route.inputs.section||route.inputs.section==='Today');
   const openWorkspace=(w:Workspace):void=>{if(w!==workspace||!atLanding)go(30,{landing:w});};

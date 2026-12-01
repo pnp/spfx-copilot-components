@@ -2,7 +2,7 @@ import * as React from 'react';
 import { createDOMRenderer, RendererProvider } from '@griffel/react';
 import { FluentProvider, IdPrefixProvider, webDarkTheme, webLightTheme } from '@fluentui/react-components';
 import type { ISPCopilotContainerDimensions } from '@microsoft/sp-copilot-component';
-import HubApp from '../shared/HubApp';
+import HubApp, { type HubBody } from '../shared/HubApp';
 import { catalog, isWorkspace } from '../shared/catalog';
 import type { HubSession, Workspace } from '../shared/types';
 import { newSession } from '../shared/mockData/session';
@@ -15,6 +15,7 @@ import styles from '../shared/Hub.module.scss';
 export interface HostFrameProps {
   entry: number; mode: 'inline' | 'full'; document: Document; prefix: string; dark: boolean;
   parsed: ParsedInputs; landing?: Workspace; fixed?: boolean; displayName?: string; viewport?: ISPCopilotContainerDimensions;
+  initialBody?: HubBody;
   port?: BridgePort; expand?: () => Promise<boolean>; resize?: (width: number, height: number) => Promise<boolean>;
 }
 export default function HostFrame(props: HostFrameProps): React.ReactElement {
@@ -24,16 +25,18 @@ export default function HostFrame(props: HostFrameProps): React.ReactElement {
 }
 function Activation(props: HostFrameProps & {memory: HubSession['memory']}): React.ReactElement {
   const [session] = React.useState(() => ({...newSession(), memory:props.memory, clock:() => new Date()}));
-  const { entry, parsed, port, resize, document: doc } = props;
+  const { entry, parsed, port, document: doc } = props;
   const [detail, setDetail] = React.useState(false);
   const [notice, setNotice] = React.useState('');
   const [sending, setSending] = React.useState(false);
   const [sizeFailed, setSizeFailed] = React.useState(false);
   const [trackTicket, setTrackTicket] = React.useState<string>();
   const mode = !port && detail ? 'full' : props.mode;
-  const bounds = mode === 'full' ? props.viewport : undefined;
+  // Like Zava One Hub, inline sizing belongs to SPFx alone.
+  const resize = mode === 'full' ? props.resize : undefined;
+  const bounds = props.viewport;
   // Width follows the iframe. A fixed height leaves nothing to negotiate with Copilot.
-  const sizingMode = bounds?.height !== undefined ? 'fixed' : mode;
+  const sizingMode = bounds?.height !== undefined ? 'fixed' : 'full';
   const maxHeight = sizingMode === 'full' && bounds?.maxHeight !== undefined ? Math.floor(bounds.maxHeight) : undefined;
   const el = React.useRef<HTMLDivElement>(null);
   const sizing = React.useRef<ReturnType<typeof watchSize>>();
@@ -81,12 +84,12 @@ function Activation(props: HostFrameProps & {memory: HubSession['memory']}): Rea
   const appProps = {
     entry, mode, inputs: parsed.ok ? parsed.inputs : undefined, fixed: props.fixed, workspaceNavigation: Boolean(port) || entry === 30, dark: props.dark, rehearsalSession: session,
     landing: props.landing || (parsed.ok && isWorkspace(parsed.inputs.landing) ? parsed.inputs.landing : undefined),
-    displayName: props.displayName, onExpand: mode === 'inline' ? expandView : undefined, onDiscuss: sending ? undefined : discuss
+    displayName: props.displayName, initialBody: props.initialBody, onExpand: mode === 'inline' ? expandView : undefined, onDiscuss: sending ? undefined : discuss
   };
   return <RendererProvider renderer={renderer} targetDocument={doc}>
     <IdPrefixProvider value={props.prefix}>
       <FluentProvider theme={props.dark ? webDarkTheme : webLightTheme} targetDocument={doc}>
-        <div ref={el} className={resize && doc.defaultView && doc.defaultView.parent !== doc.defaultView ? styles.copilotFrame : undefined} data-hub-sizing={resize ? sizingMode : undefined} data-hub-theme={props.dark ? 'dark' : 'light'}>
+        <div ref={el} className={port && doc.defaultView && doc.defaultView.parent !== doc.defaultView ? styles.copilotFrame : undefined} data-hub-sizing={port ? mode === 'inline' ? 'automatic' : sizingMode : undefined} data-hub-theme={props.dark ? 'dark' : 'light'}>
           {!port && detail && <button type="button" onClick={() => setDetail(false)}>Back to page view</button>}
           <ScopeReporter.Provider value={report}>
             {parsed.ok ? <HubApp {...appProps} /> : <section role="alert"><h2>{catalog.find(c => c.id === entry)?.title}</h2><p>The {parsed.field} input is not supported. Correct the setting or open this task without it.</p></section>}

@@ -1,6 +1,6 @@
 const settleMs = 80;
 interface Size { width: number; height: number }
-type SizeMode = 'inline' | 'full' | 'fixed';
+type SizeMode = 'full' | 'fixed';
 interface SizeReporter {
   configure: (mode: SizeMode, maxHeight?: number) => void;
   redraw: () => void; retry: () => void; stop: () => void;

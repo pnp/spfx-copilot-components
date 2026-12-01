@@ -30,7 +30,7 @@ async function checkFullscreenResize(frame) {
     }
   });
   await frame.locator('main[data-hub-mode="full"][data-route="company/news"]').waitFor();
-  await frame.waitForFunction(()=>hub.sizes.at(-1)[0]===900);
+  await frame.waitForFunction(()=>hub.sizes.at(-1)?.[0]===900);
   const transition=await frame.evaluate(n=>hub.sizes.slice(n),start);
   const scrollbars=await frame.evaluate(async height=>{
     const start=hub.sizes.length,widths=new Set(),overflow=new Set();
@@ -71,11 +71,14 @@ async function checkFullscreenResize(frame) {
   await frame.evaluate(()=>new Promise(r=>setTimeout(r,200)));
   const fixed=await frame.evaluate(n=>{scrollTo(0,100);return {requests:hub.sizes.length-n,canScroll:scrollY>0};},beforeFixed);
   assert.deepEqual(fixed,{requests:0,canScroll:true},'A fixed full-screen viewport must scroll, not negotiate content height with the host');
-  await frame.evaluate(()=>{
+  const beforeCollapse=await frame.evaluate(()=>{
     hub.active.hostContext={...hub.active.hostContext,displayMode:'inline',containerDimensions:undefined};
     frameElement.style.width='390px';hub.active.render();
+    return hub.sizes.length;
   });
-  await frame.waitForFunction(()=>hub.sizes.at(-1)[0]===390&&document.querySelector('main').dataset.hubMode==='inline');
+  await frame.waitForFunction(()=>hub.autoSizes.at(-1)?.[0]===390&&document.querySelector('main')?.dataset.hubMode==='inline');
+  await frame.evaluate(()=>new Promise(r=>setTimeout(r,200)));
+  assert.equal(await frame.evaluate(()=>hub.sizes.length),beforeCollapse,'Collapsing to inline must not restart explicit sizing');
   const beforeFixedExpand=await frame.evaluate(()=>{
     hub.active.requestDisplayModeAsync=async mode=>{
       frameElement.style.cssText='display:block;width:900px;height:280px;border:0';
@@ -95,73 +98,83 @@ async function checkFullscreenResize(frame) {
 async function checkInlineResize(page,base,file,exportName) {
   const iframe=await page.evaluateHandle(url=>{
     const el=document.createElement('iframe');el.name='sizing';el.src=url;
-    el.style.cssText='display:block;width:390px;height:160px;border:0';document.body.appendChild(el);return el;
+    el.style.cssText='display:block;width:390px;height:80px;border:0';document.body.appendChild(el);return el;
   },base);
   try {
     const frame=await iframe.asElement().contentFrame();
     await frame.waitForFunction(()=>window.hub?.start);
     await frame.addStyleTag({content:'html,body{margin:0}::-webkit-scrollbar{width:17px}'});
     await frame.addScriptTag({url:base+'/ClientSideAssets/'+file});
-    await page.route('**/ClientSideAssets/chunk.hub-company_*.js',async route=>{
-      await new Promise(resolve=>setTimeout(resolve,300));await route.fallback();
-    },{times:1});
+    let releaseChunk;
+    const chunkGate=new Promise(resolve=>{releaseChunk=resolve;});
+    const workspaceChunk=page.waitForRequest('**/ClientSideAssets/chunk.hub-company_*.js');
+    await page.route('**/ClientSideAssets/chunk.hub-company_*.js',async route=>{await chunkGate;await route.fallback();},{times:1});
     await frame.evaluate(({file,exportName})=>{
-      hub.sizes=[];hub.loadingSizes=[];hub.cap=160;
+      hub.sizes=[];hub.autoSizes=[];hub.cap=80;
       hub.onSize=async(w,h)=>{
         hub.sizes.push([w,h]);
-        if(!document.querySelector('[data-layout]'))hub.loadingSizes.push(h);
-        if(hub.sizes.length>40)throw Error('Inline resize feedback loop');
         frameElement.style.width=w+'px';frameElement.style.height=Math.min(h,hub.cap)+'px';
         dispatchEvent(new Event('resize'));return true;
       };
+      // Simulate the framework-owned inline observer separately from explicit component requests.
+      const measure=()=>{
+        if(hub.active?.hostContext.displayMode!=='inline')return;
+        const height=Math.ceil(document.getElementById('host').getBoundingClientRect().height);
+        const last=hub.autoSizes.at(-1);
+        if(!height||(last?.[0]===innerWidth&&last[1]===height))return;
+        hub.autoSizes.push([innerWidth,height]);
+        frameElement.style.height=Math.min(height,hub.cap)+'px';
+      };
+      new ResizeObserver(measure).observe(document.getElementById('host'));
+      addEventListener('resize',measure);
       hub.start({file,exportName,properties:{},mode:'inline'});
     },{file,exportName});
+    try {
+      await workspaceChunk;
+      const loading=await frame.evaluate(async()=>{
+        hub.active.render(); // An SDK host-context rerender may arrive while initialization awaits the chunk.
+        await new Promise(r=>setTimeout(r,250));
+        return {explicit:hub.sizes.length,automatic:hub.autoSizes.length,rendered:!!document.querySelector('main')};
+      });
+      assert.deepEqual(loading,{explicit:0,automatic:0,rendered:false},'A cold inline load must not resize to or show a temporary card');
+    } finally {releaseChunk();}
     const stories=frame.getByRole('list',{name:'Published stories'});
     await stories.waitFor();
-    const ticks=n=>frame.evaluate(async n=>{while(n-->0)await new Promise(r=>requestAnimationFrame(r));},n);
-    await ticks(8);
-    await frame.waitForFunction(()=>hub.sizes.at(-1)?.[1]>=document.querySelector('[data-hub-theme]').getBoundingClientRect().height);
-    const read=()=>frame.evaluate(()=>({calls:hub.sizes.length,width:innerWidth,height:hub.sizes.at(-1)[1],contentWidth:document.querySelector('[data-hub-theme]').getBoundingClientRect().width}));
+    await frame.waitForFunction(()=>hub.autoSizes.length);
+    const read=()=>frame.evaluate(()=>({calls:hub.autoSizes.length,explicit:hub.sizes.length,width:innerWidth,height:hub.autoSizes.at(-1)[1],contentWidth:document.querySelector('[data-hub-theme]').getBoundingClientRect().width}));
     const initial=await read();
     assert.equal(initial.width,390);assert(initial.contentWidth<390,'Exercise a classic scrollbar gutter, not just overlay scrollbars');
-    assert(initial.calls>0&&initial.calls<8,'Initial mount must settle with bounded requests');
+    assert.equal(initial.calls,1,'The mock SDK should measure the finished card once on cold load');
+    assert.equal(initial.explicit,0,'The component must not also request the initial inline size');
     assert(await frame.evaluate(()=>{scrollTo(0,100);return scrollY>0;}),'A capped card must remain scrollable');
     await frame.evaluate(async tall=>{
       for(let i=0;i<20;i++){
-        frameElement.style.height=(i%2?tall+30:160)+'px';
+        frameElement.style.height=(i%2?tall+30:80)+'px';
         await new Promise(r=>requestAnimationFrame(r));
       }
       hub.cap=3000;
     },initial.height);
-    await ticks(4);
+    await frame.evaluate(()=>new Promise(r=>setTimeout(r,200)));
     const afterScrollbars=await read();
     assert.deepEqual(afterScrollbars,initial,'Scrollbar appearance/disappearance must neither reflow content nor trigger a new size request');
-    await stories.getByRole('button',{expanded:false}).first().evaluate(async button=>{
-      button.click();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));button.click();
-    });
-    await frame.waitForFunction(n=>hub.sizes.length>n,initial.calls);
-    const rapidToggleHeights=await frame.evaluate(n=>hub.sizes.slice(n).map(([,h])=>h),initial.calls);
-    assert.deepEqual(rapidToggleHeights,[initial.height],'A quickly reversed disclosure should not resize the host to its intermediate height');
     await stories.getByRole('button',{expanded:false}).first().click();
-    await frame.waitForFunction(h=>hub.sizes.at(-1)[1]>h,initial.height);
-    const open=await read();assert(open.height>initial.height);assert(open.calls>initial.calls);
+    await frame.waitForFunction(h=>hub.autoSizes.at(-1)[1]>h,initial.height);
+    const open=await read();assert.equal(open.calls,initial.calls+1);
     await stories.getByRole('button',{expanded:true}).first().click();
-    await frame.waitForFunction(h=>hub.sizes.at(-1)[1]===h,initial.height);
-    const closed=await read();assert.equal(closed.height,initial.height);assert(closed.calls>open.calls);
+    await frame.waitForFunction(h=>hub.autoSizes.at(-1)[1]===h,initial.height);
+    const closed=await read();assert.equal(closed.calls,open.calls+1);
     await iframe.evaluate(async el=>{
       for(const width of [380,370,360,350,340]){
         el.style.width=width+'px';
         await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
       }
     });
-    await frame.waitForFunction(()=>hub.sizes.at(-1)[0]===340);
-    const final=await read();assert.equal(final.width,340);assert(final.calls>closed.calls);
-    assert.equal(await frame.evaluate(()=>hub.sizes.at(-1)[0]),340);await ticks(12);assert.deepEqual(await read(),final);
+    await frame.waitForFunction(()=>hub.autoSizes.at(-1)[0]===340);
+    const final=await read();assert.equal(final.width,340);assert.equal(final.explicit,0);
+    await frame.evaluate(()=>new Promise(r=>setTimeout(r,200)));assert.deepEqual(await read(),final);
     assert.equal(await frame.getByRole('button',{name:'Retry sizing'}).count(),0);
-    const flicker=await frame.evaluate(start=>({loadingHeights:hub.loadingSizes,dragWidths:hub.sizes.slice(start).map(([w])=>w)}),closed.calls);
-    assert.deepEqual(flicker,{loadingHeights:[],dragWidths:[340]},'Do not shrink to a temporary loader or echo intermediate drag widths');
     const fullscreen=await checkFullscreenResize(frame);
-    return {entry:2,width:initial.width,contentWidth:initial.contentWidth,scrollbarTransitions:20,requestsDuringTransitions:afterScrollbars.calls-initial.calls,closedHeight:initial.height,expandedHeight:open.height,finalWidth:final.width,rapidToggleHeights,...flicker,fullscreen};
+    return {entry:2,width:initial.width,contentWidth:initial.contentWidth,scrollbarTransitions:20,requestsDuringTransitions:afterScrollbars.calls-initial.calls,closedHeight:initial.height,expandedHeight:open.height,finalWidth:final.width,explicitInlineRequests:final.explicit,initialAutomaticMeasurements:initial.calls,fullscreen};
   } finally {await iframe.evaluate(el=>el.remove());}
 }
 
@@ -209,7 +222,7 @@ async function checkInlineResize(page,base,file,exportName) {
         '@microsoft/sp-property-pane':{PropertyPaneDropdown:(...args)=>args,PropertyPaneTextField:(...args)=>args}
       };hub.modules[document.currentScript.src.split('/').pop()]=factory(...deps.map(n=>{if(!modules[n])throw Error(n);return modules[n]}));
     };
-    hub.start=({file,exportName,kind,properties,mode})=>{
+    hub.start=async({file,exportName,kind,properties,mode})=>{
       if(hub.active)hub.active.onDispose();
       const el=document.getElementById('host');
       hub.snapshots=[];hub.messages=[];hub.active=undefined;
@@ -219,7 +232,7 @@ async function checkInlineResize(page,base,file,exportName) {
         context:{pageContext:{user:{displayName:'Test colleague',loginName:'fixture-a'}},instanceId,domElement:el,copilotBridge:{
           updateModelContextAsync:async arg=>hub.snapshots.push(arg),sendFollowUpMessageAsync:async arg=>{hub.messages.push(arg);return {isError:false}}}},
         requestSizeChangeAsync:(w,h)=>hub.onSize?hub.onSize(w,h):Promise.resolve(true),requestDisplayModeAsync:async()=>({mode:'fullscreen'})});
-      hub.active=obj;obj.render();return {entry:obj.entry,landing:obj.landing};
+      hub.active=obj;if(kind!=='WebPart')await obj.onInit?.();obj.render();return {entry:obj.entry,landing:obj.landing};
     };
   </script>`;
   const rb=fs.readFileSync('node_modules/react/umd/react.production.min.js'), db=fs.readFileSync('node_modules/react-dom/umd/react-dom.production.min.js');
