@@ -1,18 +1,18 @@
 {
   "scope": "Offline synthetic release candidate; no authenticated host, real model, publisher verification or deployment. Asset rights are recorded in src/shared/media/sources.json.",
-  "version": "1.0.0.8",
+  "version": "1.0.0.9",
   "solutionId": "b847948b-8a9b-4483-b335-a6343eeb1760",
   "agentVersion": "1.0.1",
   "packages": [
     {
       "file": "sharepoint/solution/ms-employee-hub.sppkg",
-      "bytes": 3258705,
-      "sha256": "2dd90a6ba644723c015c9cdfeed4369d1ac27b209152a2ce8b9cb44d5aa754ab"
+      "bytes": 3256803,
+      "sha256": "b0facd6236b239dc8cfcf93fa032609607616f9b68759e98bd5a088557acfa3d"
     },
     {
       "file": "teams/employee-hub.zip",
       "bytes": 10781,
-      "sha256": "83c7777a7c509e6809ae91e780fcc395b8f4bcef918af4ff0cd697299a4175cd"
+      "sha256": "278f8fb28a719ce481d59f6037d8a0a76dec169604fd7ae3792d44c897980183"
     },
     {
       "file": "release/teams/employee-hub-hub.zip",
@@ -58,8 +58,8 @@
     }
   ],
   "largestRawJavaScript": {
-    "name": "ClientSideAssets/employee-hub-webparts_c7f5d49755327a45c01f.js",
-    "bytes": 125436
+    "name": "ClientSideAssets/chunk.hub-hr_c7760a61adcf0dc3baf4.js",
+    "bytes": 122794
   },
   "media": [
     {
@@ -95,12 +95,12 @@
       "sha256": "e7c26d433340b1706f20c733558da412cbf70b1a95048d51a80eb0ed2c0a02c9"
     },
     {
-      "file": "ClientSideAssets/device-workplace_3f164f4b5e611b4dfeaf.jpg",
-      "sha256": "5a60d8cfb618e162d951bce5db74eaf99a5fb185bd916e67c1268ac055e84e7d"
-    },
-    {
       "file": "ClientSideAssets/device-laptop_34bee2297e450542c898.png",
       "sha256": "aac7c77a8ca0ab0cf7843a05f7bf03d5183e54e90a479486d18cb551b9617550"
+    },
+    {
+      "file": "ClientSideAssets/device-workplace_3f164f4b5e611b4dfeaf.jpg",
+      "sha256": "5a60d8cfb618e162d951bce5db74eaf99a5fb185bd916e67c1268ac055e84e7d"
     },
     {
       "file": "ClientSideAssets/hr-cover_0a95a3e2db2aa4af0372.jpg",
@@ -111,28 +111,32 @@
       "sha256": "42c818625e4bd8bdfa75b21cfb9390bd04100b731b41569d056a90b1beee3241"
     },
     {
-      "file": "ClientSideAssets/hr-flourish_923141833f86f034b157.png",
-      "sha256": "0de5cbe418cbb91421bb2f4ef876d395896416ff0abfa36095f6767f83ed5df7"
-    },
-    {
       "file": "ClientSideAssets/hr-inset_04207a44410b7b814566.jpg",
       "sha256": "2781f77487b800575b69e61ce8105722993c4965b2921d991fecf2748f43c9c8"
     },
     {
-      "file": "ClientSideAssets/hr-learning_75ca2623d55937cdeb19.jpg",
-      "sha256": "29d97c6a9ad913137cf76cc948da5cffef4c7c1a86889efdfcca055b741b6b7d"
+      "file": "ClientSideAssets/hr-flourish_923141833f86f034b157.png",
+      "sha256": "0de5cbe418cbb91421bb2f4ef876d395896416ff0abfa36095f6767f83ed5df7"
     },
     {
       "file": "ClientSideAssets/hr-profiles_b8409bc3ea5463744b0f.jpg",
       "sha256": "53b55dd9ffe65b786ce0e8c113361947a5917984ca9d02ef99840dcd576ddc79"
     },
     {
-      "file": "ClientSideAssets/microsoft-logo-dark_a7eb9bdd44de856ddc48.png",
-      "sha256": "7fd3bda370899990b6caceddfef6da7124275b42968c0c4f1968b51d65f6a450"
+      "file": "ClientSideAssets/hr-learning_75ca2623d55937cdeb19.jpg",
+      "sha256": "29d97c6a9ad913137cf76cc948da5cffef4c7c1a86889efdfcca055b741b6b7d"
     },
     {
       "file": "ClientSideAssets/microsoft-logo_d70eba48fbdd36139fef.png",
       "sha256": "2cec6bfcd6069fc6c56abbeac72389dd29d92294248dddc2a3259682e3254f6a"
+    },
+    {
+      "file": "ClientSideAssets/microsoft-logo-dark_a7eb9bdd44de856ddc48.png",
+      "sha256": "7fd3bda370899990b6caceddfef6da7124275b42968c0c4f1968b51d65f6a450"
+    },
+    {
+      "file": "ClientSideAssets/task-09-inline-760.png",
+      "sha256": "4a91030598412cc96f98f5546093f57211961c9bfd31f734a811c2b2af945421"
     },
     {
       "file": "ClientSideAssets/prism_3314a4204150d3bebd4b.png",
@@ -143,20 +147,16 @@
       "sha256": "572157c7d1dfac18efceb654e4980cbc46464a04d3aef6c0d63b146373c54a89"
     },
     {
-      "file": "ClientSideAssets/task-09-inline-760.png",
-      "sha256": "4a91030598412cc96f98f5546093f57211961c9bfd31f734a811c2b2af945421"
-    },
-    {
       "file": "ClientSideAssets/tech-cover_1ec71cebb0b9d28eedc1.jpg",
       "sha256": "47b1dce211144b02c4c76cdc64906c1ae6942f4efd65d7faaf5f4a176957ebfe"
     },
     {
-      "file": "ClientSideAssets/tech-profiles_1694604bf78d3f9d72d6.jpg",
-      "sha256": "9ef5e3e2cbbf0dc793d9d46225aaad762a27479b4a9f60c6c854f8c76647e026"
-    },
-    {
       "file": "ClientSideAssets/tech-craft_7d351f5b9196aebfcca9.jpg",
       "sha256": "e98bbd14740c707ae578541456eefc5a6df4e45d53d60591c5b7735e45546b93"
+    },
+    {
+      "file": "ClientSideAssets/tech-profiles_1694604bf78d3f9d72d6.jpg",
+      "sha256": "9ef5e3e2cbbf0dc793d9d46225aaad762a27479b4a9f60c6c854f8c76647e026"
     }
   ],
   "duplicateMediaCount": 0,
@@ -174,10 +174,10 @@
     "inlineHeightExceptions": []
   },
   "evidenceHashes": {
-    "review/evidence/candidate.json": "e87477452b4dc1709310bdbf36ff50d93a6e19a54cfabe5b0370da017270d5e7",
-    "review/evidence/compiled-host.json": "c072ebb6a786950bde307bdf09b0a4e57a5bf53ce2c5ab7d79eec1b246cf8f76",
+    "review/evidence/candidate.json": "472fe5e1e5626df8719e1e7f58cf00c556b4742e5f82a87824797a1a5c52b48e",
+    "review/evidence/compiled-host.json": "f8bd9457f3237c22c7005e44511d5a5abec886a2b11b5f4efdd84463c3e63629",
     "review/evidence/visual-matrix.json": "ed9aa3b3ab74025b846548e1fd720293174161d33d18c57fc50edba7f3ee30ab",
-    "release/host-package-audit.json": "a8090092fb3f1dde522b6f1afbb630e5bb4fe56a9e876048f6aed93282d2928f",
+    "release/host-package-audit.json": "6ab3e4ffd446602eb0fe8f88b68e558847b6f10dd5110597cc06aa279470e7f0",
     "Employee-Hub-Demo-Prompts.md": "b20efea63ec8b092685ce2f83d2bc8c69d3caa0c0821d39510d872f6736c61a5"
   }
 }

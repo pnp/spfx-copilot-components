@@ -17,12 +17,13 @@ export abstract class HubCopilotComponent extends BaseCopilotComponent<Record<st
     send: text => this.context.copilotBridge.sendFollowUpMessageAsync([createCopilotTextContent(text)])
   };
   private readonly expand = async (): Promise<boolean> => (await this.requestDisplayModeAsync('fullscreen')).mode === 'fullscreen';
-  private readonly resize = (width: number, height: number): Promise<boolean> => this.requestSizeChangeAsync(width, height);
   protected async onInit(): Promise<void> {
-    const workspace = catalog.find(c => c.id === this.entry)?.workspace;
-    // Let SPFx measure the real inline card, not a temporary Suspense fallback.
-    if (this.hostContext.displayMode !== 'fullscreen' && this.entry !== 30 && isWorkspace(workspace)) {
-      this.initialBody = await loadHubBody(workspace);
+    const row = catalog.find(c => c.id === this.entry)!;
+    const parsed = normalizeInputs(this.entry, row.fields, this.properties || {});
+    if (parsed.ok) {
+      const workspace = this.entry === 30 ? parsed.inputs.landing ?? 'company' : row.workspace;
+      // SPFx owns sizing in both modes. Preload the launcher landing too, for host-driven Expand.
+      if (isWorkspace(workspace)) this.initialBody = await loadHubBody(workspace);
     }
     this.ready = true;
   }
@@ -35,8 +36,8 @@ export abstract class HubCopilotComponent extends BaseCopilotComponent<Record<st
     this.root.render(<HostFrame key={this.context.pageContext.user?.loginName} entry={this.entry} document={container.ownerDocument}
       prefix={`hub-${this.context.instanceId}-`} parsed={parsed} dark={this.hostContext.theme === 'dark'}
       displayName={this.context.pageContext.user?.displayName || 'Colleague'} mode={this.hostContext.displayMode === 'fullscreen' ? 'full' : 'inline'}
-      viewport={this.hostContext.containerDimensions} initialBody={this.initialBody}
-      port={this.port} resize={this.resize} expand={this.hostContext.availableDisplayModes?.some(m => m === 'fullscreen') ? this.expand : undefined} />);
+      initialBody={this.initialBody}
+      port={this.port} expand={this.hostContext.availableDisplayModes?.some(m => m === 'fullscreen') ? this.expand : undefined} />);
   }
   protected async onTeardown(): Promise<void> { this.release(); }
   protected onDispose(): void { this.release(); }

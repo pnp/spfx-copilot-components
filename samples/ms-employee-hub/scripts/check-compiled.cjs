@@ -14,10 +14,13 @@ const stamp = '2026-11-27T09:00:00Z';
 const sessionOutput = path.resolve('review/evidence/compiled-host.json');
 
 async function checkFullscreenResize(frame) {
+  const story=frame.getByRole('list',{name:'Published stories'}).getByRole('button',{expanded:false}).nth(1);
+  const title=await story.locator('strong').innerText();
+  await story.click();
   const start=await frame.evaluate(()=>{
-    hub.cap=280;frameElement.style.height=hub.cap+'px';
     hub.active.requestDisplayModeAsync=async mode=>{
-      hub.active.hostContext={...hub.active.hostContext,displayMode:mode};
+      hub.cap=1120;frameElement.style.height=hub.cap+'px';
+      hub.active.hostContext={...hub.active.hostContext,displayMode:mode,containerDimensions:{maxHeight:hub.cap}};
       hub.active.render();return {mode};
     };
     return hub.sizes.length;
@@ -30,12 +33,19 @@ async function checkFullscreenResize(frame) {
     }
   });
   await frame.locator('main[data-hub-mode="full"][data-route="company/news"]').waitFor();
-  await frame.waitForFunction(()=>hub.sizes.at(-1)?.[0]===900);
-  const transition=await frame.evaluate(n=>hub.sizes.slice(n),start);
+  await frame.getByRole('article').getByRole('heading',{name:title,exact:true}).waitFor();
+  await frame.waitForFunction(()=>hub.fullAutoSizes.at(-1)?.[0]===900);
+  const transition=await frame.evaluate(async n=>{
+    await new Promise(r=>setTimeout(r,250));
+    return {viewport:[innerWidth,innerHeight],automaticHeight:hub.fullAutoSizes.at(-1)[1],explicitRequests:hub.sizes.slice(n)};
+  },start);
+  assert.deepEqual(transition.explicitRequests,[],'Full-screen Expand must not send a second sizing signal alongside the SDK observer');
+  assert.deepEqual(transition.viewport,[900,1120],'Expand must keep the actual viewport allocated by the host');
+
   const scrollbars=await frame.evaluate(async height=>{
-    const start=hub.sizes.length,widths=new Set(),overflow=new Set();
+    const start=hub.fullAutoSizes.length,widths=new Set(),overflow=new Set();
     for(let i=0;i<20;i++){
-      frameElement.style.height=(i%2?height+100:hub.cap)+'px';
+      frameElement.style.height=(i%2?height+100:280)+'px';
       hub.active.hostContext={...hub.active.hostContext,containerDimensions:{width:900,maxHeight:height+100+i}};
       hub.active.render();
       await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
@@ -43,63 +53,61 @@ async function checkFullscreenResize(frame) {
       overflow.add(document.documentElement.scrollHeight>innerHeight);
     }
     await new Promise(r=>setTimeout(r,200));
-    return {extraRequests:hub.sizes.length-start,contentWidths:[...widths],overflow:[...overflow].sort()};
-  },transition.at(-1)[1]);
-  assert.deepEqual({widths:transition.map(([w])=>w),...scrollbars},{widths:[900],extraRequests:0,contentWidths:[883],overflow:[false,true]},'Expand should negotiate only the settled size; changing scrollbar visibility must not change the layout width');
+    return {extraMeasurements:hub.fullAutoSizes.length-start,contentWidths:[...widths],overflow:[...overflow].sort()};
+  },transition.automaticHeight);
+  assert.deepEqual(scrollbars,{extraMeasurements:0,contentWidths:[883],overflow:[false,true]},'Scrollbar transitions must not reflow the view or change its measured size');
 
-  await frame.evaluate(()=>{hub.active.hostContext={...hub.active.hostContext,containerDimensions:undefined};hub.active.render();});
-  await frame.getByRole('button',{name:'Microsoft: Go to Home',exact:true}).click();
-  await frame.locator('main[data-route="company/home"]').waitFor();
-  await frame.waitForFunction(h=>hub.sizes.at(-1)[1]>h,transition[0][1]);
-  const homeHeight=await frame.evaluate(()=>hub.sizes.at(-1)[1]);
-  await frame.getByRole('button',{name:'Back',exact:true}).click();
-  await frame.locator('main[data-route="company/news"]').waitFor();
-  await frame.waitForFunction(h=>hub.sizes.at(-1)[1]===h,transition[0][1]);
   await frame.evaluate(()=>{
+    frameElement.style.height='280px';
     hub.active.hostContext={...hub.active.hostContext,containerDimensions:{maxHeight:280}};
     hub.active.render();
   });
-  await frame.waitForFunction(()=>hub.sizes.at(-1)[1]===280);
-  const cappedHeight=await frame.evaluate(()=>hub.sizes.at(-1)[1]);
-  const beforeFixed=await frame.evaluate(()=>{
-    frameElement.style.height='280px';
+  await frame.getByRole('button',{name:'Microsoft: Go to Home',exact:true}).click();
+  await frame.locator('main[data-route="company/home"] [data-layout]').waitFor();
+  await frame.waitForFunction(h=>hub.fullAutoSizes.at(-1)[1]>h,transition.automaticHeight);
+  const capped=await frame.evaluate(()=>{
+    scrollTo(0,100);
+    return {viewportHeight:innerHeight,contentHeight:hub.fullAutoSizes.at(-1)[1],canScroll:scrollY>0};
+  });
+  assert.equal(capped.viewportHeight,280); assert.equal(capped.canScroll,true,'Content must stay reachable inside a maximum-height viewport');
+  await frame.getByRole('button',{name:'Back',exact:true}).click();
+  await frame.locator('main[data-route="company/news"]').waitFor();
+  await frame.evaluate(()=>{
     hub.active.hostContext={...hub.active.hostContext,containerDimensions:{width:900,height:280}};
-    hub.active.render();return hub.sizes.length;
+    hub.active.render();
   });
   await frame.getByRole('navigation',{name:'Workspaces'}).getByRole('button',{name:'HRWeb'}).click();
   await frame.locator('main[data-route="hr/home"] [data-layout]').waitFor();
-  await frame.evaluate(()=>new Promise(r=>setTimeout(r,200)));
-  const fixed=await frame.evaluate(n=>{scrollTo(0,100);return {requests:hub.sizes.length-n,canScroll:scrollY>0};},beforeFixed);
-  assert.deepEqual(fixed,{requests:0,canScroll:true},'A fixed full-screen viewport must scroll, not negotiate content height with the host');
-  const beforeCollapse=await frame.evaluate(()=>{
+  const fixed=await frame.evaluate(()=>{
+    scrollTo(0,100);return {viewportHeight:innerHeight,canScroll:scrollY>0};
+  });
+  assert.deepEqual(fixed,{viewportHeight:280,canScroll:true},'Navigation in a fixed full-screen viewport must scroll without reallocating the frame');
+  await frame.evaluate(()=>{
     hub.active.hostContext={...hub.active.hostContext,displayMode:'inline',containerDimensions:undefined};
     frameElement.style.width='390px';hub.active.render();
-    return hub.sizes.length;
   });
   await frame.waitForFunction(()=>hub.autoSizes.at(-1)?.[0]===390&&document.querySelector('main')?.dataset.hubMode==='inline');
-  await frame.evaluate(()=>new Promise(r=>setTimeout(r,200)));
-  assert.equal(await frame.evaluate(()=>hub.sizes.length),beforeCollapse,'Collapsing to inline must not restart explicit sizing');
-  const beforeFixedExpand=await frame.evaluate(()=>{
+  await frame.evaluate(()=>{
     hub.active.requestDisplayModeAsync=async mode=>{
       frameElement.style.cssText='display:block;width:900px;height:280px;border:0';
       hub.active.hostContext={...hub.active.hostContext,displayMode:mode,containerDimensions:{height:280}};
       hub.active.render();return {mode};
     };
-    return hub.sizes.length;
   });
   await frame.getByRole('button',{name:/^Expand /}).click();
   await frame.locator('main[data-hub-mode="full"][data-route="hr/home"] [data-layout]').waitFor();
   await frame.evaluate(()=>new Promise(r=>setTimeout(r,200)));
-  const fixedExpandRequests=await frame.evaluate(n=>hub.sizes.length-n,beforeFixedExpand);
-  assert.equal(fixedExpandRequests,0,'Entering a host-fixed viewport must not issue even an initial resize');
-  return {expandWidths:transition.map(([w])=>w),scrollbarTransitions:20,...scrollbars,detailHeight:transition[0][1],homeHeight,cappedHeight,fixed,inlineWidthAfterCollapse:390,fixedExpandRequests};
+  const explicitRequests=await frame.evaluate(n=>hub.sizes.slice(n),start);
+  assert.deepEqual(explicitRequests,[],'Full-screen navigation, host bounds, collapse and re-expansion must not issue explicit requests');
+  return {expandViewport:transition.viewport,detailHeight:transition.automaticHeight,scrollbarTransitions:20,...scrollbars,capped,fixed,inlineWidthAfterCollapse:390,explicitRequests:explicitRequests.length};
 }
 
-async function checkInlineResize(page,base,file,exportName) {
-  const iframe=await page.evaluateHandle(url=>{
-    const el=document.createElement('iframe');el.name='sizing';el.src=url;
-    el.style.cssText='display:block;width:390px;height:80px;border:0';document.body.appendChild(el);return el;
-  },base);
+async function checkResize(page,base,file,exportName,mode,landing) {
+  const width=mode==='full'?900:390, height=mode==='full'?1120:80;
+  const iframe=await page.evaluateHandle(({url,width,height})=>{
+    const el=document.createElement('iframe');el.src=url;
+    el.style.cssText=`display:block;width:${width}px;height:${height}px;border:0`;document.body.appendChild(el);return el;
+  },{url:base,width,height});
   try {
     const frame=await iframe.asElement().contentFrame();
     await frame.waitForFunction(()=>window.hub?.start);
@@ -107,37 +115,49 @@ async function checkInlineResize(page,base,file,exportName) {
     await frame.addScriptTag({url:base+'/ClientSideAssets/'+file});
     let releaseChunk;
     const chunkGate=new Promise(resolve=>{releaseChunk=resolve;});
-    const workspaceChunk=page.waitForRequest('**/ClientSideAssets/chunk.hub-company_*.js');
-    await page.route('**/ClientSideAssets/chunk.hub-company_*.js',async route=>{await chunkGate;await route.fallback();},{times:1});
-    await frame.evaluate(({file,exportName})=>{
-      hub.sizes=[];hub.autoSizes=[];hub.cap=80;
+    const chunk=`**/ClientSideAssets/chunk.hub-${landing||'company'}_*.js`;
+    const workspaceChunk=page.waitForRequest(chunk);
+    await page.route(chunk,async route=>{await chunkGate;await route.fallback();},{times:1});
+    await frame.evaluate(({file,exportName,mode,height,landing})=>{
+      hub.sizes=[];hub.autoSizes=[];hub.fullAutoSizes=[];hub.cap=height;
       hub.onSize=async(w,h)=>{
         hub.sizes.push([w,h]);
         frameElement.style.width=w+'px';frameElement.style.height=Math.min(h,hub.cap)+'px';
         dispatchEvent(new Event('resize'));return true;
       };
-      // Simulate the framework-owned inline observer separately from explicit component requests.
+      // The framework observer stays active across modes. In full screen the host retains its viewport.
       const measure=()=>{
-        if(hub.active?.hostContext.displayMode!=='inline')return;
+        if(!hub.active)return;
+        const full=hub.active.hostContext.displayMode==='fullscreen';
+        const sizes=full?hub.fullAutoSizes:hub.autoSizes;
         const height=Math.ceil(document.getElementById('host').getBoundingClientRect().height);
-        const last=hub.autoSizes.at(-1);
+        const last=sizes.at(-1);
         if(!height||(last?.[0]===innerWidth&&last[1]===height))return;
-        hub.autoSizes.push([innerWidth,height]);
-        frameElement.style.height=Math.min(height,hub.cap)+'px';
+        sizes.push([innerWidth,height]);
+        if(!full)frameElement.style.height=Math.min(height,hub.cap)+'px';
       };
       new ResizeObserver(measure).observe(document.getElementById('host'));
       addEventListener('resize',measure);
-      hub.start({file,exportName,properties:{},mode:'inline'});
-    },{file,exportName});
+      hub.start({file,exportName,properties:landing?{landing}:{},mode});
+    },{file,exportName,mode,height,landing});
     try {
       await workspaceChunk;
       const loading=await frame.evaluate(async()=>{
         hub.active.render(); // An SDK host-context rerender may arrive while initialization awaits the chunk.
         await new Promise(r=>setTimeout(r,250));
-        return {explicit:hub.sizes.length,automatic:hub.autoSizes.length,rendered:!!document.querySelector('main')};
+        return {explicit:hub.sizes.length,automatic:hub.autoSizes.length+hub.fullAutoSizes.length,rendered:!!document.querySelector('main')};
       });
-      assert.deepEqual(loading,{explicit:0,automatic:0,rendered:false},'A cold inline load must not resize to or show a temporary card');
+      assert.deepEqual(loading,{explicit:0,automatic:0,rendered:false},`A cold ${mode} load must not resize to or show a temporary card`);
     } finally {releaseChunk();}
+    if(mode==='full'){
+      const expected=landing?`${landing}/home`:'company/news';
+      await frame.locator(`main[data-hub-mode="full"][data-route="${expected}"] [data-layout]`).waitFor();
+      await frame.waitForFunction(()=>hub.fullAutoSizes.length);
+      await frame.evaluate(()=>new Promise(r=>setTimeout(r,200)));
+      const cold=await frame.evaluate(()=>({viewport:[innerWidth,innerHeight],measurements:hub.fullAutoSizes.length,explicitRequests:hub.sizes.length}));
+      assert.deepEqual(cold,{viewport:[width,height],measurements:1,explicitRequests:0},'A direct full-screen activation must measure only the finished view and preserve the host viewport');
+      return cold;
+    }
     const stories=frame.getByRole('list',{name:'Published stories'});
     await stories.waitFor();
     await frame.waitForFunction(()=>hub.autoSizes.length);
@@ -172,7 +192,6 @@ async function checkInlineResize(page,base,file,exportName) {
     await frame.waitForFunction(()=>hub.autoSizes.at(-1)[0]===340);
     const final=await read();assert.equal(final.width,340);assert.equal(final.explicit,0);
     await frame.evaluate(()=>new Promise(r=>setTimeout(r,200)));assert.deepEqual(await read(),final);
-    assert.equal(await frame.getByRole('button',{name:'Retry sizing'}).count(),0);
     const fullscreen=await checkFullscreenResize(frame);
     return {entry:2,width:initial.width,contentWidth:initial.contentWidth,scrollbarTransitions:20,requestsDuringTransitions:afterScrollbars.calls-initial.calls,closedHeight:initial.height,expandedHeight:open.height,finalWidth:final.width,explicitInlineRequests:final.explicit,initialAutomaticMeasurements:initial.calls,fullscreen};
   } finally {await iframe.evaluate(el=>el.remove());}
@@ -291,7 +310,8 @@ async function checkInlineResize(page,base,file,exportName) {
           await page.locator(`main[data-route="${fix||'company'}/home"]`).waitFor();
         }
         if(isC&&c.id===2){
-          resizeProbe=await checkInlineResize(page,base,file,m.loaderConfig.exportName);
+          resizeProbe=await checkResize(page,base,file,m.loaderConfig.exportName,'inline');
+          resizeProbe.fullscreen.coldFocused=await checkResize(page,base,file,m.loaderConfig.exportName,'full');
           const instance=await page.evaluate(()=>hub.active.instanceId);
           await page.getByRole('button',{name:'Save for later',exact:true}).click();
           await page.getByRole('button',{name:'Remove bookmark',exact:true}).waitFor();
@@ -318,6 +338,7 @@ async function checkInlineResize(page,base,file,exportName) {
           snapshots.push({id:c.id,control:name,visibleUiChanged:true,publishedContextChanged:true});
         }
         if(isC&&c.id===30){
+          resizeProbe.fullscreen.coldLauncher=await checkResize(page,base,file,m.loaderConfig.exportName,'full','hr');
           for(const landing of ['company','hr','tech','business'])await check({landing},'full');
           const cut=await page.evaluate(()=>hub.snapshots.at(-1).structuredContent);
           assert.equal(cut.filters.marketId,'DE');assert.equal(cut.bookings.booked,3200000);assert.equal(cut.bookings.phasedPlan,4800000);

@@ -1,11 +1,11 @@
 {
   "scope": "Local synthetic review evidence. Source and package evidence are not authenticated host or tenant acceptance.",
-  "generated": "2026-12-01T15:09:36.635Z",
+  "generated": "2026-12-01T15:24:30.309Z",
   "catalog": 30,
   "webParts": 34,
   "largestRawJs": {
-    "name": "ClientSideAssets/employee-hub-webparts_c7f5d49755327a45c01f.js",
-    "bytes": 125436
+    "name": "ClientSideAssets/chunk.hub-hr_c7760a61adcf0dc3baf4.js",
+    "bytes": 122794
   },
   "offlineStudioSha256": "6ccf8281e73130b4074f525be41ce5c8dc755fc958b3a7849f8f260689dbf776",
   "negativeRoutingPairs": 30,
@@ -161,13 +161,13 @@
   "packages": [
     {
       "file": "sharepoint/solution/ms-employee-hub.sppkg",
-      "bytes": 3258705,
-      "sha256": "2dd90a6ba644723c015c9cdfeed4369d1ac27b209152a2ce8b9cb44d5aa754ab"
+      "bytes": 3256803,
+      "sha256": "b0facd6236b239dc8cfcf93fa032609607616f9b68759e98bd5a088557acfa3d"
     },
     {
       "file": "teams/employee-hub.zip",
       "bytes": 10781,
-      "sha256": "83c7777a7c509e6809ae91e780fcc395b8f4bcef918af4ff0cd697299a4175cd"
+      "sha256": "278f8fb28a719ce481d59f6037d8a0a76dec169604fd7ae3792d44c897980183"
     },
     {
       "file": "release/teams/employee-hub-hub.zip",

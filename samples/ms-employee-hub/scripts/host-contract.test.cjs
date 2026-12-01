@@ -3,11 +3,11 @@ const assert = require('node:assert/strict');
 const { buildSync } = require('esbuild');
 const Module = require('node:module');
 const path = require('node:path');
-const source = buildSync({ stdin: { contents: "export * from './src/hosts/fields'; export * from './src/hosts/toolSchema'; export * from './src/hosts/bridge'; export * from './src/hosts/sizing'", resolveDir: path.resolve(__dirname,'..') },
+const source = buildSync({ stdin: { contents: "export * from './src/hosts/fields'; export * from './src/hosts/toolSchema'; export * from './src/hosts/bridge'", resolveDir: path.resolve(__dirname,'..') },
   platform: 'node', bundle: true, format: 'cjs', write: false });
 const suite = new Module(__filename);
 suite._compile(source.outputFiles[0].text, __filename);
-const { normalizeInputs, toolSchema, snapshot, BridgeQueue, watchSize } = suite.exports;
+const { normalizeInputs, toolSchema, snapshot, BridgeQueue } = suite.exports;
 const catalog = require('../config/hub-catalog.json');
 
 test('every advertised field produces a described optional portable schema', () => {
@@ -65,43 +65,6 @@ test('selected support flow and forecast keep their units, populations and priva
   const flow=snapshot({entry:27,stage:'selection',evidence:e},'inline').structuredContent.evidence;
   assert.equal(flow.denominator,24);assert.equal(flow.sourceDenominator,8);
   assert.equal(snapshot({entry:27,stage:'denied',evidence:e},'full').structuredContent.evidence,undefined);
-});
-test('full-screen resize echoes settle; content commits still report and a transport failure waits for explicit retry', async () => {
-  const frames = new Map(), timers = new Map(), measured = []; let tick = 0, failure = 0, height = 220, mutate, resize, finish;
-  class MO { constructor(cb) { mutate = cb; } observe() {} disconnect() {} }
-  const win = { parent: {}, innerWidth: 390, innerHeight: 160, MutationObserver: MO, requestAnimationFrame: cb => { frames.set(++tick, cb); return tick; }, cancelAnimationFrame: i => frames.delete(i),
-    setTimeout: cb=>{timers.set(++tick,cb);return tick;}, clearTimeout:i=>timers.delete(i), addEventListener(type, cb) { if (type === 'resize') resize = cb; }, removeEventListener() {} };
-  const el = { ownerDocument: { defaultView: win }, querySelector() { return null; }, getBoundingClientRect: () => ({ width: 375, height }), scrollWidth: 410, get scrollHeight() { return height; }, addEventListener() {}, removeEventListener() {} };
-  const observer = watchSize(el, (w, h) => { measured.push([w,h]); return new Promise(resolve=>{finish=resolve;}); }, () => { failure++; });
-  const flush = async () => { for (const [n, cb] of [...frames]) { frames.delete(n); cb(); } await Promise.resolve(); };
-  const stable = async () => { await flush(); for(const [n,cb] of [...timers]){timers.delete(n);cb();} await flush(); };
-  const settle = async ok => { finish(ok); await Promise.resolve(); await stable(); };
-  const commit = () => mutate([{type:'childList'}]);
-  observer.configure('full');await stable();
-  for(let i=0;i<20;i++){resize();await flush();}
-  await settle(true);
-  for(let i=0;i<20;i++){resize();await flush();}
-  assert.deepEqual(measured,[[390,220]],'A scrollbar, overflowing child or host height echo must not renegotiate frame width or repeat the request');
-  height=330;commit();commit();await stable();height=150;commit();height=110;commit();await flush();
-  await settle(true);await settle(true);
-  assert.deepEqual(measured,[[390,220],[390,330],[390,110]],'Only the latest intrinsic height should follow a pending request');
-  for(const h of [109.5,109,109.5,109]){height=h;resize();await stable();}
-  assert.equal(measured.length,3,'Rounding across a one-pixel boundary should not move the card');
-  commit();await stable();await settle(false);
-  height=250;commit();resize();await flush();
-  assert.equal(measured.length,4,'The rejection UI must not retry its own failed request');assert.equal(failure,1);
-  observer.retry();await stable();assert.deepEqual(measured.at(-1),[390,250]);
-  win.innerWidth=900;height=700;observer.configure('fixed');observer.configure('full',500);await stable();
-  assert.equal(measured.length,5,'Full-screen sizing waits for outstanding transport');
-  await settle(false);assert.deepEqual(measured.at(-1),[900,500]);assert.equal(failure,1,'A superseded failure must not pause full screen');
-  observer.configure('fixed');resize();commit();await settle(false);assert.equal(measured.length,6);assert.equal(failure,1);
-  observer.configure('full');win.innerWidth=390;await flush();
-  observer.configure('fixed');observer.configure('full');win.innerWidth=850;await stable();
-  assert.deepEqual(measured.slice(6),[[850,700]],'A timer from the intermediate mode must not dispatch');
-  observer.configure('full',1000);await settle(true);
-  assert.equal(measured.length,7,'An unconstraining host update is not a content redraw, even during dispatch');
-  observer.configure('full',699);await stable();assert.deepEqual(measured.at(-1),[850,699]);
-  resize();observer.stop();await settle(false);assert.equal(measured.length,8);assert.equal(failure,1);
 });
 test('only the authorized Business landing shares the selected market amounts and population',()=>{
   const data={bookings:{bookedUsd:3200000,planUsd:4800000,asOf:'2026-11-26'},filters:{marketId:'DE',channel:'partner'},evidence:{unit:'leads',numerator:8,denominator:60}};
