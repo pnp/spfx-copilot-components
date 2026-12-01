@@ -66,7 +66,7 @@ test('selected support flow and forecast keep their units, populations and priva
   assert.equal(flow.denominator,24);assert.equal(flow.sourceDenominator,8);
   assert.equal(snapshot({entry:27,stage:'denied',evidence:e},'full').structuredContent.evidence,undefined);
 });
-test('host resize echoes settle; content commits still report and a transport failure waits for explicit retry', async () => {
+test('full-screen resize echoes settle; content commits still report and a transport failure waits for explicit retry', async () => {
   const frames = new Map(), timers = new Map(), measured = []; let tick = 0, failure = 0, height = 220, mutate, resize, finish;
   class MO { constructor(cb) { mutate = cb; } observe() {} disconnect() {} }
   const win = { parent: {}, innerWidth: 390, innerHeight: 160, MutationObserver: MO, requestAnimationFrame: cb => { frames.set(++tick, cb); return tick; }, cancelAnimationFrame: i => frames.delete(i),
@@ -77,7 +77,7 @@ test('host resize echoes settle; content commits still report and a transport fa
   const stable = async () => { await flush(); for(const [n,cb] of [...timers]){timers.delete(n);cb();} await flush(); };
   const settle = async ok => { finish(ok); await Promise.resolve(); await stable(); };
   const commit = () => mutate([{type:'childList'}]);
-  observer.configure('inline');await stable();
+  observer.configure('full');await stable();
   for(let i=0;i<20;i++){resize();await flush();}
   await settle(true);
   for(let i=0;i<20;i++){resize();await flush();}
@@ -91,12 +91,12 @@ test('host resize echoes settle; content commits still report and a transport fa
   height=250;commit();resize();await flush();
   assert.equal(measured.length,4,'The rejection UI must not retry its own failed request');assert.equal(failure,1);
   observer.retry();await stable();assert.deepEqual(measured.at(-1),[390,250]);
-  win.innerWidth=900;height=700;observer.configure('full',500);await stable();
-  assert.equal(measured.length,5,'Expansion waits for outstanding inline transport');
-  await settle(false);assert.deepEqual(measured.at(-1),[900,500]);assert.equal(failure,1,'An old inline failure must not pause full screen');
+  win.innerWidth=900;height=700;observer.configure('fixed');observer.configure('full',500);await stable();
+  assert.equal(measured.length,5,'Full-screen sizing waits for outstanding transport');
+  await settle(false);assert.deepEqual(measured.at(-1),[900,500]);assert.equal(failure,1,'A superseded failure must not pause full screen');
   observer.configure('fixed');resize();commit();await settle(false);assert.equal(measured.length,6);assert.equal(failure,1);
-  observer.configure('inline');win.innerWidth=390;await flush();
-  observer.configure('full');win.innerWidth=850;await stable();
+  observer.configure('full');win.innerWidth=390;await flush();
+  observer.configure('fixed');observer.configure('full');win.innerWidth=850;await stable();
   assert.deepEqual(measured.slice(6),[[850,700]],'A timer from the intermediate mode must not dispatch');
   observer.configure('full',1000);await settle(true);
   assert.equal(measured.length,7,'An unconstraining host update is not a content redraw, even during dispatch');

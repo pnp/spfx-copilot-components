@@ -5,15 +5,14 @@
 **Current checkpoint: local SLT validation candidate; not cleared for a tenant rollout or live keynote.** Use the [rehearsal scripts and package links](README.md#slt-rehearsal-material). The compiled checks load actual SPFx exports using simulated callbacks; only an authorized signed-in host can establish real Copilot routing, installation, focus and discovery.
 
 <!-- release-fingerprint -->
-SPFx **1.0.0.7**, 3,258,489 bytes; SHA-256 `cfd4569544904c1004812d9b805ea2e5517bf84746d23422f023e93fdbf21006`. 30 Copilot tools, 34 web parts, five personal Teams apps and one separate Cowork plug-in. [Package fingerprints and evidence](assets/release-evidence.json).
+SPFx **1.0.0.8**, 3,258,705 bytes; SHA-256 `2dd90a6ba644723c015c9cdfeed4369d1ac27b209152a2ce8b9cb44d5aa754ab`. 30 Copilot tools, 34 web parts, five personal Teams apps and one separate Cowork plug-in. [Package fingerprints and evidence](assets/release-evidence.json).
 <!-- /release-fingerprint -->
 
-### Contextual navigation and inline sizing - 2026-11-29
+### Contextual navigation and sizing - 2026-11-29 to 2026-12-01
 
 - [x] Copilot Expand keeps the task, selected record or draft under its owning workspace. The all-up header includes Home, HRWeb, TechWeb and Business; the Microsoft logo returns Home. Fixed Teams apps retain their own landing. [Expanded Business detail](review/evidence/screens/task-09-full-1280.png) · [phone layout](review/evidence/screens/task-09-full-390.png).
-- [x] Separate content redraws from resize echoes; reserve the inline iframe gutter and serialize size requests. The [host contract tests](scripts/host-contract.test.cjs) cover in-flight coalescing, growth, shrink, failure and retry. The [compiled browser check](review/evidence/compiled-host.json) records scrollbar transitions in a height-limited frame.
-- [x] Follow-up flicker: the previous package requested a temporary 122 px height on a cold load and echoed five widths during a single drag. The [packaged iframe regression](scripts/check-compiled.cjs) delays the task bundle and checks for no loading-height request and only the final drag width. In the studio, opening a story at 390 px no longer shifts the card sideways by a scrollbar width.
-- [x] Copilot full-screen resizing: keep the scrollbar gutter through Expand, settle geometry in both modes, and ignore late sizing responses from the previous mode. The [compiled iframe probe](review/evidence/compiled-host.json) exercises expansion, 20 scrollbar transitions, a longer landing, fixed and maximum host heights, and collapse back to inline.
+- [x] Inline Copilot sizing follows Zava One Hub: SPFx is the only resize owner, and focused content loads before the card renders. The [packaged iframe regression](scripts/check-compiled.cjs) delays the task bundle and checks that there is no placeholder measurement and no explicit inline resize. A simulated SPFx observer still measures the finished card and later content changes without a scrollbar feedback loop.
+- [x] Copilot full-screen resizing retains the scrollbar gutter, batches explicit requests, and ignores superseded failures. The [host contract tests](scripts/host-contract.test.cjs) cover grow, shrink, and retry. The [compiled iframe probe](review/evidence/compiled-host.json) exercises expansion, 20 scrollbar transitions, a longer landing, fixed and maximum host heights, and collapse back to automatic inline sizing.
 - [ ] Repeat scrollbar, draft, logo and focus checks in signed-in Copilot and Teams using the [pilot procedure](docs/pilot-install.md).
 
 ### Final release remediation - 2026-11-28
