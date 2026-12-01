@@ -5,14 +5,14 @@
 **Current checkpoint: local SLT validation candidate; not cleared for a tenant rollout or live keynote.** Use the [rehearsal scripts and package links](README.md#slt-rehearsal-material). The compiled checks load actual SPFx exports using simulated callbacks; only an authorized signed-in host can establish real Copilot routing, installation, focus and discovery.
 
 <!-- release-fingerprint -->
-SPFx **1.0.0.8**, 3,258,705 bytes; SHA-256 `2dd90a6ba644723c015c9cdfeed4369d1ac27b209152a2ce8b9cb44d5aa754ab`. 30 Copilot tools, 34 web parts, five personal Teams apps and one separate Cowork plug-in. [Package fingerprints and evidence](assets/release-evidence.json).
+SPFx **1.0.0.9**, 3,256,803 bytes; SHA-256 `b0facd6236b239dc8cfcf93fa032609607616f9b68759e98bd5a088557acfa3d`. 30 Copilot tools, 34 web parts, five personal Teams apps and one separate Cowork plug-in. [Package fingerprints and evidence](assets/release-evidence.json).
 <!-- /release-fingerprint -->
 
 ### Contextual navigation and sizing - 2026-11-29 to 2026-12-01
 
 - [x] Copilot Expand keeps the task, selected record or draft under its owning workspace. The all-up header includes Home, HRWeb, TechWeb and Business; the Microsoft logo returns Home. Fixed Teams apps retain their own landing. [Expanded Business detail](review/evidence/screens/task-09-full-1280.png) · [phone layout](review/evidence/screens/task-09-full-390.png).
 - [x] Inline Copilot sizing follows Zava One Hub: SPFx is the only resize owner, and focused content loads before the card renders. The [packaged iframe regression](scripts/check-compiled.cjs) delays the task bundle and checks that there is no placeholder measurement and no explicit inline resize. A simulated SPFx observer still measures the finished card and later content changes without a scrollbar feedback loop.
-- [x] Copilot full-screen resizing retains the scrollbar gutter, batches explicit requests, and ignores superseded failures. The [host contract tests](scripts/host-contract.test.cjs) cover grow, shrink, and retry. The [compiled iframe probe](review/evidence/compiled-host.json) exercises expansion, 20 scrollbar transitions, a longer landing, fixed and maximum host heights, and collapse back to automatic inline sizing.
+- [x] Full-screen Copilot also leaves sizing to SPFx. The [compiled iframe probe](review/evidence/compiled-host.json) exercises cold launch, contextual expansion, 20 scrollbar transitions, fixed and maximum host heights, and collapse back to inline without any explicit requests.
 - [ ] Repeat scrollbar, draft, logo and focus checks in signed-in Copilot and Teams using the [pilot procedure](docs/pilot-install.md).
 
 ### Final release remediation - 2026-11-28
@@ -89,7 +89,7 @@ Final catalog audit: **30 Copilot components + 34 web-part manifests** (29 focus
 - [x] **Submit - #22.** Validation, review/edit, preserved private draft on expansion, idempotent submit and exact ticket tracking. A new session cannot resolve the receipt.
 - [x] **Review - #25.** An assigned reviewer confirms an eligible colleague's request; the item leaves the queue. Denial, self-review, stale/repeated decisions and unchanged history covered.
 - [x] **Workspace - #30.** Direct entry and all four fixed homes, all-up switching and denied SLT exercised locally. The #29 explorer stays read-only.
-- [x] **Bridge and visual proof (local).** Mocked SDK contract for host-owned mode, intrinsic sizing, rejection/retry and ordered context/follow-up. Real Chromium for focus, dark/narrow layout, privacy and draft continuity. Only a user click can send a follow-up; a failed context publication sends none.
+- [x] **Bridge and visual proof (local).** Mocked SDK contract for host-owned mode and sizing plus ordered context and follow-up. Real Chromium for focus, dark/narrow layout, privacy and draft continuity. Only a user click can send a follow-up; a failed context publication sends none.
 
 **Stop here for review:** show one direct-entry landing beside its reference and one matched inline/expanded task pair at desktop and phone widths. Point to the retained selection and the new evidence or next action the expansion makes room for. Reject a stretched inline card, a wall of interchangeable tiles, duplicated host chrome, or a hero that pushes the selected task out of view. Repeat this visual check as each remaining workspace lands in Gate 3. Record sign-off before scale-out; label harness evidence as local.
 

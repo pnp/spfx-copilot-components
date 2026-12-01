@@ -1,6 +1,6 @@
 {
-  "sha256": "2dd90a6ba644723c015c9cdfeed4369d1ac27b209152a2ce8b9cb44d5aa754ab",
-  "bytes": 3258705,
+  "sha256": "b0facd6236b239dc8cfcf93fa032609607616f9b68759e98bd5a088557acfa3d",
+  "bytes": 3256803,
   "simulation": "Packaged JS with local synthetic SPFx/bridge callbacks; no authenticated host or model",
   "uniqueComponents": 64,
   "completed": 130,
@@ -39,11 +39,13 @@
     "explicitInlineRequests": 0,
     "initialAutomaticMeasurements": 1,
     "fullscreen": {
-      "expandWidths": [
-        900
+      "expandViewport": [
+        900,
+        1120
       ],
+      "detailHeight": 696,
       "scrollbarTransitions": 20,
-      "extraRequests": 0,
+      "extraMeasurements": 0,
       "contentWidths": [
         883
       ],
@@ -51,26 +53,44 @@
         false,
         true
       ],
-      "detailHeight": 720,
-      "homeHeight": 2935,
-      "cappedHeight": 280,
+      "capped": {
+        "viewportHeight": 280,
+        "contentHeight": 2935,
+        "canScroll": true
+      },
       "fixed": {
-        "requests": 0,
+        "viewportHeight": 280,
         "canScroll": true
       },
       "inlineWidthAfterCollapse": 390,
-      "fixedExpandRequests": 0
+      "explicitRequests": 0,
+      "coldFocused": {
+        "viewport": [
+          900,
+          1120
+        ],
+        "measurements": 1,
+        "explicitRequests": 0
+      },
+      "coldLauncher": {
+        "viewport": [
+          900,
+          1120
+        ],
+        "measurements": 1,
+        "explicitRequests": 0
+      }
     }
   },
   "unknownReferences": [
     {
-      "id": 21,
-      "key": "guideId",
+      "id": 24,
+      "key": "itemId",
       "stage": "unavailable"
     },
     {
-      "id": 24,
-      "key": "itemId",
+      "id": 21,
+      "key": "guideId",
       "stage": "unavailable"
     },
     {
@@ -79,9 +99,9 @@
       "stage": "unavailable"
     },
     {
-      "id": 22,
-      "key": "deviceId",
-      "stage": "draft"
+      "id": 28,
+      "key": "appId",
+      "stage": "unavailable"
     },
     {
       "id": 5,
@@ -89,9 +109,9 @@
       "stage": "unavailable"
     },
     {
-      "id": 28,
-      "key": "appId",
-      "stage": "unavailable"
+      "id": 22,
+      "key": "deviceId",
+      "stage": "draft"
     },
     {
       "id": 10,
@@ -124,24 +144,24 @@
       "stage": "unavailable"
     },
     {
-      "id": 2,
-      "key": "storyId",
-      "stage": "unavailable"
-    },
-    {
       "id": 26,
       "key": "teamId",
       "stage": "unavailable"
     },
     {
-      "id": 25,
-      "key": "requestId",
+      "id": 2,
+      "key": "storyId",
       "stage": "unavailable"
     },
     {
       "id": 4,
       "key": "officeId",
       "stage": "draft"
+    },
+    {
+      "id": 25,
+      "key": "requestId",
+      "stage": "unavailable"
     },
     {
       "id": 19,
@@ -154,13 +174,13 @@
       "stage": "unavailable"
     },
     {
-      "id": 6,
-      "key": "evidenceId",
+      "id": 23,
+      "key": "ticketId",
       "stage": "unavailable"
     },
     {
-      "id": 23,
-      "key": "ticketId",
+      "id": 6,
+      "key": "evidenceId",
       "stage": "unavailable"
     },
     {
@@ -222,6 +242,47 @@
     },
     {
       "kind": "CopilotComponent",
+      "id": 24,
+      "alias": "RequestEquipmentCopilotComponent",
+      "guid": "15094742-3c56-4d7c-a7ee-7662e5e099c2",
+      "mode": "inline",
+      "route": "tech/equipment-request",
+      "parameters": false,
+      "headings": [
+        "Equip your workspace"
+      ],
+      "layout": "tech-equipment-request-inline-draft"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 24,
+      "alias": "RequestEquipmentCopilotComponent",
+      "guid": "15094742-3c56-4d7c-a7ee-7662e5e099c2",
+      "mode": "inline",
+      "route": "tech/equipment-request",
+      "parameters": true,
+      "headings": [
+        "Equip your workspace"
+      ],
+      "layout": "tech-equipment-request-inline-draft"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 24,
+      "alias": "RequestEquipmentCopilotComponent",
+      "guid": "15094742-3c56-4d7c-a7ee-7662e5e099c2",
+      "mode": "full",
+      "route": "tech/equipment-request",
+      "primaryTab": "TechWeb",
+      "parameters": true,
+      "headings": [
+        "Equip your workspace",
+        "Fit for your desk"
+      ],
+      "layout": "tech-equipment-request-full-draft"
+    },
+    {
+      "kind": "CopilotComponent",
       "id": 21,
       "alias": "FindTroubleshootingGuideCopilotComponent",
       "guid": "1170607c-8322-42c8-8d51-5227fa18defe",
@@ -280,47 +341,6 @@
     },
     {
       "kind": "CopilotComponent",
-      "id": 24,
-      "alias": "RequestEquipmentCopilotComponent",
-      "guid": "15094742-3c56-4d7c-a7ee-7662e5e099c2",
-      "mode": "inline",
-      "route": "tech/equipment-request",
-      "parameters": false,
-      "headings": [
-        "Equip your workspace"
-      ],
-      "layout": "tech-equipment-request-inline-draft"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 24,
-      "alias": "RequestEquipmentCopilotComponent",
-      "guid": "15094742-3c56-4d7c-a7ee-7662e5e099c2",
-      "mode": "inline",
-      "route": "tech/equipment-request",
-      "parameters": true,
-      "headings": [
-        "Equip your workspace"
-      ],
-      "layout": "tech-equipment-request-inline-draft"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 24,
-      "alias": "RequestEquipmentCopilotComponent",
-      "guid": "15094742-3c56-4d7c-a7ee-7662e5e099c2",
-      "mode": "full",
-      "route": "tech/equipment-request",
-      "primaryTab": "TechWeb",
-      "parameters": true,
-      "headings": [
-        "Equip your workspace",
-        "Fit for your desk"
-      ],
-      "layout": "tech-equipment-request-full-draft"
-    },
-    {
-      "kind": "CopilotComponent",
       "id": 17,
       "alias": "ReviewTimeOffRequestCopilotComponent",
       "guid": "25cdcb6c-e3c5-4ce9-a1ef-27ad7bf1c3db",
@@ -364,44 +384,44 @@
     },
     {
       "kind": "CopilotComponent",
-      "id": 22,
-      "alias": "SubmitItTicketCopilotComponent",
-      "guid": "342d2e9f-b3d8-4170-85bd-9f2c1306ebdc",
+      "id": 28,
+      "alias": "RequestAppAccessCopilotComponent",
+      "guid": "2ed6570c-eb3e-494d-8593-8d779a49ac49",
       "mode": "inline",
-      "route": "tech/ticket-intake",
+      "route": "tech/app-access",
       "parameters": false,
       "headings": [
-        "Report an IT problem"
+        "Request app access"
       ],
-      "layout": "tech-ticket-intake-inline-draft"
+      "layout": "tech-app-access-inline-draft"
     },
     {
       "kind": "CopilotComponent",
-      "id": 22,
-      "alias": "SubmitItTicketCopilotComponent",
-      "guid": "342d2e9f-b3d8-4170-85bd-9f2c1306ebdc",
+      "id": 28,
+      "alias": "RequestAppAccessCopilotComponent",
+      "guid": "2ed6570c-eb3e-494d-8593-8d779a49ac49",
       "mode": "inline",
-      "route": "tech/ticket-intake",
+      "route": "tech/app-access",
       "parameters": true,
       "headings": [
-        "Report an IT problem"
+        "Request app access"
       ],
-      "layout": "tech-ticket-intake-inline-draft"
+      "layout": "tech-app-access-inline-draft"
     },
     {
       "kind": "CopilotComponent",
-      "id": 22,
-      "alias": "SubmitItTicketCopilotComponent",
-      "guid": "342d2e9f-b3d8-4170-85bd-9f2c1306ebdc",
+      "id": 28,
+      "alias": "RequestAppAccessCopilotComponent",
+      "guid": "2ed6570c-eb3e-494d-8593-8d779a49ac49",
       "mode": "full",
-      "route": "tech/ticket-intake",
+      "route": "tech/app-access",
       "primaryTab": "TechWeb",
       "parameters": true,
       "headings": [
-        "Report an IT problem",
-        "Studio laptop 14"
+        "Request app access",
+        "Design Studio"
       ],
-      "layout": "tech-ticket-intake-full-draft"
+      "layout": "tech-app-access-full-draft"
     },
     {
       "kind": "CopilotComponent",
@@ -445,44 +465,44 @@
     },
     {
       "kind": "CopilotComponent",
-      "id": 28,
-      "alias": "RequestAppAccessCopilotComponent",
-      "guid": "2ed6570c-eb3e-494d-8593-8d779a49ac49",
+      "id": 22,
+      "alias": "SubmitItTicketCopilotComponent",
+      "guid": "342d2e9f-b3d8-4170-85bd-9f2c1306ebdc",
       "mode": "inline",
-      "route": "tech/app-access",
+      "route": "tech/ticket-intake",
       "parameters": false,
       "headings": [
-        "Request app access"
+        "Report an IT problem"
       ],
-      "layout": "tech-app-access-inline-draft"
+      "layout": "tech-ticket-intake-inline-draft"
     },
     {
       "kind": "CopilotComponent",
-      "id": 28,
-      "alias": "RequestAppAccessCopilotComponent",
-      "guid": "2ed6570c-eb3e-494d-8593-8d779a49ac49",
+      "id": 22,
+      "alias": "SubmitItTicketCopilotComponent",
+      "guid": "342d2e9f-b3d8-4170-85bd-9f2c1306ebdc",
       "mode": "inline",
-      "route": "tech/app-access",
+      "route": "tech/ticket-intake",
       "parameters": true,
       "headings": [
-        "Request app access"
+        "Report an IT problem"
       ],
-      "layout": "tech-app-access-inline-draft"
+      "layout": "tech-ticket-intake-inline-draft"
     },
     {
       "kind": "CopilotComponent",
-      "id": 28,
-      "alias": "RequestAppAccessCopilotComponent",
-      "guid": "2ed6570c-eb3e-494d-8593-8d779a49ac49",
+      "id": 22,
+      "alias": "SubmitItTicketCopilotComponent",
+      "guid": "342d2e9f-b3d8-4170-85bd-9f2c1306ebdc",
       "mode": "full",
-      "route": "tech/app-access",
+      "route": "tech/ticket-intake",
       "primaryTab": "TechWeb",
       "parameters": true,
       "headings": [
-        "Request app access",
-        "Design Studio"
+        "Report an IT problem",
+        "Studio laptop 14"
       ],
-      "layout": "tech-app-access-full-draft"
+      "layout": "tech-ticket-intake-full-draft"
     },
     {
       "kind": "CopilotComponent",
@@ -544,44 +564,6 @@
     },
     {
       "kind": "CopilotComponent",
-      "id": 8,
-      "alias": "CompareSalesPerformanceCopilotComponent",
-      "guid": "36f1abc9-64e7-452f-8692-1d613621669c",
-      "mode": "inline",
-      "route": "business/scorecard",
-      "parameters": false,
-      "headings": [
-        "Covered regions: 96.6% of phased plan."
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 8,
-      "alias": "CompareSalesPerformanceCopilotComponent",
-      "guid": "36f1abc9-64e7-452f-8692-1d613621669c",
-      "mode": "inline",
-      "route": "business/scorecard",
-      "parameters": true,
-      "headings": [
-        "EMEA: 79.5% of phased plan."
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 8,
-      "alias": "CompareSalesPerformanceCopilotComponent",
-      "guid": "36f1abc9-64e7-452f-8692-1d613621669c",
-      "mode": "full",
-      "route": "business/scorecard",
-      "primaryTab": "Business",
-      "parameters": true,
-      "headings": [
-        "EMEA: 79.5% of phased plan.",
-        "$7.0m booked."
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
       "id": 10,
       "alias": "ShowRequiredLearningCopilotComponent",
       "guid": "36e8b6f7-c3c3-482c-96b5-93455247d9a6",
@@ -622,6 +604,44 @@
         "Before the room fills"
       ],
       "layout": "hr-learning-full-selection"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 8,
+      "alias": "CompareSalesPerformanceCopilotComponent",
+      "guid": "36f1abc9-64e7-452f-8692-1d613621669c",
+      "mode": "inline",
+      "route": "business/scorecard",
+      "parameters": false,
+      "headings": [
+        "Covered regions: 96.6% of phased plan."
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 8,
+      "alias": "CompareSalesPerformanceCopilotComponent",
+      "guid": "36f1abc9-64e7-452f-8692-1d613621669c",
+      "mode": "inline",
+      "route": "business/scorecard",
+      "parameters": true,
+      "headings": [
+        "EMEA: 79.5% of phased plan."
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 8,
+      "alias": "CompareSalesPerformanceCopilotComponent",
+      "guid": "36f1abc9-64e7-452f-8692-1d613621669c",
+      "mode": "full",
+      "route": "business/scorecard",
+      "primaryTab": "Business",
+      "parameters": true,
+      "headings": [
+        "EMEA: 79.5% of phased plan.",
+        "$7.0m booked."
+      ]
     },
     {
       "kind": "CopilotComponent",
@@ -708,46 +728,6 @@
     },
     {
       "kind": "CopilotComponent",
-      "id": 11,
-      "alias": "PrepareBenefitsReviewCopilotComponent",
-      "guid": "5b41bc72-8ec7-4a99-815e-0f6c97b2b9b5",
-      "mode": "inline",
-      "route": "hr/benefits",
-      "parameters": false,
-      "headings": [
-        "Plan your benefits review."
-      ],
-      "layout": "hr-benefits-inline-information"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 11,
-      "alias": "PrepareBenefitsReviewCopilotComponent",
-      "guid": "5b41bc72-8ec7-4a99-815e-0f6c97b2b9b5",
-      "mode": "inline",
-      "route": "hr/benefits",
-      "parameters": true,
-      "headings": [
-        "Plan your benefits review."
-      ],
-      "layout": "hr-benefits-inline-information"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 11,
-      "alias": "PrepareBenefitsReviewCopilotComponent",
-      "guid": "5b41bc72-8ec7-4a99-815e-0f6c97b2b9b5",
-      "mode": "full",
-      "route": "hr/benefits",
-      "primaryTab": "HRWeb",
-      "parameters": true,
-      "headings": [
-        "Plan your benefits review."
-      ],
-      "layout": "hr-benefits-full-information"
-    },
-    {
-      "kind": "CopilotComponent",
       "id": 29,
       "alias": "ExploreHubCapabilitiesCopilotComponent",
       "guid": "524a29cf-9ccb-4367-85a3-035080b6c6a6",
@@ -785,6 +765,46 @@
         "What can I ask?"
       ],
       "layout": "explore-full"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 11,
+      "alias": "PrepareBenefitsReviewCopilotComponent",
+      "guid": "5b41bc72-8ec7-4a99-815e-0f6c97b2b9b5",
+      "mode": "inline",
+      "route": "hr/benefits",
+      "parameters": false,
+      "headings": [
+        "Plan your benefits review."
+      ],
+      "layout": "hr-benefits-inline-information"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 11,
+      "alias": "PrepareBenefitsReviewCopilotComponent",
+      "guid": "5b41bc72-8ec7-4a99-815e-0f6c97b2b9b5",
+      "mode": "inline",
+      "route": "hr/benefits",
+      "parameters": true,
+      "headings": [
+        "Plan your benefits review."
+      ],
+      "layout": "hr-benefits-inline-information"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 11,
+      "alias": "PrepareBenefitsReviewCopilotComponent",
+      "guid": "5b41bc72-8ec7-4a99-815e-0f6c97b2b9b5",
+      "mode": "full",
+      "route": "hr/benefits",
+      "primaryTab": "HRWeb",
+      "parameters": true,
+      "headings": [
+        "Plan your benefits review."
+      ],
+      "layout": "hr-benefits-full-information"
     },
     {
       "kind": "CopilotComponent",
@@ -958,47 +978,6 @@
     },
     {
       "kind": "CopilotComponent",
-      "id": 2,
-      "alias": "ReadCompanyNewsCopilotComponent",
-      "guid": "a9f89e52-f7da-4d6d-9c66-6c60a65da68d",
-      "mode": "inline",
-      "route": "company/news",
-      "parameters": false,
-      "headings": [
-        "Latest news"
-      ],
-      "layout": "company-2-inline"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 2,
-      "alias": "ReadCompanyNewsCopilotComponent",
-      "guid": "a9f89e52-f7da-4d6d-9c66-6c60a65da68d",
-      "mode": "inline",
-      "route": "company/news",
-      "parameters": true,
-      "headings": [
-        "Design stories"
-      ],
-      "layout": "company-2-inline"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 2,
-      "alias": "ReadCompanyNewsCopilotComponent",
-      "guid": "a9f89e52-f7da-4d6d-9c66-6c60a65da68d",
-      "mode": "full",
-      "route": "company/news",
-      "primaryTab": "Home",
-      "parameters": true,
-      "headings": [
-        "Design stories",
-        "Small changes. Wider doors."
-      ],
-      "layout": "company-2-full"
-    },
-    {
-      "kind": "CopilotComponent",
       "id": 26,
       "alias": "AnalyzeSupportTrendsCopilotComponent",
       "guid": "bcdcaafa-1147-4673-8bf5-183cd744dfe7",
@@ -1041,44 +1020,44 @@
     },
     {
       "kind": "CopilotComponent",
-      "id": 25,
-      "alias": "ReviewEquipmentRequestCopilotComponent",
-      "guid": "c386f97a-dac6-41db-b901-8a9befe14b03",
+      "id": 2,
+      "alias": "ReadCompanyNewsCopilotComponent",
+      "guid": "a9f89e52-f7da-4d6d-9c66-6c60a65da68d",
       "mode": "inline",
-      "route": "tech/equipment-decisions",
+      "route": "company/news",
       "parameters": false,
       "headings": [
-        "Equipment decisions"
+        "Latest news"
       ],
-      "layout": "tech-equipment-decisions-inline-selection"
+      "layout": "company-2-inline"
     },
     {
       "kind": "CopilotComponent",
-      "id": 25,
-      "alias": "ReviewEquipmentRequestCopilotComponent",
-      "guid": "c386f97a-dac6-41db-b901-8a9befe14b03",
+      "id": 2,
+      "alias": "ReadCompanyNewsCopilotComponent",
+      "guid": "a9f89e52-f7da-4d6d-9c66-6c60a65da68d",
       "mode": "inline",
-      "route": "tech/equipment-decisions",
+      "route": "company/news",
       "parameters": true,
       "headings": [
-        "27-inch studio display"
+        "Design stories"
       ],
-      "layout": "tech-equipment-decisions-inline-draft"
+      "layout": "company-2-inline"
     },
     {
       "kind": "CopilotComponent",
-      "id": 25,
-      "alias": "ReviewEquipmentRequestCopilotComponent",
-      "guid": "c386f97a-dac6-41db-b901-8a9befe14b03",
+      "id": 2,
+      "alias": "ReadCompanyNewsCopilotComponent",
+      "guid": "a9f89e52-f7da-4d6d-9c66-6c60a65da68d",
       "mode": "full",
-      "route": "tech/equipment-decisions",
-      "primaryTab": "TechWeb",
+      "route": "company/news",
+      "primaryTab": "Home",
       "parameters": true,
       "headings": [
-        "27-inch studio display",
-        "Before you decide"
+        "Design stories",
+        "Small changes. Wider doors."
       ],
-      "layout": "tech-equipment-decisions-full-draft"
+      "layout": "company-2-full"
     },
     {
       "kind": "CopilotComponent",
@@ -1120,6 +1099,47 @@
         "The day at a glance."
       ],
       "layout": "company-4-full"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 25,
+      "alias": "ReviewEquipmentRequestCopilotComponent",
+      "guid": "c386f97a-dac6-41db-b901-8a9befe14b03",
+      "mode": "inline",
+      "route": "tech/equipment-decisions",
+      "parameters": false,
+      "headings": [
+        "Equipment decisions"
+      ],
+      "layout": "tech-equipment-decisions-inline-selection"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 25,
+      "alias": "ReviewEquipmentRequestCopilotComponent",
+      "guid": "c386f97a-dac6-41db-b901-8a9befe14b03",
+      "mode": "inline",
+      "route": "tech/equipment-decisions",
+      "parameters": true,
+      "headings": [
+        "27-inch studio display"
+      ],
+      "layout": "tech-equipment-decisions-inline-draft"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 25,
+      "alias": "ReviewEquipmentRequestCopilotComponent",
+      "guid": "c386f97a-dac6-41db-b901-8a9befe14b03",
+      "mode": "full",
+      "route": "tech/equipment-decisions",
+      "primaryTab": "TechWeb",
+      "parameters": true,
+      "headings": [
+        "27-inch studio display",
+        "Before you decide"
+      ],
+      "layout": "tech-equipment-decisions-full-draft"
     },
     {
       "kind": "CopilotComponent",
@@ -1203,6 +1223,86 @@
         "How to read this flow"
       ],
       "layout": "tech-manager-flow-full-information"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 23,
+      "alias": "TrackMyItTicketCopilotComponent",
+      "guid": "e44acf2c-939d-4797-8d83-51bdcced943d",
+      "mode": "inline",
+      "route": "tech/my-requests",
+      "parameters": false,
+      "headings": [
+        "My IT conversations"
+      ],
+      "layout": "tech-my-requests-inline-information"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 23,
+      "alias": "TrackMyItTicketCopilotComponent",
+      "guid": "e44acf2c-939d-4797-8d83-51bdcced943d",
+      "mode": "inline",
+      "route": "tech/my-requests",
+      "parameters": true,
+      "headings": [
+        "Display flickers after waking"
+      ],
+      "layout": "tech-my-requests-inline-information"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 23,
+      "alias": "TrackMyItTicketCopilotComponent",
+      "guid": "e44acf2c-939d-4797-8d83-51bdcced943d",
+      "mode": "full",
+      "route": "tech/my-requests",
+      "primaryTab": "TechWeb",
+      "parameters": true,
+      "headings": [
+        "Display flickers after waking",
+        "Linked evidence"
+      ],
+      "layout": "tech-my-requests-full-information"
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 6,
+      "alias": "PrepareGrowthActionCopilotComponent",
+      "guid": "e319ced2-b094-4907-931c-c4a971ea6479",
+      "mode": "inline",
+      "route": "business/actions",
+      "parameters": false,
+      "headings": [
+        "Give the finding an owner."
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 6,
+      "alias": "PrepareGrowthActionCopilotComponent",
+      "guid": "e319ced2-b094-4907-931c-c4a971ea6479",
+      "mode": "inline",
+      "route": "business/actions",
+      "parameters": true,
+      "headings": [
+        "Give the finding an owner."
+      ]
+    },
+    {
+      "kind": "CopilotComponent",
+      "id": 6,
+      "alias": "PrepareGrowthActionCopilotComponent",
+      "guid": "e319ced2-b094-4907-931c-c4a971ea6479",
+      "mode": "full",
+      "route": "business/actions",
+      "primaryTab": "Business",
+      "parameters": true,
+      "headings": [
+        "Give the finding an owner.",
+        "4 Dec 2026",
+        "0 recorded actions"
+      ]
     },
     {
       "kind": "CopilotComponent",
@@ -1309,86 +1409,6 @@
         "Gap by market"
       ],
       "layout": "business-operating-review"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 6,
-      "alias": "PrepareGrowthActionCopilotComponent",
-      "guid": "e319ced2-b094-4907-931c-c4a971ea6479",
-      "mode": "inline",
-      "route": "business/actions",
-      "parameters": false,
-      "headings": [
-        "Give the finding an owner."
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 6,
-      "alias": "PrepareGrowthActionCopilotComponent",
-      "guid": "e319ced2-b094-4907-931c-c4a971ea6479",
-      "mode": "inline",
-      "route": "business/actions",
-      "parameters": true,
-      "headings": [
-        "Give the finding an owner."
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 6,
-      "alias": "PrepareGrowthActionCopilotComponent",
-      "guid": "e319ced2-b094-4907-931c-c4a971ea6479",
-      "mode": "full",
-      "route": "business/actions",
-      "primaryTab": "Business",
-      "parameters": true,
-      "headings": [
-        "Give the finding an owner.",
-        "4 Dec 2026",
-        "0 recorded actions"
-      ]
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 23,
-      "alias": "TrackMyItTicketCopilotComponent",
-      "guid": "e44acf2c-939d-4797-8d83-51bdcced943d",
-      "mode": "inline",
-      "route": "tech/my-requests",
-      "parameters": false,
-      "headings": [
-        "My IT conversations"
-      ],
-      "layout": "tech-my-requests-inline-information"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 23,
-      "alias": "TrackMyItTicketCopilotComponent",
-      "guid": "e44acf2c-939d-4797-8d83-51bdcced943d",
-      "mode": "inline",
-      "route": "tech/my-requests",
-      "parameters": true,
-      "headings": [
-        "Display flickers after waking"
-      ],
-      "layout": "tech-my-requests-inline-information"
-    },
-    {
-      "kind": "CopilotComponent",
-      "id": 23,
-      "alias": "TrackMyItTicketCopilotComponent",
-      "guid": "e44acf2c-939d-4797-8d83-51bdcced943d",
-      "mode": "full",
-      "route": "tech/my-requests",
-      "primaryTab": "TechWeb",
-      "parameters": true,
-      "headings": [
-        "Display flickers after waking",
-        "Linked evidence"
-      ],
-      "layout": "tech-my-requests-full-information"
     },
     {
       "kind": "CopilotComponent",
@@ -1566,18 +1586,6 @@
     },
     {
       "kind": "WebPart",
-      "id": 9,
-      "alias": "LeadConversionFlowWebPart",
-      "guid": "1ea2e51f-7a25-4c4e-87cc-d19a5d3b7a6c",
-      "mode": "inline",
-      "route": "business/leads",
-      "parameters": true,
-      "headings": [
-        "8 of 60 partner leads became opportunities."
-      ]
-    },
-    {
-      "kind": "WebPart",
       "id": 17,
       "alias": "LeaveApprovalsWebPart",
       "guid": "25828882-31e8-4352-8790-4cdc95386c7f",
@@ -1592,18 +1600,15 @@
     },
     {
       "kind": "WebPart",
-      "id": 30,
-      "alias": "BusinessSltWorkspaceWebPart",
-      "guid": "2aa8bc99-9b5d-453b-b943-c82c4318c81b",
-      "mode": "full",
-      "route": "business/home",
-      "parameters": false,
+      "id": 9,
+      "alias": "LeadConversionFlowWebPart",
+      "guid": "1ea2e51f-7a25-4c4e-87cc-d19a5d3b7a6c",
+      "mode": "inline",
+      "route": "business/leads",
+      "parameters": true,
       "headings": [
-        "Where growth\nneeds attention.",
-        "Covered markets are $1.0m below plan.",
-        "Gap by market"
-      ],
-      "layout": "business-operating-review"
+        "8 of 60 partner leads became opportunities."
+      ]
     },
     {
       "kind": "WebPart",
@@ -1632,6 +1637,21 @@
     },
     {
       "kind": "WebPart",
+      "id": 30,
+      "alias": "BusinessSltWorkspaceWebPart",
+      "guid": "2aa8bc99-9b5d-453b-b943-c82c4318c81b",
+      "mode": "full",
+      "route": "business/home",
+      "parameters": false,
+      "headings": [
+        "Where growth\nneeds attention.",
+        "Covered markets are $1.0m below plan.",
+        "Gap by market"
+      ],
+      "layout": "business-operating-review"
+    },
+    {
+      "kind": "WebPart",
       "id": 8,
       "alias": "SalesPerformanceWebPart",
       "guid": "491e21a2-72b7-426a-9539-2de963756245",
@@ -1657,17 +1677,16 @@
     },
     {
       "kind": "WebPart",
-      "id": 14,
-      "alias": "LeaveBalanceWebPart",
-      "guid": "4e653978-5557-4dcc-b507-56d9d1e46679",
+      "id": 1,
+      "alias": "CompanyEventsWebPart",
+      "guid": "5140ced1-a39d-42eb-9b66-1f4be1bb814e",
       "mode": "inline",
-      "route": "hr/time-balance",
+      "route": "company/events",
       "parameters": true,
       "headings": [
-        "Your time-away ledger.",
-        "20 days available"
+        "Upcoming events"
       ],
-      "layout": "hr-time-balance-inline-information"
+      "layout": "company-1-inline"
     },
     {
       "kind": "WebPart",
@@ -1684,16 +1703,32 @@
     },
     {
       "kind": "WebPart",
-      "id": 1,
-      "alias": "CompanyEventsWebPart",
-      "guid": "5140ced1-a39d-42eb-9b66-1f4be1bb814e",
+      "id": 14,
+      "alias": "LeaveBalanceWebPart",
+      "guid": "4e653978-5557-4dcc-b507-56d9d1e46679",
       "mode": "inline",
-      "route": "company/events",
+      "route": "hr/time-balance",
       "parameters": true,
       "headings": [
-        "Upcoming events"
+        "Your time-away ledger.",
+        "20 days available"
       ],
-      "layout": "company-1-inline"
+      "layout": "hr-time-balance-inline-information"
+    },
+    {
+      "kind": "WebPart",
+      "id": 30,
+      "alias": "MicrosoftHomeWorkspaceWebPart",
+      "guid": "77aff969-01f4-45b9-bf8a-c6fcd29fc7e1",
+      "mode": "full",
+      "route": "company/home",
+      "parameters": false,
+      "headings": [
+        "A world of\npossibility.\nMade by us.",
+        "Your day,\na little clearer.",
+        "In good company."
+      ],
+      "layout": "company-0-full"
     },
     {
       "kind": "WebPart",
@@ -1720,21 +1755,6 @@
         "27-inch studio display"
       ],
       "layout": "tech-equipment-decisions-inline-draft"
-    },
-    {
-      "kind": "WebPart",
-      "id": 30,
-      "alias": "MicrosoftHomeWorkspaceWebPart",
-      "guid": "77aff969-01f4-45b9-bf8a-c6fcd29fc7e1",
-      "mode": "full",
-      "route": "company/home",
-      "parameters": false,
-      "headings": [
-        "A world of\npossibility.\nMade by us.",
-        "Your day,\na little clearer.",
-        "In good company."
-      ],
-      "layout": "company-0-full"
     },
     {
       "kind": "WebPart",
@@ -1780,6 +1800,19 @@
     },
     {
       "kind": "WebPart",
+      "id": 23,
+      "alias": "MyItRequestsWebPart",
+      "guid": "8df54d79-38c4-4f7e-8722-6e96d4bef901",
+      "mode": "inline",
+      "route": "tech/my-requests",
+      "parameters": true,
+      "headings": [
+        "Display flickers after waking"
+      ],
+      "layout": "tech-my-requests-inline-information"
+    },
+    {
+      "kind": "WebPart",
       "id": 12,
       "alias": "MyPayslipWebPart",
       "guid": "91419b71-f7ed-4633-92c9-77e0a8e15ff4",
@@ -1791,19 +1824,6 @@
         "Oct 1 – Oct 31, 2026"
       ],
       "layout": "hr-pay-statements-inline-information"
-    },
-    {
-      "kind": "WebPart",
-      "id": 23,
-      "alias": "MyItRequestsWebPart",
-      "guid": "8df54d79-38c4-4f7e-8722-6e96d4bef901",
-      "mode": "inline",
-      "route": "tech/my-requests",
-      "parameters": true,
-      "headings": [
-        "Display flickers after waking"
-      ],
-      "layout": "tech-my-requests-inline-information"
     },
     {
       "kind": "WebPart",
@@ -1899,19 +1919,6 @@
     },
     {
       "kind": "WebPart",
-      "id": 19,
-      "alias": "MyDevicesWebPart",
-      "guid": "e0009ade-df62-4cff-878c-a1c5c17362eb",
-      "mode": "inline",
-      "route": "tech/devices",
-      "parameters": true,
-      "headings": [
-        "Studio laptop 14"
-      ],
-      "layout": "tech-devices-inline-information"
-    },
-    {
-      "kind": "WebPart",
       "id": 30,
       "alias": "HRwebWorkspaceWebPart",
       "guid": "c9d7030a-ca94-4a61-aafc-c340cd98fbd3",
@@ -1927,17 +1934,30 @@
     },
     {
       "kind": "WebPart",
-      "id": 13,
-      "alias": "MyVestingWebPart",
-      "guid": "fb9e0b3b-3076-40e1-bb82-df51baab9ca0",
+      "id": 19,
+      "alias": "MyDevicesWebPart",
+      "guid": "e0009ade-df62-4cff-878c-a1c5c17362eb",
       "mode": "inline",
-      "route": "hr/rewards",
+      "route": "tech/devices",
       "parameters": true,
       "headings": [
-        "Your vesting timeline.",
-        "Growth award"
+        "Studio laptop 14"
       ],
-      "layout": "hr-rewards-inline-information"
+      "layout": "tech-devices-inline-information"
+    },
+    {
+      "kind": "WebPart",
+      "id": 21,
+      "alias": "TechGuidesWebPart",
+      "guid": "fe86c61c-cd22-4899-a892-34eefda543cd",
+      "mode": "inline",
+      "route": "tech/guides",
+      "parameters": true,
+      "headings": [
+        "Reconnect a second screen",
+        "Connect the display directly to the powered dock and select its USB-C input."
+      ],
+      "layout": "tech-guides-inline-information"
     },
     {
       "kind": "WebPart",
@@ -1954,17 +1974,17 @@
     },
     {
       "kind": "WebPart",
-      "id": 21,
-      "alias": "TechGuidesWebPart",
-      "guid": "fe86c61c-cd22-4899-a892-34eefda543cd",
+      "id": 13,
+      "alias": "MyVestingWebPart",
+      "guid": "fb9e0b3b-3076-40e1-bb82-df51baab9ca0",
       "mode": "inline",
-      "route": "tech/guides",
+      "route": "hr/rewards",
       "parameters": true,
       "headings": [
-        "Reconnect a second screen",
-        "Connect the display directly to the powered dock and select its USB-C input."
+        "Your vesting timeline.",
+        "Growth award"
       ],
-      "layout": "tech-guides-inline-information"
+      "layout": "hr-rewards-inline-information"
     }
   ]
 }
