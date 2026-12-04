@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "policy-conflict-board": {
+      "components": [
+        {
+          "entrypoint": "./lib/copilotComponents/policyConflictBoard/PolicyConflictBoardCopilotComponent.js",
+          "manifest": "./src/copilotComponents/policyConflictBoard/PolicyConflictBoardCopilotComponent.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "PolicyConflictBoardCopilotComponentStrings": "lib/copilotComponents/policyConflictBoard/loc/{locale}.js"
+  }
+}
