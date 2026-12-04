@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.29",
+  "version": "1.0.0",
+  "id": "877d68ad-200b-4f23-bf31-deb37656cbae",
+  "developer": {
+    "name": "Abhinav Yadav",
+    "websiteUrl": "https://github.com/Yadui",
+    "privacyUrl": "https://github.com/Yadui",
+    "termsOfUseUrl": "https://github.com/Yadui"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Policy Conflict Board",
+    "full": "Policy Conflict Board"
+  },
+  "description": {
+    "short": "Review and resolve contradictions between policy documents.",
+    "full": "Policy Conflict Board shows contradictions between policies, SOPs, and handbooks side by side, lets owners record which document is correct, and creates fix tasks in a SharePoint list."
+  },
+  "accentColor": "#FFFFFF",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "policyConflictBoardAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "permissions": ["identity"],
+  "validDomains": []
+}
