@@ -236,4 +236,45 @@ describe("hover card scrolling", () => {
       host.remove();
     }
   });
+
+  it("shows a Close button on the pinned card that calls onClose, and keeps Escape working", () => {
+    const person = buildSampleNetwork().colleagues[0];
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const onClose = jest.fn();
+    const root: Root = createRoot(host);
+    try {
+      act(() => {
+        root.render(
+          <HoverCard person={person} when={new Date("2026-12-04T10:00:00Z")} skills={SKILLS} pinned onClose={onClose} />
+        );
+      });
+      const button = host.querySelector('button[aria-label="Close"]') as HTMLButtonElement;
+      expect(button).toBeTruthy();
+      expect(button.getAttribute("type")).toBe("button");
+      expect(button.className).toContain("hover-card-close");
+      button.focus();
+      expect(document.activeElement).toBe(button);
+      act(() => {
+        button.click();
+      });
+      expect(onClose).toHaveBeenCalledTimes(1);
+      const card = host.querySelector("[data-pn-card]") as HTMLElement;
+      act(() => {
+        card.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+      });
+      expect(onClose).toHaveBeenCalledTimes(2);
+    } finally {
+      act(() => {
+        root.unmount();
+      });
+      host.remove();
+    }
+  });
+
+  it("hides the Close button on an unpinned hover card", () => {
+    const html = render(SKILLS, false);
+    expect(html).not.toContain("hover-card-close");
+    expect(html).not.toContain("aria-label=\"Close\"");
+  });
 });

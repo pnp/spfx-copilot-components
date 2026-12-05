@@ -19,6 +19,7 @@ import countries110Json from "../geo/countries-110m.json";
 import countries50Json from "../geo/countries-50m.json";
 import land110Json from "../geo/land-110m.json";
 import { buildClusters, clusterLevel, type ICluster } from "../logic/clustering";
+import { type IMapAnchor, type IMapFrame } from "../logic/pinnedCard";
 import { type ThemeName } from "../model";
 
 type WorldTopology = Topology<{ countries?: GeometryCollection; land?: GeometryCollection }>;
@@ -68,6 +69,7 @@ interface IMapHooks {
   onPerson: (id: string, point: { x: number; y: number }) => void;
   onHover: (id: string | undefined, point?: { x: number; y: number }) => void;
   onZoom: (zoomLevel: number) => void;
+  onTransform?: (frame: IMapFrame) => void;
 }
 
 function asTopology(value: unknown): WorldTopology {
@@ -298,6 +300,22 @@ export function createMap(svgNode: SVGSVGElement, hooks: IMapHooks): IMapControl
     }
   }
 
+  function markerScreenPoint(pt: [number, number], offsetX: number, offsetY: number, transform: ZoomTransform): { x: number; y: number } {
+    const inv = isGlobe() ? 1 : 1 / transform.k;
+    const x = pt[0] + offsetX * inv;
+    const y = pt[1] + offsetY * inv;
+    if (isGlobe()) {
+      return { x, y };
+    }
+    return { x: transform.applyX(x), y: transform.applyY(y) };
+  }
+
+  function reportTransform(width: number, height: number, anchors: IMapAnchor[]): void {
+    if (hooks.onTransform) {
+      hooks.onTransform({ width, height, anchors });
+    }
+  }
+
   function draw(): void {
     const { w, h } = size();
     if (w < 40 || h < 40) {
@@ -403,17 +421,31 @@ export function createMap(svgNode: SVGSVGElement, hooks: IMapHooks): IMapControl
     markers.selectAll("*").remove();
     const byId: { [id: string]: IMapPerson } = {};
     placed.forEach((person) => { byId[person.id] = person; });
+    const anchors: IMapAnchor[] = [];
     clusters.forEach((cluster) => {
       const pt = proj([cluster.lon, cluster.lat]);
       if (!pt) {
         return;
       }
       const inv = isGlobe() ? 1 : 1 / t.k;
+      const screen = markerScreenPoint(pt, cluster.offsetX, cluster.offsetY, t);
+      const kind = cluster.level === "person" ? "person" : "cluster";
+      const memberIds = cluster.level === "person" && cluster.personId
+        ? [cluster.personId]
+        : cluster.people.map((item) => item.id);
+      memberIds.forEach((id) => {
+        anchors.push({ id, x: screen.x, y: screen.y, kind });
+      });
       const g = markers.append("g").attr("class", "cluster")
         .attr("transform", `translate(${pt[0] + cluster.offsetX * inv},${pt[1] + cluster.offsetY * inv}) scale(${inv})`)
         .attr("tabindex", 0)
         .attr("role", "button")
         .attr("focusable", "true");
+      if (cluster.level === "person" && cluster.personId) {
+        g.attr("data-pn-pin", cluster.personId);
+      } else if (memberIds.length) {
+        g.attr("data-pn-pins", memberIds.join(" "));
+      }
       const person = cluster.personId ? byId[cluster.personId] : undefined;
       g.attr("aria-label", markerLabel(cluster, person));
       if (cluster.level === "person" && person) {
@@ -457,7 +489,8 @@ export function createMap(svgNode: SVGSVGElement, hooks: IMapHooks): IMapControl
           .attr("transform", `translate(${youPt[0]},${youPt[1]}) scale(${inv})`)
           .attr("tabindex", 0)
           .attr("role", "button")
-          .attr("aria-label", "You, your location");
+          .attr("aria-label", "You, your location")
+          .attr("data-pn-pin", state.you.id);
         y.append("circle").attr("class", "you-ring").attr("r", 20).attr("stroke-width", 2);
         drawAvatar(y, state.you, 14, 16);
         if (k >= 2) {
@@ -484,6 +517,7 @@ export function createMap(svgNode: SVGSVGElement, hooks: IMapHooks): IMapControl
           .text(person.city);
       });
     }
+    reportTransform(w, h, anchors);
   }
 
   function zoomByAt(factor: number, center?: [number, number]): void {

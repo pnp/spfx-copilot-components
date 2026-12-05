@@ -9,6 +9,7 @@ define([], function () {
     ThemeMidnight: "Midnight glass",
     ThemeDaylight: "Daylight",
     ThemeGlobe: "Globe",
-    ExpandToFullScreen: "Expand to full screen"
+    ExpandToFullScreen: "Expand to full screen",
+    Close: "Close"
   };
 });

@@ -12,7 +12,19 @@ import {
   type ThemeName
 } from "../model";
 import { emptyProfileExtras, type IProfileExtras } from "../logic/profile";
-import { placeHoverCard } from "../logic/cardPlacement";
+import { isPeopleNetworkCardEvent, placeHoverCard } from "../logic/cardPlacement";
+import {
+  CARD_FADE_MS,
+  CLOSE_LABEL,
+  findAnchorForPerson,
+  focusPersonAnchor,
+  isMapBackgroundRelease,
+  isMapBackgroundTarget,
+  placeLeaderLine,
+  shouldClosePinnedCard,
+  type ILeaderLine,
+  type IMapFrame
+} from "../logic/pinnedCard";
 import { filterColleaguesBySkill, normalizeSkillQuery, personMatchesSkillFilter } from "../logic/skills";
 import { ExpandToFullScreenButton } from "./ExpandToFullScreenButton";
 import { HoverCard } from "./HoverCard";
@@ -113,6 +125,57 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
   const profileRef = React.useRef(props.loadProfile);
   profileRef.current = props.loadProfile;
   const profilePendingRef = React.useRef<{ [id: string]: Promise<IProfileExtras> }>({});
+  const [mapFrame, setMapFrame] = React.useState<IMapFrame | undefined>(undefined);
+  const [leaving, setLeaving] = React.useState(false);
+  const [leader, setLeader] = React.useState<ILeaderLine | undefined>(undefined);
+  const hoverRef = React.useRef(hover);
+  hoverRef.current = hover;
+  const leavingRef = React.useRef(leaving);
+  leavingRef.current = leaving;
+  const pendingFocusId = React.useRef<string | undefined>(undefined);
+  const fadeTimer = React.useRef<ReturnType<typeof window.setTimeout> | undefined>(undefined);
+  const onTransformRef = React.useRef<(frame: IMapFrame) => void>(() => undefined);
+  onTransformRef.current = (frame: IMapFrame): void => {
+    setMapFrame(frame);
+  };
+
+  const closeCard = React.useCallback((opts?: { fade?: boolean }) => {
+    const current = hoverRef.current;
+    if (!current) {
+      return;
+    }
+    const finish = (): void => {
+      fadeTimer.current = undefined;
+      pendingFocusId.current = current.id;
+      setLeaving(false);
+      setHover(undefined);
+      setLeader(undefined);
+    };
+    const reduceMotion = typeof window !== "undefined"
+      && typeof window.matchMedia === "function"
+      && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (opts && opts.fade && !reduceMotion) {
+      if (leavingRef.current) {
+        return;
+      }
+      setLeaving(true);
+      fadeTimer.current = window.setTimeout(finish, CARD_FADE_MS);
+      return;
+    }
+    if (fadeTimer.current !== undefined) {
+      window.clearTimeout(fadeTimer.current);
+      fadeTimer.current = undefined;
+    }
+    finish();
+  }, []);
+
+  React.useEffect(() => {
+    return () => {
+      if (fadeTimer.current !== undefined) {
+        window.clearTimeout(fadeTimer.current);
+      }
+    };
+  }, []);
 
   React.useEffect(() => {
     if (!demo) {
@@ -247,7 +310,8 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
         }
         setHover({ id, x: point.x, y: point.y, pinned: false });
       },
-      onZoom: (level) => setZoomLevel(level)
+      onZoom: (level) => setZoomLevel(level),
+      onTransform: (frame) => onTransformRef.current(frame)
     });
     mapRef.current = map;
     map.update({
@@ -317,12 +381,92 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
   React.useEffect(() => {
     const onKey = (event: KeyboardEvent): void => {
       if (event.key === "Escape") {
-        setHover(undefined);
+        closeCard();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [closeCard]);
+
+  React.useEffect(() => {
+    if (hover) {
+      return;
+    }
+    const id = pendingFocusId.current;
+    if (!id) {
+      return;
+    }
+    pendingFocusId.current = undefined;
+    focusPersonAnchor(rootRef.current || wrapRef.current || undefined, id);
+  }, [hover]);
+
+  React.useEffect(() => {
+    setLeaving(false);
+    if (fadeTimer.current !== undefined) {
+      window.clearTimeout(fadeTimer.current);
+      fadeTimer.current = undefined;
+    }
+  }, [hover && hover.id]);
+
+  React.useEffect(() => {
+    if (!hover || !hover.pinned || leaving) {
+      return;
+    }
+    if (!mapFrame) {
+      return;
+    }
+    const anchor = findAnchorForPerson(mapFrame.anchors, hover.id);
+    if (shouldClosePinnedCard(anchor, mapFrame)) {
+      closeCard({ fade: true });
+    }
+  }, [hover, mapFrame, leaving, closeCard]);
+
+  React.useEffect(() => {
+    const node = svgRef.current;
+    if (!node || view !== "map") {
+      return undefined;
+    }
+    let press: { x: number; y: number; id: number } | undefined;
+    const onDown = (event: PointerEvent): void => {
+      if (isPeopleNetworkCardEvent(event)) {
+        return;
+      }
+      if (!isMapBackgroundTarget(event.target || undefined)) {
+        return;
+      }
+      press = { x: event.clientX, y: event.clientY, id: event.pointerId };
+    };
+    const onUp = (event: PointerEvent): void => {
+      if (!press || event.pointerId !== press.id) {
+        return;
+      }
+      const start = press;
+      press = undefined;
+      if (!isMapBackgroundTarget(event.target || undefined)) {
+        return;
+      }
+      if (!isMapBackgroundRelease(start, { x: event.clientX, y: event.clientY })) {
+        return;
+      }
+      const current = hoverRef.current;
+      if (current && current.pinned) {
+        closeCard();
+      }
+    };
+    const onCancel = (event: PointerEvent): void => {
+      if (press && event.pointerId === press.id) {
+        press = undefined;
+      }
+    };
+    node.addEventListener("pointerdown", onDown);
+    node.addEventListener("pointerup", onUp);
+    node.addEventListener("pointercancel", onCancel);
+    return () => {
+      node.removeEventListener("pointerdown", onDown);
+      node.removeEventListener("pointerup", onUp);
+      node.removeEventListener("pointercancel", onCancel);
+    };
+  }, [view, ready, closeCard]);
 
   React.useEffect(() => {
     if (!hover) {
@@ -364,6 +508,38 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
     { x: hover ? hover.x : 24, y: hover ? hover.y : 24 },
     mapViewport
   );
+
+  React.useLayoutEffect(() => {
+    if (!hover || !hover.pinned || !mapFrame) {
+      setLeader(undefined);
+      return;
+    }
+    const wrap = wrapRef.current;
+    const card = wrap ? wrap.querySelector("[data-pn-card]") : undefined;
+    const anchor = findAnchorForPerson(mapFrame.anchors, hover.id);
+    if (!wrap || !card || !anchor || shouldClosePinnedCard(anchor, mapFrame)) {
+      setLeader(undefined);
+      return;
+    }
+    const wrapBox = wrap.getBoundingClientRect();
+    const cardBox = card.getBoundingClientRect();
+    const next = placeLeaderLine({
+      left: cardBox.left - wrapBox.left,
+      top: cardBox.top - wrapBox.top,
+      width: cardBox.width,
+      height: cardBox.height
+    }, { x: anchor.x, y: anchor.y });
+    setLeader((current) => {
+      if (current
+        && current.x1 === next.x1
+        && current.y1 === next.y1
+        && current.x2 === next.x2
+        && current.y2 === next.y2) {
+        return current;
+      }
+      return next;
+    });
+  }, [hover, mapFrame, leaving, mapViewport, profiles]);
 
   const cityNames: string[] = [];
   placed.forEach((person) => {
@@ -447,6 +623,21 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
           {view === "map" && !error && (
             <>
               <svg ref={svgRef} className="pn-map" role="img" aria-label="World map of colleagues. Markers are buttons." />
+              {hover && hover.pinned && leader
+                ? (
+                  <svg
+                    className="pn-leader"
+                    data-leader="true"
+                    data-leaving={leaving ? "true" : "false"}
+                    aria-hidden="true"
+                    viewBox={`0 0 ${mapViewport.width || 1} ${mapViewport.height || 1}`}
+                    preserveAspectRatio="none"
+                  >
+                    <line x1={leader.x1} y1={leader.y1} x2={leader.x2} y2={leader.y2} />
+                    <circle cx={leader.x2} cy={leader.y2} r="3" />
+                  </svg>
+                )
+                : null}
               <nav className="crumb" aria-label="Map location">
                 <button type="button" onClick={() => { setSelectedCity(""); setFocusedRegion(""); if (mapRef.current) { mapRef.current.reset(); } }}>World</button>
                 {zoomLevel >= 2.05 && regionName ? <span> / </span> : null}
@@ -470,8 +661,10 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
                     skillQuery={appliedQuery}
                     profile={hover && hover.pinned ? profiles[hovered.id] : undefined}
                     maxHeight={cardPlacement.maxHeight}
+                    closeLabel={CLOSE_LABEL}
+                    leaving={leaving}
                     onShowAll={() => setHover((current) => current ? { ...current, pinned: true } : current)}
-                    onClose={() => setHover(undefined)}
+                    onClose={() => closeCard()}
                   />
                 </div>
               ) : null}
@@ -587,6 +780,7 @@ function PersonButton(props: {
     <button
       type="button"
       className="person-row"
+      data-pn-pin={props.person.id}
       aria-current={props.active ? "true" : undefined}
       onClick={(event) => props.onOpen(wrapPoint(event, props.wrap))}
       onMouseEnter={(event) => props.onHover(wrapPoint(event, props.wrap))}

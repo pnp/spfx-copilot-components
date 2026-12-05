@@ -437,6 +437,62 @@
     border: 2px solid var(--chip);
   }
   .pn .hover-card-body::-webkit-scrollbar-thumb:hover { background: var(--text); }
+  .pn .hover-card-identity { flex: 1 1 auto; min-width: 0; }
+  .pn .hover-card-close {
+    flex: none;
+    margin-left: auto;
+    align-self: flex-start;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pn .hover-card-close:hover,
+  .pn .hover-card-close:focus-visible {
+    color: var(--text);
+    background: var(--chip);
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  .pn .hover-card-close svg { display: block; }
+  .pn .hover-card[data-leaving="true"] {
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+  .pn .pn-leader {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 15;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .pn .pn-leader line {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-opacity: 0.72;
+    fill: none;
+    stroke-linecap: round;
+  }
+  .pn .pn-leader circle {
+    fill: var(--accent);
+    fill-opacity: 0.9;
+    stroke: none;
+  }
+  .pn .pn-leader[data-leaving="true"] {
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
   .pn .clock-block { display: flex; gap: 12px; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--stroke); }
   .pn .ring-clock { width: 72px; height: 72px; flex: none; }
   .pn .digital .time { font-size: 28px; font-weight: 650; letter-spacing: -.04em; line-height: 1; color: var(--text); }

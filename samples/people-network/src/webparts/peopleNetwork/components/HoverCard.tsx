@@ -3,6 +3,7 @@ import { clockPhrase, formatClock, isWithinWorkingHours, localTime, partOfDay, w
 import { placeLabel, type IColleague } from "../model";
 import { skillChips, skillMatchesQuery } from "../logic/skills";
 import { absorbMapGesture } from "../logic/cardPlacement";
+import { CLOSE_LABEL } from "../logic/pinnedCard";
 import { safeHttpsUrl, type IProfileExtras } from "../logic/profile";
 
 export interface IHoverCardProps {
@@ -22,6 +23,10 @@ export interface IHoverCardProps {
   /** Max height in pixels, from map-viewport placement. */
   maxHeight?: number;
   onClose?: () => void;
+  /** Localized label for the pinned-card close button. */
+  closeLabel?: string;
+  /** True while the card is fading out before it closes. */
+  leaving?: boolean;
 }
 
 export function HoverCard(props: IHoverCardProps): React.ReactElement {
@@ -62,6 +67,7 @@ export function HoverCard(props: IHoverCardProps): React.ReactElement {
       aria-label={`${person.name} local time`}
       data-pn-card="true"
       data-pinned={props.pinned ? "true" : "false"}
+      data-leaving={props.leaving ? "true" : "false"}
       style={props.maxHeight ? { maxHeight: props.maxHeight } : undefined}
       onKeyDown={(event) => {
         if (event.key === "Escape" && props.onClose) {
@@ -75,13 +81,32 @@ export function HoverCard(props: IHoverCardProps): React.ReactElement {
         {photo
           ? <img src={photo} alt="" width={52} height={52} />
           : <span className="monogram lg" aria-hidden="true">{person.initials}</span>}
-        <div>
+        <div className="hover-card-identity">
           <h3>{person.self ? "You" : person.name}</h3>
           {orgLines(person, !!props.pinned).map((line) =>
             <p key={line.id} className={line.className}>{line.text}</p>
           )}
           <p className="place">{placeLabel(person)}</p>
         </div>
+        {props.pinned && props.onClose
+          ? (
+            <button
+              type="button"
+              className="hover-card-close"
+              aria-label={props.closeLabel || CLOSE_LABEL}
+              title={props.closeLabel || CLOSE_LABEL}
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                if (props.onClose) {
+                  props.onClose();
+                }
+              }}
+            >
+              <CloseGlyph />
+            </button>
+          )
+          : null}
       </div>
       <div className="hover-card-body">
       <div className="clock-block">
@@ -268,6 +293,14 @@ function RingClock(props: { hour: number; minute: number }): React.ReactElement 
       {isNight
         ? <path d="M46 22 a7 7 0 1 0 0 0.1 a5.5 5.5 0 1 1 0 -0.1" fill="#c9d7ff" />
         : <circle cx={48} cy={22} r={4.2} fill={isEve ? "#f0b45a" : "#f5d37a"} />}
+    </svg>
+  );
+}
+
+function CloseGlyph(): React.ReactElement {
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+      <path d="M2.2 2.2l7.6 7.6M9.8 2.2l-7.6 7.6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }
