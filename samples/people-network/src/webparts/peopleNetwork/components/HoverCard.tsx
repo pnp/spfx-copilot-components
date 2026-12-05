@@ -88,7 +88,7 @@ export function HoverCard(props: IHoverCardProps): React.ReactElement {
           )}
           <p className="place">{placeLabel(person)}</p>
         </div>
-        {props.pinned && props.onClose
+        {props.onClose
           ? (
             <button
               type="button"

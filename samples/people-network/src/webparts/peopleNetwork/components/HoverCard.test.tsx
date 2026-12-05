@@ -272,9 +272,33 @@ describe("hover card scrolling", () => {
     }
   });
 
-  it("hides the Close button on an unpinned hover card", () => {
+  it("shows a Close button on a pinned compact card, before profile extras load", () => {
+    const person = buildSampleNetwork().colleagues[0];
+    const html = renderToStaticMarkup(
+      <HoverCard person={person} when={new Date("2026-12-04T10:00:00Z")} skills={SKILLS} pinned onClose={() => undefined} />
+    );
+    expect(html).toContain("hover-card-close");
+    expect(html).toContain("aria-label=\"Close\"");
+    expect(html).not.toContain("Websites");
+    expect(html).not.toContain("Languages");
+    expect(html).not.toContain("Show all");
+  });
+
+  it("shows a Close button on the compact card that still has Show all", () => {
+    const person = buildSampleNetwork().colleagues[0];
+    const html = renderToStaticMarkup(
+      <HoverCard person={person} when={new Date("2026-12-04T10:00:00Z")} skills={SKILLS} pinned={false} onClose={() => undefined} />
+    );
+    expect(html).toContain("hover-card-close");
+    expect(html).toContain("aria-label=\"Close\"");
+    expect(html).toContain("Show all (5)");
+  });
+
+  it("hides the Close button when onClose is not provided", () => {
     const html = render(SKILLS, false);
     expect(html).not.toContain("hover-card-close");
     expect(html).not.toContain("aria-label=\"Close\"");
+    const pinned = render(SKILLS, true);
+    expect(pinned).not.toContain("hover-card-close");
   });
 });

@@ -1,4 +1,5 @@
 import * as React from "react";
+import { flushSync } from "react-dom";
 import { buildSampleNetwork } from "../data/fixture";
 import { buildClusters } from "../logic/clustering";
 import { formatClock, localTime } from "../logic/time";
@@ -20,8 +21,9 @@ import {
   focusPersonAnchor,
   isMapBackgroundRelease,
   isMapBackgroundTarget,
-  placeLeaderLine,
+  layoutPinnedCard,
   shouldClosePinnedCard,
+  type ICardRect,
   type ILeaderLine,
   type IMapFrame
 } from "../logic/pinnedCard";
@@ -134,10 +136,24 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
   leavingRef.current = leaving;
   const pendingFocusId = React.useRef<string | undefined>(undefined);
   const fadeTimer = React.useRef<ReturnType<typeof window.setTimeout> | undefined>(undefined);
-  const onTransformRef = React.useRef<(frame: IMapFrame) => void>(() => undefined);
-  onTransformRef.current = (frame: IMapFrame): void => {
-    setMapFrame(frame);
+  const cardSlotRef = React.useRef<HTMLDivElement | null>(null);
+  const cardRectRef = React.useRef<ICardRect | undefined>(undefined);
+  const applyLeader = (next: ILeaderLine | undefined): void => {
+    setLeader((current) => {
+      if (!next) {
+        return undefined;
+      }
+      if (current
+        && current.x1 === next.x1
+        && current.y1 === next.y1
+        && current.x2 === next.x2
+        && current.y2 === next.y2) {
+        return current;
+      }
+      return next;
+    });
   };
+  const onTransformRef = React.useRef<(frame: IMapFrame) => void>(() => undefined);
 
   const closeCard = React.useCallback((opts?: { fade?: boolean }) => {
     const current = hoverRef.current;
@@ -168,6 +184,36 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
     }
     finish();
   }, []);
+
+  const syncPinnedCardToFrame = (frame: IMapFrame): void => {
+    const current = hoverRef.current;
+    if (!current || !current.pinned || leavingRef.current) {
+      setMapFrame(frame);
+      if (!current || !current.pinned) {
+        applyLeader(undefined);
+        cardRectRef.current = undefined;
+      }
+      return;
+    }
+    const laidOut = layoutPinnedCard(
+      cardRectRef.current,
+      findAnchorForPerson(frame.anchors, current.id),
+      frame
+    );
+    setMapFrame(frame);
+    if (laidOut.close) {
+      closeCard({ fade: true });
+      return;
+    }
+    applyLeader(laidOut.leader);
+  };
+  onTransformRef.current = (frame: IMapFrame): void => {
+    // d3 has already moved the pins in this frame. Flush the card line now
+    // so it is not painted one React commit later from a stale card rect.
+    flushSync(() => {
+      syncPinnedCardToFrame(frame);
+    });
+  };
 
   React.useEffect(() => {
     return () => {
@@ -510,35 +556,32 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
   );
 
   React.useLayoutEffect(() => {
-    if (!hover || !hover.pinned || !mapFrame) {
-      setLeader(undefined);
+    if (!hover || !hover.pinned) {
+      cardRectRef.current = undefined;
+      applyLeader(undefined);
       return;
     }
-    const wrap = wrapRef.current;
-    const card = wrap ? wrap.querySelector("[data-pn-card]") : undefined;
-    const anchor = findAnchorForPerson(mapFrame.anchors, hover.id);
-    if (!wrap || !card || !anchor || shouldClosePinnedCard(anchor, mapFrame)) {
-      setLeader(undefined);
+    const slot = cardSlotRef.current;
+    const card = slot ? slot.querySelector("[data-pn-card]") as HTMLElement | null : null;
+    if (!slot || !card) {
       return;
     }
-    const wrapBox = wrap.getBoundingClientRect();
-    const cardBox = card.getBoundingClientRect();
-    const next = placeLeaderLine({
-      left: cardBox.left - wrapBox.left,
-      top: cardBox.top - wrapBox.top,
-      width: cardBox.width,
-      height: cardBox.height
-    }, { x: anchor.x, y: anchor.y });
-    setLeader((current) => {
-      if (current
-        && current.x1 === next.x1
-        && current.y1 === next.y1
-        && current.x2 === next.x2
-        && current.y2 === next.y2) {
-        return current;
-      }
-      return next;
-    });
+    const rect: ICardRect = {
+      left: slot.offsetLeft,
+      top: slot.offsetTop,
+      width: slot.offsetWidth,
+      height: card.offsetHeight
+    };
+    cardRectRef.current = rect;
+    if (!mapFrame || leaving) {
+      return;
+    }
+    const laidOut = layoutPinnedCard(rect, findAnchorForPerson(mapFrame.anchors, hover.id), mapFrame);
+    if (laidOut.close) {
+      applyLeader(undefined);
+      return;
+    }
+    applyLeader(laidOut.leader);
   }, [hover, mapFrame, leaving, mapViewport, profiles]);
 
   const cityNames: string[] = [];
@@ -651,7 +694,11 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
               <div className="map-hint">Scroll or pinch to zoom. Drag to pan. Double-click a cluster to open it.</div>
               {filterEmpty ? <p className="status-note skill-filter-empty" role="status">No colleagues with that skill</p> : null}
               {hovered ? (
-                <div style={{ position: "absolute", left: cardPlacement.left, top: cardPlacement.top, width: cardPlacement.width, zIndex: 20 }}>
+                <div
+                  ref={cardSlotRef}
+                  className="pn-card-slot"
+                  style={{ left: cardPlacement.left, top: cardPlacement.top, width: cardPlacement.width }}
+                >
                   <HoverCard
                     person={hovered}
                     when={when}

@@ -438,10 +438,16 @@
   }
   .pn .hover-card-body::-webkit-scrollbar-thumb:hover { background: var(--text); }
   .pn .hover-card-identity { flex: 1 1 auto; min-width: 0; }
+  .pn .hover-card:has(.hover-card-close) .top {
+    padding-right: 40px;
+  }
   .pn .hover-card-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
     flex: none;
-    margin-left: auto;
-    align-self: flex-start;
+    margin-left: 0;
     width: 24px;
     height: 24px;
     min-width: 24px;
@@ -467,6 +473,13 @@
   .pn .hover-card[data-leaving="true"] {
     opacity: 0;
     transition: opacity 150ms ease;
+  }
+  .pn .pn-card-slot {
+    position: absolute;
+    z-index: 20;
+    transition: none;
+    left: 0;
+    top: 0;
   }
   .pn .pn-leader {
     position: absolute;

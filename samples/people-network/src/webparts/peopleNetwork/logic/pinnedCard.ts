@@ -132,6 +132,30 @@ export function placeLeaderLine(card: ICardRect, pin: { x: number; y: number }):
   return { x1: start.x, y1: start.y, x2: pin.x, y2: pin.y };
 }
 
+export interface IPinnedCardLayout {
+  close: boolean;
+  leader?: ILeaderLine;
+}
+
+/**
+ * Leader line for a pinned card after a map transform. Card position is the
+ * already-placed rectangle (the card stays put). The pin is the current
+ * person or cluster anchor. Both ends come from these same numbers.
+ */
+export function layoutPinnedCard(
+  card: ICardRect | undefined,
+  anchor: IMapAnchor | undefined,
+  viewport: { width: number; height: number }
+): IPinnedCardLayout {
+  if (shouldClosePinnedCard(anchor, viewport)) {
+    return { close: true };
+  }
+  if (!card || !anchor) {
+    return { close: false };
+  }
+  return { close: false, leader: placeLeaderLine(card, { x: anchor.x, y: anchor.y }) };
+}
+
 /** True when the event target is empty map surface, not a pin, cluster, or the card. */
 export function isMapBackgroundTarget(target: EventTarget | undefined): boolean {
   if (!(target instanceof Element)) {

@@ -27,7 +27,7 @@ describe("solution contract", () => {
         webApiPermissionRequests: Array<{ resource: string; scope: string }>;
       };
     };
-    expect(solution.solution.version).toBe("1.0.0.6");
+    expect(solution.solution.version).toBe("1.0.0.7");
     expect(solution.solution.webApiPermissionRequests.map((item) => item.scope)).toEqual([
       "People.Read",
       "User.Read.All",

@@ -1,8 +1,10 @@
 import {
+  closestPointOnCard,
   findAnchorForPerson,
   focusPersonAnchor,
   isMapBackgroundRelease,
   isMapBackgroundTarget,
+  layoutPinnedCard,
   placeLeaderLine,
   shouldClosePinnedCard,
   type IMapAnchor
@@ -28,6 +30,39 @@ describe("pinned card leader line", () => {
     expect(moved.x2).toBe(500);
     expect(moved.y2).toBe(200);
     expect(moved.x1).toBe(356);
+  });
+
+  it("keeps line endpoints matched to the same card rect and pin after a transform", () => {
+    const viewport = { width: 800, height: 480 };
+    const pin: IMapAnchor = { id: "chang", x: 400, y: 120, kind: "person" };
+    const first = layoutPinnedCard(card, pin, viewport);
+    expect(first.close).toBe(false);
+    expect(first.leader).toEqual(placeLeaderLine(card, pin));
+    const start = closestPointOnCard(card, pin);
+    expect(first.leader && first.leader.x1).toBe(start.x);
+    expect(first.leader && first.leader.y1).toBe(start.y);
+    expect(first.leader && first.leader.x2).toBe(pin.x);
+    expect(first.leader && first.leader.y2).toBe(pin.y);
+
+    const moved: IMapAnchor = { id: "chang", x: 520, y: 260, kind: "person" };
+    const second = layoutPinnedCard(card, moved, viewport);
+    expect(second.close).toBe(false);
+    const expected = placeLeaderLine(card, moved);
+    expect(second.leader).toEqual(expected);
+    const nextStart = closestPointOnCard(card, moved);
+    expect(second.leader && second.leader.x1).toBe(nextStart.x);
+    expect(second.leader && second.leader.y1).toBe(nextStart.y);
+    expect(second.leader && second.leader.x2).toBe(520);
+    expect(second.leader && second.leader.y2).toBe(260);
+    expect(card.left).toBe(40);
+    expect(card.top).toBe(40);
+  });
+
+  it("closes instead of drawing a line when the pin leaves the viewport", () => {
+    const viewport = { width: 800, height: 480 };
+    const gone: IMapAnchor = { id: "chang", x: 1200, y: 120, kind: "person" };
+    expect(layoutPinnedCard(card, gone, viewport)).toEqual({ close: true });
+    expect(layoutPinnedCard(card, undefined, viewport)).toEqual({ close: true });
   });
 });
 
