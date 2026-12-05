@@ -8,6 +8,7 @@ declare interface IPeopleNetworkWebPartStrings {
   ThemeMidnight: string;
   ThemeDaylight: string;
   ThemeGlobe: string;
+  ExpandToFullScreen: string;
 }
 
 declare module "PeopleNetworkWebPartStrings" {

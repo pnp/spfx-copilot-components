@@ -14,6 +14,7 @@ import {
 import { emptyProfileExtras, type IProfileExtras } from "../logic/profile";
 import { placeHoverCard } from "../logic/cardPlacement";
 import { filterColleaguesBySkill, normalizeSkillQuery, personMatchesSkillFilter } from "../logic/skills";
+import { ExpandToFullScreenButton } from "./ExpandToFullScreenButton";
 import { HoverCard } from "./HoverCard";
 import { createMap, type IMapController, type IMapFocus, type IMapPerson } from "./mapDraw";
 import styles from "./peopleNetwork.module.scss";
@@ -49,6 +50,13 @@ export interface IPeopleNetworkProps {
   /** Reads extra profile fields when a card is pinned. Optional. */
   loadProfile?: (person: { id: string; self: boolean; email?: string }) => Promise<IProfileExtras>;
   demo?: IDemoView;
+  /**
+   * Copilot inline host only. When true, the header shows Expand to full screen
+   * next to List. The SharePoint page web part does not pass this.
+   */
+  canExpandToFullScreen?: boolean;
+  onExpandToFullScreen?: () => void | Promise<void>;
+  expandToFullScreenLabel?: string;
 }
 
 interface IHoverState {
@@ -424,6 +432,14 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
           <button type="button" className="icon-btn text-btn" aria-pressed={view === "list"} aria-label={view === "list" ? "Show map" : "Show list"} onClick={() => setView(view === "list" ? "map" : "list")}>
             {view === "list" ? "Map" : "List"}
           </button>
+          {props.canExpandToFullScreen && props.onExpandToFullScreen
+            ? (
+              <ExpandToFullScreenButton
+                label={props.expandToFullScreenLabel}
+                onClick={props.onExpandToFullScreen}
+              />
+            )
+            : null}
         </div>
       </header>
       <div className="pn-main">

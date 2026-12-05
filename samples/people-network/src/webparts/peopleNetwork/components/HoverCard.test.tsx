@@ -173,16 +173,17 @@ describe("hover card scrolling", () => {
       <HoverCard person={person} when={new Date("2026-12-04T10:00:00Z")} skills={SKILLS} pinned />
     );
     expect(html).toContain('tabindex="0"');
+    expect(html).toContain('data-pn-card="true"');
     expect(html).toContain("hover-card-body");
     expect(html.indexOf('class="top"')).toBeLessThan(html.indexOf("hover-card-body"));
+    expect(html.indexOf("hover-card-body")).toBeLessThan(html.indexOf("clock-block"));
+    expect(html.indexOf("clock-block")).toBeGreaterThan(html.indexOf("/div>", html.indexOf('class="top"')));
   });
 
-  it("keeps a wheel gesture on the card from reaching a map listener", () => {
+  it("does not let the header overlap the first body row", () => {
     const person = buildSampleNetwork().colleagues[0];
     const host = document.createElement("div");
     document.body.appendChild(host);
-    const reachedMap = jest.fn();
-    host.addEventListener("wheel", reachedMap);
     const root: Root = createRoot(host);
     try {
       act(() => {
@@ -190,10 +191,44 @@ describe("hover card scrolling", () => {
           <HoverCard person={person} when={new Date("2026-12-04T10:00:00Z")} skills={SKILLS} pinned maxHeight={240} />
         );
       });
-      const card = host.querySelector(".hover-card") as HTMLElement;
-      expect(card).toBeTruthy();
-      card.dispatchEvent(new WheelEvent("wheel", { bubbles: true, deltaY: 80, cancelable: true }));
-      expect(reachedMap).not.toHaveBeenCalled();
+      const header = host.querySelector(".hover-card > .top") as HTMLElement;
+      const body = host.querySelector(".hover-card-body") as HTMLElement;
+      const clock = host.querySelector(".clock-block") as HTMLElement;
+      expect(header).toBeTruthy();
+      expect(body).toBeTruthy();
+      expect(clock).toBeTruthy();
+      expect(header.contains(body)).toBe(false);
+      expect(body.contains(header)).toBe(false);
+      expect(header.nextElementSibling).toBe(body);
+      expect(body.contains(clock)).toBe(true);
+      expect(body.contains(header)).toBe(false);
+    } finally {
+      act(() => {
+        root.unmount();
+      });
+      host.remove();
+    }
+  });
+
+  it("keeps a wheel gesture on the card body from reaching a zoom handler, without preventing default", () => {
+    const person = buildSampleNetwork().colleagues[0];
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const zoomHandler = jest.fn();
+    host.addEventListener("wheel", zoomHandler);
+    const root: Root = createRoot(host);
+    try {
+      act(() => {
+        root.render(
+          <HoverCard person={person} when={new Date("2026-12-04T10:00:00Z")} skills={SKILLS} pinned maxHeight={240} />
+        );
+      });
+      const body = host.querySelector(".hover-card-body") as HTMLElement;
+      expect(body).toBeTruthy();
+      const event = new WheelEvent("wheel", { bubbles: true, deltaY: 80, cancelable: true });
+      body.dispatchEvent(event);
+      expect(zoomHandler).not.toHaveBeenCalled();
+      expect(event.defaultPrevented).toBe(false);
     } finally {
       act(() => {
         root.unmount();

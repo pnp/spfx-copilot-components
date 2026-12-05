@@ -1,3 +1,4 @@
+import { isPeopleNetworkCardEvent } from "../logic/cardPlacement";
 import { easeCubicInOut } from "d3-ease";
 import {
   geoCircle,
@@ -189,6 +190,9 @@ export function createMap(svgNode: SVGSVGElement, hooks: IMapHooks): IMapControl
       .extent([[0, 0], [w, h]])
       .translateExtent([[-w * 0.35, -h * 0.35], [w * 1.35, h * 1.35]])
       .filter((event: Event) => {
+        if (isPeopleNetworkCardEvent(event)) {
+          return false;
+        }
         const target = event.target as Element | null;
         if (target && target.closest && target.closest(".cluster, .you")) {
           return event.type !== "mousedown" && event.type !== "touchstart";
@@ -221,6 +225,9 @@ export function createMap(svgNode: SVGSVGElement, hooks: IMapHooks): IMapControl
       .on("end", () => scheduleIdle());
     svg.call(dragBehavior);
     svg.on("wheel.globe", (event: WheelEvent) => {
+      if (isPeopleNetworkCardEvent(event)) {
+        return;
+      }
       event.preventDefault();
       stopIdle();
       const factor = event.deltaY < 0 ? 1.08 : 0.92;

@@ -1,4 +1,4 @@
-import { absorbMapGesture, CARD_MARGIN, CARD_WIDTH, placeHoverCard } from "./cardPlacement";
+import { absorbMapGesture, CARD_MARGIN, CARD_WIDTH, isPeopleNetworkCardEvent, placeHoverCard } from "./cardPlacement";
 
 function box(placement: { left: number; top: number; width: number; maxHeight: number }, viewport: { width: number; height: number }): void {
   expect(placement.left).toBeGreaterThanOrEqual(CARD_MARGIN);
@@ -48,19 +48,31 @@ describe("hover card placement", () => {
 });
 
 describe("card gesture handling", () => {
-  it("stops a wheel event from reaching a map listener", () => {
+  it("stops a wheel event from reaching a map listener without preventing default", () => {
     const reachedMap = jest.fn();
     const host = document.createElement("div");
     host.addEventListener("wheel", reachedMap);
     document.body.appendChild(host);
     try {
       const card = document.createElement("div");
+      card.setAttribute("data-pn-card", "true");
       card.addEventListener("wheel", (event) => absorbMapGesture(event));
       host.appendChild(card);
-      card.dispatchEvent(new WheelEvent("wheel", { bubbles: true, deltaY: 80, cancelable: true }));
+      const body = document.createElement("div");
+      card.appendChild(body);
+      const event = new WheelEvent("wheel", { bubbles: true, deltaY: 80, cancelable: true });
+      body.dispatchEvent(event);
       expect(reachedMap).not.toHaveBeenCalled();
+      expect(event.defaultPrevented).toBe(false);
+      expect(isPeopleNetworkCardEvent(event)).toBe(true);
     } finally {
       host.remove();
     }
+  });
+
+  it("does not treat a map-target wheel event as a card gesture", () => {
+    const event = new WheelEvent("wheel", { bubbles: true, deltaY: 80, cancelable: true });
+    Object.defineProperty(event, "target", { value: document.createElement("svg") });
+    expect(isPeopleNetworkCardEvent(event)).toBe(false);
   });
 });

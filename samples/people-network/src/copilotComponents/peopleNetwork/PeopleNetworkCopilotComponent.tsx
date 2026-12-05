@@ -9,6 +9,11 @@ import { loadProfileExtras } from "../../webparts/peopleNetwork/logic/profile";
 import { loadSkills } from "../../webparts/peopleNetwork/logic/skills";
 import { type IBetaGraphReader, type IGraphReader, type ThemeName } from "../../webparts/peopleNetwork/model";
 import { createBetaGraphReader, createGraphReader } from "../../webparts/peopleNetwork/services/graphClient";
+import {
+  canExpandToFullScreen,
+  EXPAND_TO_FULL_SCREEN_LABEL,
+  requestExpandToFullScreen
+} from "../../webparts/peopleNetwork/logic/expandToFullScreen";
 import { readToolArguments } from "./PeopleNetworkCopilotComponentProperties";
 
 /**
@@ -34,6 +39,7 @@ export default class PeopleNetworkCopilotComponent extends BaseCopilotComponent<
 
   protected onHostContextChanged(_diff: Partial<ICopilotComponentHostContext>): void {
     this._applyHostHeight();
+    this.render();
   }
 
   protected render(): void {
@@ -53,7 +59,12 @@ export default class PeopleNetworkCopilotComponent extends BaseCopilotComponent<
       loadSkills: (people: Array<{ id: string; self: boolean }>, onPerson: (id: string, skills: string[]) => void) =>
         betaReader ? loadSkills(betaReader, people, onPerson) : Promise.resolve({}),
       loadProfile: (person: { id: string; self: boolean; email?: string }) =>
-        loadProfileExtras(reader, betaReader, person)
+        loadProfileExtras(reader, betaReader, person),
+      canExpandToFullScreen: canExpandToFullScreen(this.hostContext),
+      expandToFullScreenLabel: EXPAND_TO_FULL_SCREEN_LABEL,
+      onExpandToFullScreen: canExpandToFullScreen(this.hostContext)
+        ? () => requestExpandToFullScreen((mode) => this.requestDisplayModeAsync(mode))
+        : undefined
     });
     if (!this._root) {
       this._root = createRoot(this.context.domElement);

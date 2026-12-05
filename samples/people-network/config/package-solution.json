@@ -3,7 +3,7 @@
   "solution": {
     "name": "People Network",
     "id": "c27f15fc-7b34-456d-8c23-581f89e1704b",
-    "version": "1.0.0.4",
+    "version": "1.0.0.5",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "isDomainIsolated": false,
@@ -30,7 +30,7 @@
         "title": "people-network Feature",
         "description": "The feature that activates the People Network web part.",
         "id": "664531bc-6347-42d4-b8d1-61310fb0306b",
-        "version": "1.0.0.4"
+        "version": "1.0.0.5"
       }
     ],
     "webApiPermissionRequests": [

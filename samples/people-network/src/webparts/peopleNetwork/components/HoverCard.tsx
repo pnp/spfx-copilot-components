@@ -41,8 +41,8 @@ export function HoverCard(props: IHoverCardProps): React.ReactElement {
     }
     const onWheel = (event: WheelEvent): void => absorbMapGesture(event);
     const onTouch = (event: TouchEvent): void => absorbMapGesture(event);
-    node.addEventListener("wheel", onWheel, { passive: false });
-    node.addEventListener("touchmove", onTouch, { passive: false });
+    node.addEventListener("wheel", onWheel, { passive: true });
+    node.addEventListener("touchmove", onTouch, { passive: true });
     return () => {
       node.removeEventListener("wheel", onWheel);
       node.removeEventListener("touchmove", onTouch);
@@ -60,6 +60,7 @@ export function HoverCard(props: IHoverCardProps): React.ReactElement {
       role="dialog"
       tabIndex={0}
       aria-label={`${person.name} local time`}
+      data-pn-card="true"
       data-pinned={props.pinned ? "true" : "false"}
       style={props.maxHeight ? { maxHeight: props.maxHeight } : undefined}
       onKeyDown={(event) => {

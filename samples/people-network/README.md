@@ -36,9 +36,10 @@ The map is visual only. It writes nothing. Colleague names, skills, websites, an
 
 | Version | Date             | Comments        |
 | ------- | ---------------- | --------------- |
+| 1.0.0.5 | December 5, 2026 | Card wheel scroll, header layout, and Expand to full screen in Copilot |
 | 1.0     | December 5, 2026 | Initial release |
 
-The packaged solution version in `config/package-solution.json` is `1.0.0.4`.
+The packaged solution version in `config/package-solution.json` is `1.0.0.5`.
 
 ## Prerequisites
 
@@ -80,6 +81,7 @@ A SharePoint administrator still has to approve these in the tenant API access p
 - **Filter by skill.** A header search box filters the map to colleagues whose skill names contain the query, as a case-insensitive substring. The query stays in the browser and is treated as plain text. Clear restores the full network. When nobody matches, the map shows that empty state and the time strip hides the **You** label.
 - **A card that stays in the map.** The hover or pinned card stays inside the map panel, flips up or shifts sideways when it would overflow, and the body scrolls under a sticky header. Wheel and touch on the card scroll the card and do not zoom or pan the map. Escape closes the card.
 - **Three looks.** Midnight glass (default), Daylight, and Globe. Choose the starting look in the property pane, and switch it in the component. A compact layout is used when the host is narrow, such as the Copilot side panel.
+- **Expand to full screen.** In Copilot, when the host offers full screen, a header button next to List (aria-label Expand to full screen) asks the host to open that mode. The button is hidden in full screen and on the SharePoint page web part.
 
 This sample illustrates the following concepts:
 
@@ -119,7 +121,7 @@ They do not call a tenant.
 
 ## Screenshots
 
-These screenshots use a local fictional fixture. They are not from a customer tenant. Screenshots of the web part on a real SharePoint site page, and of the property pane, still need to be captured after the 1.0.0.4 package is uploaded to an app catalog.
+These screenshots use a local fictional fixture. They are not from a customer tenant. Screenshots of the web part on a real SharePoint site page, and of the property pane, still need to be captured after the 1.0.0.5 package is uploaded to an app catalog.
 
 The compact hover card, with job title, department, three skill chips, and a **Show all** button.
 

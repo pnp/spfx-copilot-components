@@ -57,8 +57,19 @@ export function placeHoverCard(anchor: ICardAnchor, viewport: ICardViewport): IC
   return { left, top, width, maxHeight: Math.max(0, anchor.y - top), flipped: true };
 }
 
-/** Stops a wheel or touch gesture on the card from reaching the map. */
-export function absorbMapGesture(event: { stopPropagation: () => void; preventDefault: () => void }): void {
+/** Selector for the hover or pinned people card. Used so map zoom can ignore card gestures. */
+export const PEOPLE_NETWORK_CARD_SELECTOR = "[data-pn-card]";
+
+/** True when a pointer or wheel event started inside the people card. */
+export function isPeopleNetworkCardEvent(event: Event): boolean {
+  const target = event.target as Element | undefined;
+  return !!(target && typeof target.closest === "function" && target.closest(PEOPLE_NETWORK_CARD_SELECTOR));
+}
+
+/**
+ * Keeps a wheel or touch gesture on the card from reaching the map, without
+ * calling preventDefault, so the card body can still scroll natively.
+ */
+export function absorbMapGesture(event: { stopPropagation: () => void }): void {
   event.stopPropagation();
-  event.preventDefault();
 }

@@ -8,6 +8,7 @@ define([], function () {
     ThemeDescription: "Midnight glass is the default. People can still switch the look in the web part.",
     ThemeMidnight: "Midnight glass",
     ThemeDaylight: "Daylight",
-    ThemeGlobe: "Globe"
+    ThemeGlobe: "Globe",
+    ExpandToFullScreen: "Expand to full screen"
   };
 });

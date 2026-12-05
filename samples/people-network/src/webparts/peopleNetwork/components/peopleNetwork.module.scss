@@ -407,9 +407,10 @@
   }
   .pn .hover-card .top {
     display: flex; gap: 12px; align-items: center;
-    position: sticky; top: 0; z-index: 1;
+    position: relative;
     flex: none;
-    padding: 14px 14px 4px;
+    flex-shrink: 0;
+    padding: 14px 14px 10px;
     background: var(--panel);
   }
   .pn .hover-card img, .pn .hover-card .monogram.lg { width: 52px; height: 52px; font-size: 16px; box-shadow: 0 0 0 2px var(--accent); }
@@ -421,7 +422,7 @@
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 0 14px 14px;
+    padding: 4px 14px 14px;
     scrollbar-width: thin;
     scrollbar-color: var(--muted) var(--chip);
   }
