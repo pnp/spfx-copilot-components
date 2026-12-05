@@ -1,0 +1,34 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "b3c1d61f-fd1c-42ab-9143-20e8d11497f3",
+  "alias": "PeopleNetworkWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": [
+    "SharePointWebPart",
+    "TeamsPersonalApp",
+    "TeamsTab"
+  ],
+  "supportsThemeVariants": true,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": {
+        "default": "Advanced"
+      },
+      "title": {
+        "default": "People Network"
+      },
+      "description": {
+        "default": "See the people you work with on a world map."
+      },
+      "properties": {
+        "peopleCount": 15,
+        "theme": "midnight"
+      },
+      "iconImageUrl": "data:image/png;base64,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"
+    }
+  ]
+}

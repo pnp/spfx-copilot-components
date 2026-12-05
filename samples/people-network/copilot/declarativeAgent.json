@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.8/schema.json",
+  "version": "v1.8",
+  "name": "People Network",
+  "description": "Shows the people you work with on a world map with local time. The map is read-only.",
+  "instructions": "$[file('instruction.txt')]",
+  "conversation_starters": [
+    {
+      "title": "Show me my network",
+      "text": "Show me my network"
+    },
+    {
+      "title": "Where are my colleagues",
+      "text": "Where are my colleagues"
+    }
+  ],
+  "actions": [
+    {
+      "id": "peopleNetwork",
+      "file": "ai-plugin.json"
+    }
+  ]
+}

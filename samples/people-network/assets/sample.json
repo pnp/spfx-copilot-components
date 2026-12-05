@@ -1,0 +1,89 @@
+[
+  {
+    "name": "pnp-spfx-copilot-components-people-network",
+    "source": "pnp",
+    "title": "People Network",
+    "shortDescription": "A world map of the colleagues you work with, with local time, People Skills, and a skill filter, as a page web part or inline in Microsoft 365 Copilot chat.",
+    "url": "https://github.com/pnp/spfx-copilot-components/tree/main/samples/people-network",
+    "downloadUrl": "https://pnp.github.io/download-partial/?url=https://github.com/pnp/spfx-copilot-components/tree/main/samples/people-network",
+    "longDescription": [
+      "People Network places relevance-ranked colleagues from Microsoft Graph on a bundled world map and shows each person's local time. The same React UI ships as a page web part (BaseClientSideWebPart) and as a Copilot UX component (BaseCopilotComponent) called through the ShowPeopleNetwork tool with static tool discovery.",
+      "The hover card shows job title, department, and a few People Skills, with a Show all button that pins a longer profile when more data exists: websites, languages, projects, About me, and the manager display name. A skill filter narrows the map in the browser. The card stays inside the map, flips or shifts when it would overflow, and the body scrolls under a sticky header.",
+      "The package requests three delegated Microsoft Graph scopes: People.Read, User.Read.All, and Calendars.ReadBasic. The map is visual only and writes nothing. Profile content is not sent back to the Copilot model. Personal OneDrive and my-site links are omitted from Websites. A Microsoft 365 Copilot license is required for the Copilot host."
+    ],
+    "creationDateTime": "2026-12-05",
+    "updateDateTime": "2026-12-05",
+    "products": [
+      "SharePoint",
+      "Microsoft Copilot"
+    ],
+    "metadata": [
+      {
+        "key": "SAMPLE-TYPE",
+        "value": "SPFx-CopilotComponent"
+      },
+      {
+        "key": "CLIENT-SIDE-DEV",
+        "value": "React"
+      },
+      {
+        "key": "SPFX-VERSION",
+        "value": "1.24.1"
+      }
+    ],
+    "thumbnails": [
+      {
+        "type": "image",
+        "order": 100,
+        "name": "people-network-skills-hover.png",
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/people-network/assets/people-network-skills-hover.png",
+        "alt": "Hover card for a fictional colleague in London, showing local time, three skill chips, and a Show all button"
+      },
+      {
+        "type": "image",
+        "order": 101,
+        "name": "people-network-skills-pinned.png",
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/people-network/assets/people-network-skills-pinned.png",
+        "alt": "Pinned card for a fictional colleague, showing skills, Portfolio and GitHub links, languages, projects, About me, and manager"
+      },
+      {
+        "type": "image",
+        "order": 102,
+        "name": "people-network-skills-filter.png",
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/people-network/assets/people-network-skills-filter.png",
+        "alt": "World map filtered by the skill query design, with three matching colleagues and highlighted skill chips on the hover card"
+      },
+      {
+        "type": "image",
+        "order": 103,
+        "name": "people-network-profile-overflow.png",
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/people-network/assets/people-network-profile-overflow.png",
+        "alt": "Pinned card with a long fictional profile in a short Copilot-like panel, flipped up inside the map with a visible scrollbar"
+      }
+    ],
+    "authors": [
+      {
+        "gitHubAccount": "anandragav",
+        "pictureUrl": "https://github.com/anandragav.png",
+        "name": "Anand Vijayaragavan"
+      }
+    ],
+    "references": [
+      {
+        "name": "Build agents for Microsoft Copilot",
+        "description": "Extend Microsoft Copilot with declarative agents, plugins, and connectors to tailor Copilot to your organization's needs.",
+        "url": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/"
+      },
+      {
+        "name": "Overview of the SharePoint Framework",
+        "description": "The SharePoint Framework (SPFx) is a page and web part model that provides full support for client-side SharePoint development.",
+        "url": "https://learn.microsoft.com/sharepoint/dev/spfx/sharepoint-framework-overview"
+      },
+      {
+        "name": "SharePoint Framework v1.24 release notes",
+        "description": "Release notes for SPFx 1.24 including Copilot UX components (BaseCopilotComponent) and Heft toolchain updates.",
+        "url": "https://learn.microsoft.com/sharepoint/dev/spfx/release-1.24.0"
+      }
+    ]
+  }
+]
