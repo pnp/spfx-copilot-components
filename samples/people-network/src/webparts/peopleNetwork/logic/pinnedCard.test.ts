@@ -6,6 +6,8 @@ import {
   isMapBackgroundTarget,
   layoutPinnedCard,
   placeLeaderLine,
+  sameLeaderLine,
+  sameMapFrame,
   shouldClosePinnedCard,
   type IMapAnchor
 } from "./pinnedCard";
@@ -126,5 +128,24 @@ describe("focus return", () => {
     } finally {
       wrap.remove();
     }
+  });
+});
+
+describe("frame and leader equality (stops map.update from re-rendering forever)", () => {
+  const frame = { width: 800, height: 480, anchors: [{ id: "a", x: 10, y: 20, kind: "person" as const }] };
+
+  it("treats a frame with the same pins as unchanged and a moved pin as changed", () => {
+    expect(sameMapFrame(frame, { width: 800, height: 480, anchors: [{ id: "a", x: 10, y: 20, kind: "person" }] })).toBe(true);
+    expect(sameMapFrame(frame, { width: 800, height: 480, anchors: [{ id: "a", x: 11, y: 20, kind: "person" }] })).toBe(false);
+    expect(sameMapFrame(frame, { width: 801, height: 480, anchors: frame.anchors })).toBe(false);
+    expect(sameMapFrame(frame, { width: 800, height: 480, anchors: [] })).toBe(false);
+  });
+
+  it("compares leader lines, including none", () => {
+    const line = { x1: 1, y1: 2, x2: 3, y2: 4 };
+    expect(sameLeaderLine(undefined, undefined)).toBe(true);
+    expect(sameLeaderLine(line, undefined)).toBe(false);
+    expect(sameLeaderLine(line, { ...line })).toBe(true);
+    expect(sameLeaderLine(line, { ...line, y2: 5 })).toBe(false);
   });
 });

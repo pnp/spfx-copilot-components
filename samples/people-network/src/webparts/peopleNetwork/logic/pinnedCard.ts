@@ -29,6 +29,31 @@ export interface ILeaderLine {
   y2: number;
 }
 
+/** True when two frames put every pin at the same place. Used to skip no-op React state updates. */
+export function sameMapFrame(a: IMapFrame, b: IMapFrame): boolean {
+  if (a === b) {
+    return true;
+  }
+  if (a.width !== b.width || a.height !== b.height || a.anchors.length !== b.anchors.length) {
+    return false;
+  }
+  for (let index = 0; index < a.anchors.length; index += 1) {
+    const left = a.anchors[index];
+    const right = b.anchors[index];
+    if (left.id !== right.id || left.kind !== right.kind || left.x !== right.x || left.y !== right.y) {
+      return false;
+    }
+  }
+  return true;
+}
+
+export function sameLeaderLine(a: ILeaderLine | undefined, b: ILeaderLine | undefined): boolean {
+  if (!a || !b) {
+    return !a && !b;
+  }
+  return a.x1 === b.x1 && a.y1 === b.y1 && a.x2 === b.x2 && a.y2 === b.y2;
+}
+
 export interface ICardRect {
   left: number;
   top: number;

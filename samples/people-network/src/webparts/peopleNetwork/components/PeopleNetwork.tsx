@@ -22,6 +22,8 @@ import {
   isMapBackgroundRelease,
   isMapBackgroundTarget,
   layoutPinnedCard,
+  sameLeaderLine,
+  sameMapFrame,
   shouldClosePinnedCard,
   type ICardRect,
   type ILeaderLine,
@@ -138,20 +140,19 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
   const fadeTimer = React.useRef<ReturnType<typeof window.setTimeout> | undefined>(undefined);
   const cardSlotRef = React.useRef<HTMLDivElement | null>(null);
   const cardRectRef = React.useRef<ICardRect | undefined>(undefined);
+  const leaderRef = React.useRef<ILeaderLine | undefined>(undefined);
+  // True while React itself is calling map.update from an effect. A synchronous
+  // flush is only for d3 gestures (drag, zoom, idle spin), never from inside React's commit.
+  const insideReactRef = React.useRef(false);
   const applyLeader = (next: ILeaderLine | undefined): void => {
-    setLeader((current) => {
-      if (!next) {
-        return undefined;
-      }
-      if (current
-        && current.x1 === next.x1
-        && current.y1 === next.y1
-        && current.x2 === next.x2
-        && current.y2 === next.y2) {
-        return current;
-      }
-      return next;
-    });
+    if (sameLeaderLine(leaderRef.current, next)) {
+      return;
+    }
+    leaderRef.current = next;
+    setLeader(next);
+  };
+  const setFrameIfChanged = (frame: IMapFrame): void => {
+    setMapFrame((current) => current && sameMapFrame(current, frame) ? current : frame);
   };
   const onTransformRef = React.useRef<(frame: IMapFrame) => void>(() => undefined);
 
@@ -165,6 +166,7 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
       pendingFocusId.current = current.id;
       setLeaving(false);
       setHover(undefined);
+      leaderRef.current = undefined;
       setLeader(undefined);
     };
     const reduceMotion = typeof window !== "undefined"
@@ -188,7 +190,7 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
   const syncPinnedCardToFrame = (frame: IMapFrame): void => {
     const current = hoverRef.current;
     if (!current || !current.pinned || leavingRef.current) {
-      setMapFrame(frame);
+      setFrameIfChanged(frame);
       if (!current || !current.pinned) {
         applyLeader(undefined);
         cardRectRef.current = undefined;
@@ -200,7 +202,7 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
       findAnchorForPerson(frame.anchors, current.id),
       frame
     );
-    setMapFrame(frame);
+    setFrameIfChanged(frame);
     if (laidOut.close) {
       closeCard({ fade: true });
       return;
@@ -208,6 +210,13 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
     applyLeader(laidOut.leader);
   };
   onTransformRef.current = (frame: IMapFrame): void => {
+    if (insideReactRef.current) {
+      // map.update was called from a React effect. flushSync is not allowed here
+      // and, together with a new frame object on every update, it re-rendered
+      // forever until React threw "Maximum update depth exceeded".
+      syncPinnedCardToFrame(frame);
+      return;
+    }
     // d3 has already moved the pins in this frame. Flush the card line now
     // so it is not painted one React commit later from a stale card rect.
     flushSync(() => {
@@ -320,18 +329,26 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
     };
   }, [props.peopleCount, usingSample]);
 
-  const when = new Date(now + offsetHours * 3600000);
+  const when = React.useMemo(() => new Date(now + offsetHours * 3600000), [now, offsetHours]);
   const colleaguesAll = network ? network.colleagues : [];
   const appliedQuery = skillsReady ? skillQuery : "";
   const filterActive = normalizeSkillQuery(appliedQuery).length > 0;
-  const colleagues = filterColleaguesBySkill(colleaguesAll, skills, appliedQuery);
-  const placed = colleagues.filter((person) => person.location.status === "placed");
+  const colleagues = React.useMemo(
+    () => filterColleaguesBySkill(colleaguesAll, skills, appliedQuery),
+    [colleaguesAll, skills, appliedQuery]
+  );
+  const placed = React.useMemo(
+    () => colleagues.filter((person) => person.location.status === "placed"),
+    [colleagues]
+  );
   const unknown = locationUnknown(colleagues);
   const youCandidate = network && network.you && network.you.location.status === "placed" ? network.you : undefined;
   const you = youCandidate && personMatchesSkillFilter(skills[youCandidate.id], appliedQuery) ? youCandidate : undefined;
 
+  // These must be stable between renders. A new array or Date every render re-runs the
+  // map effect, and every map.update reports a frame back into React state.
   const drawPeople = React.useMemo(() => placed.map((person) => toMarker(person, photos)), [placed, photos]);
-  const drawYou = you ? toMarker(you, photos) : undefined;
+  const drawYou = React.useMemo(() => you ? toMarker(you, photos) : undefined, [you, photos]);
   const focus = React.useMemo(() => demoFocus(network, demo, theme), [network, demo, theme]);
 
   React.useEffect(() => {
@@ -360,15 +377,20 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
       onTransform: (frame) => onTransformRef.current(frame)
     });
     mapRef.current = map;
-    map.update({
-      theme,
-      people: drawPeople,
-      you: drawYou,
-      arcs,
-      terminator,
-      when,
-      focus
-    });
+    insideReactRef.current = true;
+    try {
+      map.update({
+        theme,
+        people: drawPeople,
+        you: drawYou,
+        arcs,
+        terminator,
+        when,
+        focus
+      });
+    } finally {
+      insideReactRef.current = false;
+    }
     setReady(true);
     return () => {
       map.destroy();
@@ -381,15 +403,20 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
     if (!map || !network || view !== "map") {
       return;
     }
-    map.update({
-      theme,
-      people: drawPeople,
-      you: drawYou,
-      arcs,
-      terminator,
-      when,
-      focus
-    });
+    insideReactRef.current = true;
+    try {
+      map.update({
+        theme,
+        people: drawPeople,
+        you: drawYou,
+        arcs,
+        terminator,
+        when,
+        focus
+      });
+    } finally {
+      insideReactRef.current = false;
+    }
   }, [theme, drawPeople, drawYou, arcs, terminator, when, focus, network, view]);
 
   React.useEffect(() => {
