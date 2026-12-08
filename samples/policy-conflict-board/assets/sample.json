@@ -54,7 +54,7 @@
       {
         "name": "Policy Conflict Finder SharePoint skill",
         "description": "The SharePoint skill that reads policy documents, finds contradictions, and saves the report this board reads.",
-        "url": "https://github.com/pnp/sharepoint-skills/tree/main/Skills/policy-conflict-finder"
+        "url": "https://github.com/Yadui/sharepoint-skills/tree/add-policy-conflict-finder/Skills/policy-conflict-finder"
       },
       {
         "name": "Overview of SharePoint Copilot Apps",

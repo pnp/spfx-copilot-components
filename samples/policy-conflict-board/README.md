@@ -4,7 +4,10 @@
 
 Policy Conflict Board is an SPFx 1.24 Copilot UX component for reviewing contradictions between policies, SOPs, and handbooks. Inside Copilot chat, it shows each conflict side by side, for example a Travel Policy that says expense claims are due in 15 days while the Finance SOP still says 30. Document owners record which statement is correct, and each decision becomes a fix task in a SharePoint list.
 
-It is the interactive companion to the [Policy Conflict Finder](https://github.com/pnp/sharepoint-skills/tree/main/Skills/policy-conflict-finder) SharePoint skill. The skill reads the documents and finds the conflicts, and this board is where owners resolve them.
+It is the interactive companion to the [Policy Conflict Finder](https://github.com/Yadui/sharepoint-skills/tree/add-policy-conflict-finder/Skills/policy-conflict-finder) SharePoint skill. The skill reads the documents and finds the conflicts, and this board is where owners resolve them.
+
+> [!NOTE]
+> The skill is under review in [pnp/sharepoint-skills#105](https://github.com/pnp/sharepoint-skills/pull/105). Until it is merged, install it from the linked branch: download the `Skills/policy-conflict-finder` folder and upload it as a skill in SharePoint. The link will move to the main repository once the pull request is merged.
 
 ### Inline
 
