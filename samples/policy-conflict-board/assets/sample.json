@@ -1,0 +1,66 @@
+[
+  {
+    "name": "pnp-spfx-copilot-components-policy-conflict-board",
+    "source": "pnp",
+    "title": "Policy Conflict Board",
+    "shortDescription": "Review contradictions between policies, SOPs, and handbooks side by side in Copilot, record which document is correct, and create fix tasks for document owners.",
+    "url": "https://github.com/pnp/spfx-copilot-components/tree/main/samples/policy-conflict-board",
+    "downloadUrl": "https://pnp.github.io/download-partial/?url=https://github.com/pnp/spfx-copilot-components/tree/main/samples/policy-conflict-board",
+    "longDescription": [
+      "Policy Conflict Board is the interactive companion to the Policy Conflict Finder SharePoint skill. It shows each contradiction between policy documents in Copilot chat with both statements quoted side by side, the newer document, severity, and the practical effect. Owners record which statement is correct, and each decision becomes a fix task in a SharePoint list. The component opens with sample data and loads live reports from SharePoint on request. It never changes the policy documents."
+    ],
+    "creationDateTime": "2026-12-01",
+    "updateDateTime": "2026-12-01",
+    "products": [
+      "SharePoint",
+      "Microsoft Copilot"
+    ],
+    "metadata": [
+      {
+        "key": "SAMPLE-TYPE",
+        "value": "SPFx-CopilotComponent"
+      },
+      {
+        "key": "CLIENT-SIDE-DEV",
+        "value": "React"
+      },
+      {
+        "key": "SPFX-VERSION",
+        "value": "1.24.1"
+      }
+    ],
+    "thumbnails": [
+      {
+        "type": "image",
+        "order": 100,
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/policy-conflict-board/assets/preview.png",
+        "alt": "Inline Policy Conflict Board card with severity counts and the top unresolved conflict quoted side by side"
+      },
+      {
+        "type": "image",
+        "order": 101,
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/policy-conflict-board/assets/screenshot-fullscreen.png",
+        "alt": "Full-screen Policy Conflict Board with the conflict list, both statements, and decision buttons"
+      }
+    ],
+    "authors": [
+      {
+        "gitHubAccount": "Yadui",
+        "pictureUrl": "https://github.com/Yadui.png",
+        "name": "Abhinav Yadav"
+      }
+    ],
+    "references": [
+      {
+        "name": "Policy Conflict Finder SharePoint skill",
+        "description": "The SharePoint skill that reads policy documents, finds contradictions, and saves the report this board reads.",
+        "url": "https://github.com/Yadui/sharepoint-skills/tree/add-policy-conflict-finder/Skills/policy-conflict-finder"
+      },
+      {
+        "name": "Overview of SharePoint Copilot Apps",
+        "description": "Build and deploy interactive SharePoint Copilot Apps with SPFx Copilot components and declarative agents.",
+        "url": "https://learn.microsoft.com/sharepoint/dev/spfx/copilot/overview-copilot-apps"
+      }
+    ]
+  }
+]

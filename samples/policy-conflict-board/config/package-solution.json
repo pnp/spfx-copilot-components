@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "policy-conflict-board-client-side-solution",
+    "id": "704679a1-0386-474e-8e34-3cec364fdac4",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.24.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Review and resolve contradictions between policy documents in Microsoft Copilot."
+      },
+      "longDescription": {
+        "default": "A SharePoint Copilot App that shows conflicts between policies, SOPs, and handbooks side by side, lets owners decide which document is correct, and creates fix tasks in a SharePoint list."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "policy-conflict-board Feature",
+        "description": "The feature that activates elements of the policy-conflict-board solution.",
+        "id": "3ffffeeb-5bcf-4828-b1de-5821970afe89",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/policy-conflict-board.sppkg"
+  }
+}
