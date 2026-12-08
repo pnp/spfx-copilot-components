@@ -135,3 +135,57 @@ export function buildClusters(people: IClusterInput[], zoom: number): ICluster[]
     };
   });
 }
+
+/**
+ * Minimum distance, in screen pixels, between the centers of two drawn markers
+ * that belong to the same place. A person avatar is 18 px in radius and the You
+ * ring is 20 px, so 46 px leaves a small gap between them.
+ */
+export const SAME_PLACE_GAP = 46;
+
+export interface IMarkerSpot {
+  x: number;
+  y: number;
+  /** People this marker stands for. */
+  count: number;
+  /** True for the signed-in user's marker. It is placed first (on the left). */
+  you?: boolean;
+}
+
+export interface ISpotOffset {
+  x: number;
+  y: number;
+}
+
+/**
+ * Screen offsets for markers drawn at the same place (the user and colleagues in
+ * one city, or several colleagues). One marker stays on the city point. Two
+ * markers sit side by side. Three or more go on a ring around the city point,
+ * sized so neighbors are SAME_PLACE_GAP apart. The You marker comes first.
+ * Offsets are in screen pixels, so they hold at every zoom in both themes.
+ */
+export function spreadSamePlace(spots: IMarkerSpot[]): ISpotOffset[] {
+  const order = spots
+    .map((spot, index) => ({ spot, index }))
+    .sort((a, b) => {
+      const youA = a.spot.you ? 0 : 1;
+      const youB = b.spot.you ? 0 : 1;
+      return youA - youB || a.index - b.index;
+    });
+  const offsets: ISpotOffset[] = spots.map(() => ({ x: 0, y: 0 }));
+  const n = order.length;
+  if (n <= 1) {
+    return offsets;
+  }
+  if (n === 2) {
+    offsets[order[0].index] = { x: -SAME_PLACE_GAP / 2, y: 0 };
+    offsets[order[1].index] = { x: SAME_PLACE_GAP / 2, y: 0 };
+    return offsets;
+  }
+  const radius = Math.max(30, SAME_PLACE_GAP / (2 * Math.sin(Math.PI / n)));
+  order.forEach((item, position) => {
+    const angle = (position / n) * Math.PI * 2 - Math.PI / 2;
+    offsets[item.index] = { x: Math.cos(angle) * radius, y: Math.sin(angle) * radius };
+  });
+  return offsets;
+}

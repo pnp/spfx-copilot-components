@@ -36,13 +36,14 @@ The map is visual only. It writes nothing. Colleague names, skills, websites, an
 
 | Version | Date             | Comments        |
 | ------- | ---------------- | --------------- |
+| 1.0.0.9 | December 8, 2026 | Spreads markers that share a place so each stays visible and clickable, and the You marker opens your own card |
 | 1.0.0.8 | December 8, 2026 | Fixes the web part and Copilot component disappearing after the first load, by stopping the map from re-rendering itself in a loop |
 | 1.0.0.7 | December 5, 2026 | Close button on the compact card, and the leader line stays in sync with the pin while the map moves |
 | 1.0.0.6 | December 5, 2026 | Pinned card Close button, map click to close, leader line to the pin, and auto-close when the pin leaves the map or goes behind the globe |
 | 1.0.0.5 | December 5, 2026 | Card wheel scroll, header layout, and Expand to full screen in Copilot |
 | 1.0     | December 5, 2026 | Initial release |
 
-The packaged solution version in `config/package-solution.json` is `1.0.0.8`.
+The packaged solution version in `config/package-solution.json` is `1.0.0.9`.
 
 ## Prerequisites
 
@@ -124,7 +125,7 @@ They do not call a tenant.
 
 ## Screenshots
 
-These screenshots use a local fictional fixture. They are not from a customer tenant. Screenshots of the web part on a real SharePoint site page, and of the property pane, still need to be captured after the 1.0.0.8 package is uploaded to an app catalog.
+These screenshots use a local fictional fixture. They are not from a customer tenant. Screenshots of the web part on a real SharePoint site page, and of the property pane, still need to be captured after the 1.0.0.9 package is uploaded to an app catalog.
 
 The compact hover card, with job title, department, three skill chips, and a **Show all** button.
 

@@ -18,7 +18,7 @@ import type { GeometryCollection, Topology } from "topojson-specification";
 import countries110Json from "../geo/countries-110m.json";
 import countries50Json from "../geo/countries-50m.json";
 import land110Json from "../geo/land-110m.json";
-import { buildClusters, clusterLevel, type ICluster } from "../logic/clustering";
+import { buildClusters, clusterLevel, spreadSamePlace, type ICluster } from "../logic/clustering";
 import { type IMapAnchor, type IMapFrame } from "../logic/pinnedCard";
 import { type ThemeName } from "../model";
 
@@ -422,13 +422,211 @@ export function createMap(svgNode: SVGSVGElement, hooks: IMapHooks): IMapControl
     const byId: { [id: string]: IMapPerson } = {};
     placed.forEach((person) => { byId[person.id] = person; });
     const anchors: IMapAnchor[] = [];
+    const inv = isGlobe() ? 1 : 1 / t.k;
+    const localFromScreen = (screen: { x: number; y: number }): { x: number; y: number } => {
+      if (isGlobe()) {
+        return screen;
+      }
+      return { x: t.invertX(screen.x), y: t.invertY(screen.y) };
+    };
+    const pointFor = (event: MouseEvent): { x: number; y: number } => {
+      const host = svgNode.getBoundingClientRect();
+      return { x: event.clientX - host.left, y: event.clientY - host.top };
+    };
+
+    // Every drawn marker, with its unshifted screen position and the place it belongs to.
+    // Markers of one place (a city) that would overlap are spread apart in screen pixels.
+    interface IMarkerEntry {
+      cluster?: ICluster;
+      person?: IMapPerson;
+      you: boolean;
+      place: string;
+      region: string;
+      screen: { x: number; y: number };
+      offset: { x: number; y: number };
+      group: number;
+    }
+    const entries: IMarkerEntry[] = [];
     clusters.forEach((cluster) => {
       const pt = proj([cluster.lon, cluster.lat]);
       if (!pt) {
         return;
       }
-      const inv = isGlobe() ? 1 : 1 / t.k;
-      const screen = markerScreenPoint(pt, cluster.offsetX, cluster.offsetY, t);
+      const person = cluster.level === "person" && cluster.personId ? byId[cluster.personId] : undefined;
+      const place = cluster.level === "region"
+        ? `region:${cluster.name}`
+        : `city:${cluster.clusterKey || cluster.name}`;
+      entries.push({
+        cluster,
+        person,
+        you: false,
+        place,
+        region: cluster.region || cluster.name,
+        screen: markerScreenPoint(pt, 0, 0, t),
+        offset: { x: 0, y: 0 },
+        group: -1
+      });
+    });
+    const youMarker = state.you;
+    if (youMarker && visible(proj, youMarker.lon, youMarker.lat)) {
+      const youPt = proj([youMarker.lon, youMarker.lat]);
+      if (youPt) {
+        entries.push({
+          you: true,
+          place: `city:${youMarker.clusterKey || youMarker.city}`,
+          region: youMarker.region,
+          screen: markerScreenPoint(youPt, 0, 0, t),
+          offset: { x: 0, y: 0 },
+          group: -1
+        });
+      }
+    }
+
+    // Union markers that share a place, or the You marker with a region cluster that holds its region.
+    const parent = entries.map((_entry, index) => index);
+    const find = (index: number): number => {
+      let root = index;
+      while (parent[root] !== root) {
+        root = parent[root];
+      }
+      return root;
+    };
+    const join = (a: number, b: number): void => {
+      const ra = find(a);
+      const rb = find(b);
+      if (ra !== rb) {
+        parent[rb] = ra;
+      }
+    };
+    const distance = (a: IMarkerEntry, b: IMarkerEntry): number =>
+      Math.hypot(a.screen.x - b.screen.x, a.screen.y - b.screen.y);
+    for (let i = 0; i < entries.length; i += 1) {
+      for (let j = i + 1; j < entries.length; j += 1) {
+        const a = entries[i];
+        const b = entries[j];
+        if (a.place === b.place) {
+          join(i, j);
+          continue;
+        }
+        if ((a.you || b.you) && distance(a, b) < 40) {
+          const youEntry = a.you ? a : b;
+          const other = a.you ? b : a;
+          if (other.cluster && other.cluster.level === "region" && other.region === youEntry.region) {
+            join(i, j);
+          }
+        }
+      }
+    }
+    const groups: { [root: string]: number[] } = {};
+    entries.forEach((_entry, index) => {
+      const root = String(find(index));
+      if (!groups[root]) {
+        groups[root] = [];
+      }
+      groups[root].push(index);
+    });
+    Object.keys(groups).forEach((root) => {
+      const members = groups[root];
+      const offsets = spreadSamePlace(members.map((index) => {
+        const entry = entries[index];
+        return {
+          x: entry.screen.x,
+          y: entry.screen.y,
+          count: entry.cluster ? entry.cluster.people.length : 1,
+          you: entry.you
+        };
+      }));
+      members.forEach((index, position) => {
+        entries[index].offset = offsets[position];
+        entries[index].group = Number(root);
+      });
+    });
+
+    // Screen-space boxes of markers and labels already drawn, so labels can avoid each other and the markers.
+    interface IBox { left: number; right: number; top: number; bottom: number }
+    const taken: IBox[] = [];
+    const overlaps = (box: IBox): boolean => taken.filter((other) =>
+      box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top
+    ).length > 0;
+    const textWidth = (text: string, fontSize: number): number => text.length * fontSize * 0.58 + 6;
+    entries.forEach((entry) => {
+      const radius = entry.you ? 20 : 22;
+      const cx = entry.screen.x + entry.offset.x;
+      const cy = entry.screen.y + entry.offset.y;
+      taken.push({ left: cx - radius, right: cx + radius, top: cy - radius, bottom: cy + radius });
+    });
+    /** Adds a label above or below a marker, choosing the side that hits nothing already drawn. Returns its y offset. */
+    const addLabel = (
+      g: Selection<SVGGElement, unknown, BaseType, unknown>,
+      text: string,
+      className: string,
+      fontSize: number,
+      preferAbove: boolean,
+      markerRadius: number,
+      center: { x: number; y: number }
+    ): number => {
+      const width = textWidth(text, fontSize);
+      const gap = markerRadius + 14;
+      const candidates = preferAbove ? [-gap, gap, -gap - 16, gap + 16] : [gap, -gap, gap + 16, -gap - 16];
+      let chosen = candidates[0];
+      let chosenBox: IBox | undefined;
+      for (let index = 0; index < candidates.length; index += 1) {
+        const y = candidates[index];
+        const baseline = center.y + y;
+        const box = { left: center.x - width / 2, right: center.x + width / 2, top: baseline - fontSize, bottom: baseline + 4 };
+        if (!overlaps(box)) {
+          chosen = y;
+          chosenBox = box;
+          break;
+        }
+      }
+      if (!chosenBox) {
+        const baseline = center.y + chosen;
+        chosenBox = { left: center.x - width / 2, right: center.x + width / 2, top: baseline - fontSize, bottom: baseline + 4 };
+      }
+      taken.push(chosenBox);
+      g.append("text").attr("class", className).attr("y", chosen).attr("text-anchor", "middle").text(text);
+      return chosen;
+    };
+
+    entries.forEach((entry) => {
+      const screen = { x: entry.screen.x + entry.offset.x, y: entry.screen.y + entry.offset.y };
+      const local = localFromScreen(screen);
+      if (entry.you && youMarker) {
+        anchors.push({ id: youMarker.id, x: screen.x, y: screen.y, kind: "person" });
+        const y = markers.append("g").attr("class", "you")
+          .attr("transform", `translate(${local.x},${local.y}) scale(${inv})`)
+          .attr("tabindex", 0)
+          .attr("role", "button")
+          .attr("focusable", "true")
+          .attr("aria-label", `You, ${youMarker.city || "your location"}. Activate to open your card.`)
+          .attr("data-pn-pin", youMarker.id);
+        y.append("circle").attr("class", "you-ring").attr("r", 20).attr("stroke-width", 2);
+        drawAvatar(y, youMarker, 14, 16);
+        if (k >= 2) {
+          addLabel(y, `You, ${youMarker.city}`, "city-label", 11, true, 20, screen);
+        }
+        y.on("mouseenter", (event: MouseEvent) => hooks.onHover(youMarker.id, pointFor(event)));
+        y.on("mouseleave", () => hooks.onHover(undefined));
+        y.on("click", (event: MouseEvent) => {
+          event.stopPropagation();
+          event.preventDefault();
+          hooks.onPerson(youMarker.id, pointFor(event));
+        });
+        y.on("keydown", (event: KeyboardEvent) => {
+          if (event.key !== "Enter" && event.key !== " ") {
+            return;
+          }
+          event.preventDefault();
+          const host = svgNode.getBoundingClientRect();
+          hooks.onPerson(youMarker.id, { x: host.width * 0.45, y: host.height * 0.35 });
+        });
+        return;
+      }
+      const cluster = entry.cluster;
+      if (!cluster) {
+        return;
+      }
       const kind = cluster.level === "person" ? "person" : "cluster";
       const memberIds = cluster.level === "person" && cluster.personId
         ? [cluster.personId]
@@ -437,7 +635,7 @@ export function createMap(svgNode: SVGSVGElement, hooks: IMapHooks): IMapControl
         anchors.push({ id, x: screen.x, y: screen.y, kind });
       });
       const g = markers.append("g").attr("class", "cluster")
-        .attr("transform", `translate(${pt[0] + cluster.offsetX * inv},${pt[1] + cluster.offsetY * inv}) scale(${inv})`)
+        .attr("transform", `translate(${local.x},${local.y}) scale(${inv})`)
         .attr("tabindex", 0)
         .attr("role", "button")
         .attr("focusable", "true");
@@ -446,7 +644,7 @@ export function createMap(svgNode: SVGSVGElement, hooks: IMapHooks): IMapControl
       } else if (memberIds.length) {
         g.attr("data-pn-pins", memberIds.join(" "));
       }
-      const person = cluster.personId ? byId[cluster.personId] : undefined;
+      const person = entry.person;
       g.attr("aria-label", markerLabel(cluster, person));
       if (cluster.level === "person" && person) {
         drawAvatar(g, person, 16, 18);
@@ -454,12 +652,8 @@ export function createMap(svgNode: SVGSVGElement, hooks: IMapHooks): IMapControl
         drawStack(g, cluster, placed);
       }
       if (cluster.level === "city") {
-        g.append("text").attr("class", "city-label").attr("y", 36).attr("text-anchor", "middle").text(cluster.name);
+        addLabel(g, cluster.name, "city-label", 11, false, 22, screen);
       }
-      const pointFor = (event: MouseEvent): { x: number; y: number } => {
-        const host = svgNode.getBoundingClientRect();
-        return { x: event.clientX - host.left, y: event.clientY - host.top };
-      };
       g.on("mouseenter", (event: MouseEvent) => {
         if (person) {
           hooks.onHover(person.id, pointFor(event));
@@ -481,27 +675,8 @@ export function createMap(svgNode: SVGSVGElement, hooks: IMapHooks): IMapControl
       });
     });
 
-    if (state.you && visible(proj, state.you.lon, state.you.lat)) {
-      const youPt = proj([state.you.lon, state.you.lat]);
-      if (youPt) {
-        const inv = isGlobe() ? 1 : 1 / t.k;
-        const y = markers.append("g").attr("class", "you")
-          .attr("transform", `translate(${youPt[0]},${youPt[1]}) scale(${inv})`)
-          .attr("tabindex", 0)
-          .attr("role", "button")
-          .attr("aria-label", "You, your location")
-          .attr("data-pn-pin", state.you.id);
-        y.append("circle").attr("class", "you-ring").attr("r", 20).attr("stroke-width", 2);
-        drawAvatar(y, state.you, 14, 16);
-        if (k >= 2) {
-          y.append("text").attr("class", "city-label").attr("y", 32).attr("text-anchor", "middle").text(`You, ${state.you.city}`);
-        }
-      }
-    }
-
     if (level === "person") {
       const labeled: { [city: string]: boolean } = {};
-      const inv = isGlobe() ? 1 : 1 / t.k;
       placed.forEach((person) => {
         if (labeled[person.clusterKey] || !visible(proj, person.lon, person.lat)) {
           return;
@@ -511,10 +686,34 @@ export function createMap(svgNode: SVGSVGElement, hooks: IMapHooks): IMapControl
         if (!pt) {
           return;
         }
-        markers.append("text").attr("class", "city-label metro-name")
-          .attr("transform", `translate(${pt[0]},${pt[1] + 48 * inv}) scale(${inv})`)
+        // Sit the city name under the lowest marker of that place, so it clears spread markers.
+        const base = markerScreenPoint(pt, 0, 0, t);
+        let lowest = 0;
+        entries.forEach((entry) => {
+          if (entry.place === `city:${person.clusterKey}`) {
+            lowest = Math.max(lowest, entry.offset.y);
+          }
+        });
+        const label = markers.append("text").attr("class", "city-label metro-name")
           .attr("text-anchor", "middle")
           .text(person.city);
+        const width = textWidth(person.city, 13);
+        let y = lowest + 48;
+        for (let tries = 0; tries < 4; tries += 1) {
+          const box = {
+            left: base.x - width / 2,
+            right: base.x + width / 2,
+            top: base.y + y - 13,
+            bottom: base.y + y + 4
+          };
+          if (!overlaps(box)) {
+            break;
+          }
+          y += 16;
+        }
+        taken.push({ left: base.x - width / 2, right: base.x + width / 2, top: base.y + y - 13, bottom: base.y + y + 4 });
+        const local = localFromScreen({ x: base.x, y: base.y + y });
+        label.attr("transform", `translate(${local.x},${local.y}) scale(${inv})`);
       });
     }
     reportTransform(w, h, anchors);
