@@ -39,8 +39,7 @@ import type {
   TSeverity
 } from '../models/IPolicyConflict';
 import type { IPolicyConflictBoardProps } from './IPolicyConflictBoardProps';
-
-const SEVERITY_ORDER: Record<TSeverity, number> = { High: 0, Medium: 1, Low: 2 };
+import { filterConflicts, latestActionFor, selectTopConflict, sortConflicts } from './conflictFilters';
 const SEVERITY_COLOR: Record<TSeverity, 'danger' | 'warning' | 'informative'> = {
   High: 'danger',
   Medium: 'warning',
@@ -201,14 +200,6 @@ const severityCounts = (conflicts: IPolicyConflict[]): Record<TSeverity, number>
     return acc;
   }, { High: 0, Medium: 0, Low: 0 });
 
-const latestActionFor = (actions: IConflictAction[], conflictId: string): IConflictAction | undefined =>
-  actions
-    .filter((action) => action.conflictId === conflictId)
-    .sort((x, y) => (y.created || '').localeCompare(x.created || ''))[0];
-
-const containsText = (value: string | undefined, query: string): boolean =>
-  (value || '').toLowerCase().indexOf(query) !== -1;
-
 const formatDate = (value: string | undefined): string => {
   if (!value) {
     return '';
@@ -290,28 +281,11 @@ const PolicyConflictBoard: React.FC<IPolicyConflictBoardProps> = (props) => {
     };
   }, [dataService]);
 
-  const sorted = React.useMemo<IPolicyConflict[]>(() =>
-    [...(report?.conflicts || [])].sort((x, y) =>
-      SEVERITY_ORDER[x.severity] - SEVERITY_ORDER[y.severity] || x.topic.localeCompare(y.topic)),
-  [report]);
+  const sorted = React.useMemo<IPolicyConflict[]>(() => sortConflicts(report?.conflicts || []), [report]);
 
-  const filtered = React.useMemo<IPolicyConflict[]>(() => {
-    const query = search.trim().toLowerCase();
-    return sorted.filter((conflict) => {
-      if (severity && conflict.severity !== severity) {
-        return false;
-      }
-      if (!showResolved && latestActionFor(actions, conflict.id)) {
-        return false;
-      }
-      if (!query) {
-        return true;
-      }
-      return containsText(conflict.topic, query) ||
-        containsText(conflict.a.document, query) || containsText(conflict.b.document, query) ||
-        containsText(conflict.a.quote, query) || containsText(conflict.b.quote, query);
-    });
-  }, [sorted, search, severity, showResolved, actions]);
+  const filtered = React.useMemo<IPolicyConflict[]>(
+    () => filterConflicts(sorted, actions, { severity, query: search, showResolved }),
+    [sorted, search, severity, showResolved, actions]);
 
   const selected = filtered.find((conflict) => conflict.id === selectedId) || filtered[0];
   const unresolved = sorted.filter((conflict) => !latestActionFor(actions, conflict.id));
@@ -404,7 +378,8 @@ const PolicyConflictBoard: React.FC<IPolicyConflictBoardProps> = (props) => {
   );
 
   if (!isFullscreen) {
-    const top = unresolved[0];
+    const top = selectTopConflict(sorted, actions, { severity, query: search });
+    const hasFilter = Boolean(severity || search.trim());
     return wrap(
       <div className={styles.inline}>
         <div className={styles.spread}>
@@ -427,6 +402,7 @@ const PolicyConflictBoard: React.FC<IPolicyConflictBoardProps> = (props) => {
               <div className={styles.stat}><span className={styles.statValue}>{unresolved.length}</span><Text size={200} className={styles.muted}>{strings.UnresolvedLabel}</Text></div>
               <div className={styles.stat}><span className={styles.statValue}>{sorted.length - unresolved.length}</span><Text size={200} className={styles.muted}>{strings.ResolvedLabel}</Text></div>
             </div>
+            {!top && hasFilter && <Text className={styles.muted}>{strings.NoMatchesLabel}</Text>}
             {top && <>
               <div className={styles.row}>
                 <Text weight="semibold">{strings.TopConflictLabel}: {top.topic}</Text>
