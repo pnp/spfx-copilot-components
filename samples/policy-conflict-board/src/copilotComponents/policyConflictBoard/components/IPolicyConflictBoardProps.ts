@@ -46,11 +46,14 @@ export interface IPolicyConflictBoardStrings {
   SampleSavedLabel: string;
   SampleTaskLabel: string;
   FixNeededLabel: string;
+  TopicFilterLabel: string;
+  DocumentFilterLabel: string;
+  ClearFilterLabel: string;
 }
 
 export interface IPolicyConflictBoardProps {
   dataService: IConflictDataService;
-  severity?: 'High' | 'Medium' | 'Low';
+  severity?: string;
   topic?: string;
   document?: string;
   hostContext: ICopilotComponentHostContext;

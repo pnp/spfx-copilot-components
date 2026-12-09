@@ -42,6 +42,7 @@ It is the interactive companion to the [Policy Conflict Finder](https://github.c
 | Version | Date             | Comments        |
 | ------- | ---------------- | --------------- |
 | 1.0     | December 1, 2026 | Initial release |
+| 1.1     | December 9, 2026 | Topic, document, and severity filters now apply together; severity is matched in any casing; reports with incomplete entries or repeated ids are handled safely |
 
 ## Prerequisites
 
@@ -88,8 +89,8 @@ This sample illustrates the following concepts:
 | Parameter | Description |
 | --------- | ----------- |
 | `severity` | `High`, `Medium`, or `Low`. Shows only conflicts of that severity. |
-| `topic` | Text to search for in topics, documents, and quotes, such as `expense`. |
-| `document` | A document name, such as `Employee Handbook`. |
+| `topic` | Text to match in the conflict topic, such as `expense`. |
+| `document` | Text to match in either document name, such as `Employee Handbook`. Combines with `topic` and `severity`; all supplied filters must match. |
 | `useMock` | `false` loads the live report from SharePoint. The default is sample data. |
 | `siteUrl` | The site that holds the report and the actions list. The default is the current site. |
 | `libraryPath` | The site-relative library path that contains `Policy Conflict Reports`. The default is `Shared Documents`. |

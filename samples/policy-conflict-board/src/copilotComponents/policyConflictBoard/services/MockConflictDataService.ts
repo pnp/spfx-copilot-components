@@ -1,6 +1,7 @@
 import { getMockConflictReport } from '../data/mockConflictReport';
 import type { IConflictAction, IConflictReport, IPolicyConflict, TDecision } from '../models/IPolicyConflict';
 import { getOutdatedDocument, type IConflictDataService } from './IConflictDataService';
+import { normalizeReport } from './normalizeReport';
 
 /** In-memory data service. Decisions last until the component is closed. */
 export class MockConflictDataService implements IConflictDataService {
@@ -9,7 +10,7 @@ export class MockConflictDataService implements IConflictDataService {
   private readonly _actions: IConflictAction[] = [];
 
   public async getReport(): Promise<IConflictReport> {
-    return getMockConflictReport();
+    return normalizeReport(getMockConflictReport());
   }
 
   public async getActions(): Promise<IConflictAction[]> {

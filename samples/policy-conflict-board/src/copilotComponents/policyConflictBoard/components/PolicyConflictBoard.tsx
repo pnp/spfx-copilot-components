@@ -25,6 +25,7 @@ import {
   ArrowExpand20Regular,
   CheckmarkCircle16Filled,
   ChatSparkle20Regular,
+  Dismiss12Regular,
   DocumentText20Regular,
   Open16Regular,
   Search20Regular
@@ -39,7 +40,7 @@ import type {
   TSeverity
 } from '../models/IPolicyConflict';
 import type { IPolicyConflictBoardProps } from './IPolicyConflictBoardProps';
-import { filterConflicts, latestActionFor, selectTopConflict, sortConflicts } from './conflictFilters';
+import { filterConflicts, hasActiveFilter, latestActionFor, normalizeSeverity, selectTopConflict, sortConflicts, type IConflictFilter } from './conflictFilters';
 const SEVERITY_COLOR: Record<TSeverity, 'danger' | 'warning' | 'informative'> = {
   High: 'danger',
   Medium: 'warning',
@@ -245,8 +246,16 @@ const PolicyConflictBoard: React.FC<IPolicyConflictBoardProps> = (props) => {
   const [error, setError] = React.useState<string | undefined>();
   const [loading, setLoading] = React.useState<boolean>(true);
 
-  const [search, setSearch] = React.useState<string>(props.topic || props.document || '');
-  const [severity, setSeverity] = React.useState<TSeverity | undefined>(props.severity);
+  // Copilot's topic and document are kept apart from the free-text search box so both apply.
+  const [search, setSearch] = React.useState<string>('');
+  const [topic, setTopic] = React.useState<string>(props.topic || '');
+  const [documentName, setDocumentName] = React.useState<string>(props.document || '');
+  const [severity, setSeverity] = React.useState<TSeverity | undefined>(normalizeSeverity(props.severity));
+
+  // The host can render again with new tool properties; follow them.
+  React.useEffect(() => { setTopic(props.topic || ''); }, [props.topic]);
+  React.useEffect(() => { setDocumentName(props.document || ''); }, [props.document]);
+  React.useEffect(() => { setSeverity(normalizeSeverity(props.severity)); }, [props.severity]);
   const [showResolved, setShowResolved] = React.useState<boolean>(true);
   const [selectedId, setSelectedId] = React.useState<string | undefined>();
   const [note, setNote] = React.useState<string>('');
@@ -284,8 +293,8 @@ const PolicyConflictBoard: React.FC<IPolicyConflictBoardProps> = (props) => {
   const sorted = React.useMemo<IPolicyConflict[]>(() => sortConflicts(report?.conflicts || []), [report]);
 
   const filtered = React.useMemo<IPolicyConflict[]>(
-    () => filterConflicts(sorted, actions, { severity, query: search, showResolved }),
-    [sorted, search, severity, showResolved, actions]);
+    () => filterConflicts(sorted, actions, { severity, topic, document: documentName, query: search, showResolved }),
+    [sorted, search, topic, documentName, severity, showResolved, actions]);
 
   const selected = filtered.find((conflict) => conflict.id === selectedId) || filtered[0];
   const unresolved = sorted.filter((conflict) => !latestActionFor(actions, conflict.id));
@@ -378,8 +387,9 @@ const PolicyConflictBoard: React.FC<IPolicyConflictBoardProps> = (props) => {
   );
 
   if (!isFullscreen) {
-    const top = selectTopConflict(sorted, actions, { severity, query: search });
-    const hasFilter = Boolean(severity || search.trim());
+    const requested: IConflictFilter = { severity, topic, document: documentName };
+    const top = selectTopConflict(sorted, actions, requested);
+    const hasFilter = hasActiveFilter(requested);
     return wrap(
       <div className={styles.inline}>
         <div className={styles.spread}>
@@ -456,6 +466,20 @@ const PolicyConflictBoard: React.FC<IPolicyConflictBoardProps> = (props) => {
           value={search}
           onChange={(_, data) => setSearch(data.value)}
         />
+        {(topic || documentName) && (
+          <div className={styles.row}>
+            {topic && (
+              <Button size="small" appearance="outline" icon={<Dismiss12Regular />} iconPosition="after" aria-label={`${strings.ClearFilterLabel}: ${strings.TopicFilterLabel} ${topic}`} onClick={() => setTopic('')}>
+                {strings.TopicFilterLabel}: {topic}
+              </Button>
+            )}
+            {documentName && (
+              <Button size="small" appearance="outline" icon={<Dismiss12Regular />} iconPosition="after" aria-label={`${strings.ClearFilterLabel}: ${strings.DocumentFilterLabel} ${documentName}`} onClick={() => setDocumentName('')}>
+                {strings.DocumentFilterLabel}: {documentName}
+              </Button>
+            )}
+          </div>
+        )}
         <div className={styles.row}>
           <ToggleButton size="small" checked={!severity} onClick={() => setSeverity(undefined)}>{strings.AllSeveritiesLabel}</ToggleButton>
           {(['High', 'Medium', 'Low'] as TSeverity[]).map((level) => (

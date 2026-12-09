@@ -40,6 +40,9 @@ define([], function() {
     "SampleReadOnlyNotice": "Documents are never changed here. With sample data, decisions are not saved and last only until the board is closed.",
     "SampleSavedLabel": "Decision recorded for this session only",
     "SampleTaskLabel": "With live data, this would create a fix task for",
-    "FixNeededLabel": "Fix needed in"
+    "FixNeededLabel": "Fix needed in",
+    "TopicFilterLabel": "Topic",
+    "DocumentFilterLabel": "Document",
+    "ClearFilterLabel": "Remove filter"
   }
 });

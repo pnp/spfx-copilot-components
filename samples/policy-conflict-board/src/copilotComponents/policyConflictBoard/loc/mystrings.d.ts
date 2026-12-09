@@ -40,6 +40,9 @@ declare interface IPolicyConflictBoardCopilotComponentStrings {
   SampleSavedLabel: string;
   SampleTaskLabel: string;
   FixNeededLabel: string;
+  TopicFilterLabel: string;
+  DocumentFilterLabel: string;
+  ClearFilterLabel: string;
 }
 
 declare module 'PolicyConflictBoardCopilotComponentStrings' {
