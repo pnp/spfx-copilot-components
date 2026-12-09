@@ -1,6 +1,7 @@
 import { SPHttpClient, type SPHttpClientResponse } from '@microsoft/sp-http';
 import type { IConflictAction, IConflictReport, IPolicyConflict, TDecision } from '../models/IPolicyConflict';
 import { getOutdatedDocument, type IConflictDataService } from './IConflictDataService';
+import { normalizeReport } from './normalizeReport';
 
 export const ACTIONS_LIST_TITLE = 'Policy Conflict Actions';
 const REPORT_FOLDER_NAME = 'Policy Conflict Reports';
@@ -62,7 +63,7 @@ export class SharePointConflictDataService implements IConflictDataService {
     if (!Array.isArray(report.conflicts)) {
       throw new Error(`${path} is not a Policy Conflict Finder JSON report.`);
     }
-    return report;
+    return normalizeReport(report);
   }
 
   public async getActions(): Promise<IConflictAction[]> {

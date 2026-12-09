@@ -4,10 +4,7 @@
 
 Policy Conflict Board is an SPFx 1.24 Copilot UX component for reviewing contradictions between policies, SOPs, and handbooks. Inside Copilot chat, it shows each conflict side by side, for example a Travel Policy that says expense claims are due in 15 days while the Finance SOP still says 30. Document owners record which statement is correct, and each decision becomes a fix task in a SharePoint list.
 
-It is the interactive companion to the [Policy Conflict Finder](https://github.com/Yadui/sharepoint-skills/tree/add-policy-conflict-finder/Skills/policy-conflict-finder) SharePoint skill. The skill reads the documents and finds the conflicts, and this board is where owners resolve them.
-
-> [!NOTE]
-> The skill is under review in [pnp/sharepoint-skills#105](https://github.com/pnp/sharepoint-skills/pull/105). Until it is merged, install it from the linked branch: download the `Skills/policy-conflict-finder` folder and upload it as a skill in SharePoint. The link will move to the main repository once the pull request is merged.
+It is the interactive companion to the [Policy Conflict Finder](https://github.com/pnp/sharepoint-skills/tree/main/Skills/policy-conflict-finder) SharePoint skill. The skill reads the documents and finds the conflicts, and this board is where owners resolve them.
 
 ### Inline
 
@@ -42,6 +39,7 @@ It is the interactive companion to the [Policy Conflict Finder](https://github.c
 | Version | Date             | Comments        |
 | ------- | ---------------- | --------------- |
 | 1.0     | December 1, 2026 | Initial release |
+| 1.1     | December 9, 2026 | Topic, document, and severity filters now apply together; severity is matched in any casing; reports with incomplete entries or repeated ids are handled safely |
 
 ## Prerequisites
 
@@ -88,8 +86,8 @@ This sample illustrates the following concepts:
 | Parameter | Description |
 | --------- | ----------- |
 | `severity` | `High`, `Medium`, or `Low`. Shows only conflicts of that severity. |
-| `topic` | Text to search for in topics, documents, and quotes, such as `expense`. |
-| `document` | A document name, such as `Employee Handbook`. |
+| `topic` | Text to match in the conflict topic, such as `expense`. |
+| `document` | Text to match in either document name, such as `Employee Handbook`. Combines with `topic` and `severity`; all supplied filters must match. |
 | `useMock` | `false` loads the live report from SharePoint. The default is sample data. |
 | `siteUrl` | The site that holds the report and the actions list. The default is the current site. |
 | `libraryPath` | The site-relative library path that contains `Policy Conflict Reports`. The default is `Shared Documents`. |
