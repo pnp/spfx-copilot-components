@@ -10,7 +10,7 @@
       "Policy Conflict Board is the interactive companion to the Policy Conflict Finder SharePoint skill. It shows each contradiction between policy documents in Copilot chat with both statements quoted side by side, the newer document, severity, and the practical effect. Owners record which statement is correct, and each decision becomes a fix task in a SharePoint list. The component opens with sample data and loads live reports from SharePoint on request. It never changes the policy documents."
     ],
     "creationDateTime": "2026-12-01",
-    "updateDateTime": "2026-12-01",
+    "updateDateTime": "2026-12-09",
     "products": [
       "SharePoint",
       "Microsoft Copilot"

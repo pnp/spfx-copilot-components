@@ -31,25 +31,36 @@ const slug = (value: string): string =>
  * an id is kept unchanged, so decisions that were already saved still match.
  */
 export const normalizeReport = (report: IConflictReport): IConflictReport => {
-  const seen = new Map<string, number>();
-  const conflicts: IPolicyConflict[] = [];
-  for (const entry of report.conflicts || []) {
-    if (!entry || typeof entry !== 'object') {
-      continue;
+  const entries = (report.conflicts || []).filter((entry) => entry && typeof entry === 'object');
+  // Every id the report already uses is reserved, so a generated suffix never takes another entry's own id.
+  const reserved = new Set<string>(entries.map((entry) => text(entry.id).trim()).filter(Boolean));
+  const used = new Set<string>();
+  const uniqueId = (baseId: string, isOwnId: boolean): string => {
+    if (!used.has(baseId) && (isOwnId || !reserved.has(baseId))) {
+      return baseId;
     }
+    let n = 2;
+    while (used.has(`${baseId}-${n}`) || reserved.has(`${baseId}-${n}`)) {
+      n += 1;
+    }
+    return `${baseId}-${n}`;
+  };
+
+  const conflicts: IPolicyConflict[] = [];
+  for (const entry of entries) {
     const a = statement(entry.a);
     const b = statement(entry.b);
     if (!a || !b) {
       continue;
     }
     const topic = text(entry.topic).trim() || `${a.document} / ${b.document}`;
-    const baseId = text(entry.id).trim() || slug(topic);
-    const count = (seen.get(baseId) || 0) + 1;
-    seen.set(baseId, count);
+    const ownId = text(entry.id).trim();
+    const id = uniqueId(ownId || slug(topic), Boolean(ownId));
+    used.add(id);
     const newer = entry.newer === 'A' || entry.newer === 'B' ? entry.newer : 'Unknown';
     conflicts.push({
       ...entry,
-      id: count === 1 ? baseId : `${baseId}-${count}`,
+      id,
       topic,
       severity: normalizeSeverity(entry.severity) || 'Medium',
       finding: text(entry.finding).toLowerCase().indexOf('possible') === 0 ? 'Possible conflict' : 'Conflict',

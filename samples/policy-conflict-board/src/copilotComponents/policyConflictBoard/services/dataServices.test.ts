@@ -5,6 +5,7 @@ import type { IConflictReport } from '../models/IPolicyConflict';
 import { createConflictDataService } from './createConflictDataService';
 import { MockConflictDataService } from './MockConflictDataService';
 import { normalizeReport } from './normalizeReport';
+import { filterConflicts } from '../components/conflictFilters';
 import { SharePointConflictDataService } from './SharePointConflictDataService';
 
 const conflicts = getMockConflictReport().conflicts;
@@ -38,6 +39,29 @@ describe('normalizeReport', () => {
       { topic: 'No id here', severity: 'Low', a: side('D1'), b: side('D2') }
     ]));
     expect(result.conflicts.map((c) => c.id)).toEqual(['travel', 'travel-2', 'no-id-here']);
+  });
+
+  it('never gives a generated id that another entry already uses', () => {
+    const ids = (input: string[]): string[] =>
+      normalizeReport(report(input.map((id) => ({ id, topic: 'Travel', severity: 'High', a: side('D1'), b: side('D2') })))).conflicts.map((c) => c.id);
+    expect(ids(['travel', 'travel', 'travel-2'])).toEqual(['travel', 'travel-3', 'travel-2']);
+    expect(ids(['travel-2', 'travel', 'travel'])).toEqual(['travel-2', 'travel', 'travel-3']);
+    expect(ids(['travel', 'travel-2', 'travel-3', 'travel', 'travel'])).toEqual(['travel', 'travel-2', 'travel-3', 'travel-4', 'travel-5']);
+    expect(ids(['a', 'a-2', 'a-2', 'a'])).toEqual(['a', 'a-2', 'a-2-2', 'a-3']);
+    const withGenerated = normalizeReport(report([
+      { topic: 'Travel', severity: 'High', a: side('D1'), b: side('D2') },
+      { id: 'travel', topic: 'Travel', severity: 'High', a: side('D3'), b: side('D4') }
+    ])).conflicts.map((c) => c.id);
+    expect(withGenerated).toEqual(['travel-2', 'travel']);
+    for (const input of [['travel', 'travel', 'travel-2'], ['x', 'x', 'x', 'x-2', 'x-3', 'x-2']]) {
+      expect(new Set(ids(input)).size).toBe(input.length);
+    }
+  });
+
+  it('keeps decisions separate for conflicts whose ids collided', () => {
+    const result = normalizeReport(report(['travel', 'travel', 'travel-2'].map((id) => ({ id, topic: 'Travel', severity: 'High', a: side('D1'), b: side('D2') }))));
+    const decided = [{ conflictId: 'travel-2', topic: 'Travel', decision: 'A is correct' as const, status: 'Open' as const }];
+    expect(filterConflicts(result.conflicts, decided, { showResolved: false })).toHaveLength(2);
   });
 
   it('fills missing text so filters and the UI never see undefined', () => {
