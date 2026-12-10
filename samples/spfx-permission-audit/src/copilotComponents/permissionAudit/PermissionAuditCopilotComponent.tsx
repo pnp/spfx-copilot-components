@@ -75,8 +75,6 @@ export default class PermissionAuditCopilotComponent extends BaseCopilotComponen
   private async _configure(): Promise<void> {
     this._configurationError = undefined;
     try {
-      // ARM is not wired up in the Copilot host at all: see
-      // createCopilotAuditDataSource.
       this._dataSource = await createCopilotAuditDataSource(
         this.context,
         this.properties.includeSiteCatalogs ?? false,
@@ -132,14 +130,14 @@ export default class PermissionAuditCopilotComponent extends BaseCopilotComponen
       console.error("Permission Audit query failed.", error);
       return;
     }
-    
+
     // Sequence numbers alone cannot stop two in-flight updateModelContextAsync
     // calls from completing out of order on the host side (the second call can
     // settle before the first). Serialize deliveries through a promise chain
     // so only one host publication is ever outstanding. A queued publication
     // that has been superseded, or that runs after teardown, is skipped.
     this._publishQueue = this._publishQueue.then(() => {
-    
+
       if (!isCurrent()) return undefined;
       return this.context.copilotBridge
         .updateModelContextAsync({

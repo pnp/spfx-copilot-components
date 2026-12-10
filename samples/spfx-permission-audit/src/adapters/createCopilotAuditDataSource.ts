@@ -83,11 +83,10 @@ export async function createCopilotAuditDataSource(
   return createAuditDataSource({
     graph,
     sharePoint: createSharePointRequester(context),
-    // ARM scanning is intentionally not wired up in the Copilot component:
-    // the production Microsoft 365 Copilot host renders the component in a
-    // web view that blocks the interactive MSAL popup the Azure token
-    // acquisition needs (popup_window_error). Only the SharePoint web part,
-    // which runs in a real browser, scans Azure Function Apps.
+    // ARM scanning is intentionally not wired up here: the Copilot host
+    // webview blocks the interactive MSAL popup Azure token acquisition
+    // needs (popup_window_error). Only the web part, which runs in a real
+    // browser, scans Azure Function Apps.
     arm: undefined,
     webAbsoluteUrl: context.pageContext.web.absoluteUrl,
     tenantId: context.pageContext.aadInfo.tenantId.toString(),

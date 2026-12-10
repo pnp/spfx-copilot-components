@@ -46,10 +46,8 @@ export default function PermissionAudit(
         initialState={props.presentation.initialState}
         layout={layout}
         variant={fullscreen ? "workspace" : "overview"}
-        // ARM scanning is removed from the Copilot component entirely: the
-        // production webview blocks the interactive MSAL popup the Azure
-        // token acquisition needs (popup_window_error). Only the web part
-        // (real browser) scans Azure Function Apps.
+        // The Copilot host webview blocks the MSAL popup the Azure token
+        // acquisition needs, so ARM scanning is left to the web part.
         hideFunctions
         onExpand={props.onExpand}
         onSnapshotLoaded={props.onSnapshotLoaded}

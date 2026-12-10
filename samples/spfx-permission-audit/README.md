@@ -1,18 +1,10 @@
 # SPFx Permission Audit — Copilot
 
-<!--
-This is how you want the sample to appear in the samples browser.
--->
-
 ## Summary
 
 A read-only audit of the delegated API permission grants used by SharePoint Framework (SPFx) applications in your tenant, built as a Microsoft 365 Copilot UX component (SPFx 1.24 Copilot Component). Ask Copilot questions such as "Which SPFx applications use `Files.ReadWrite.All`?" or "Show me high-risk grants" and get interactive, deterministic results: risk-classified permission usage, unrequested and pending grants, per-application details, and an overall audit summary.
 
 The component queries the SharePoint Online Web Client Extensibility service principal through Microsoft Graph, correlates the grants with SPFx packages found in the tenant App Catalog, and classifies every permission with a deterministic, explainable risk model. All audit logic is read-only and runs entirely in the user's browser session — no backend service and no elevated permissions beyond `Directory.Read.All` (admin-consented) are required.
-
-<!--
-Please provide a high-quality screenshot of your sample below.
--->
 
 ![SPFx Permission Audit Copilot component showing audit summary tiles](assets/preview.png)
 ![Detailed permission results inside Microsoft 365 Copilot](assets/detailed.png)
