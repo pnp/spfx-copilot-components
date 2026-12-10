@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "spfx-permission-audit-agent",
+    "id": "29e808a2-89fb-48c6-844d-ed93817d47ee",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "webApiPermissionRequests": [
+      {
+        "resource": "Microsoft Graph",
+        "scope": "Directory.Read.All"
+      }
+    ],
+    "developer": {
+      "name": "Jo\u00e3o Mendes",
+      "websiteUrl": "https://github.com/joaojmendes/spfx-permission-audit",
+      "privacyUrl": "https://github.com/joaojmendes/spfx-permission-audit",
+      "termsOfUseUrl": "https://github.com/joaojmendes/spfx-permission-audit",
+      "mpnId": "Undefined-1.24.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Interactive, read-only audit of SPFx delegated API permissions."
+      },
+      "longDescription": {
+        "default": "A Microsoft 365 Copilot UX component that runs a read-only audit of the SharePoint Online Web Client Extensibility delegated permission grants and scanned SPFx packages."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "SPFx Permission Audit Copilot",
+        "description": "Activates the SPFx Permission Audit Copilot component.",
+        "id": "fcc02d5b-f73e-4061-9a32-4edb2b9a195e",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/spfx-permission-audit-agent.sppkg"
+  }
+}

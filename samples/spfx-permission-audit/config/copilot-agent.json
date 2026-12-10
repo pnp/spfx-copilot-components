@@ -1,0 +1,16 @@
+{
+  "$schema": "../node_modules/@microsoft/spfx-heft-plugins/lib-commonjs/plugins/copilotAgentPlugin/copilot-agent.schema.json",
+  "agents": [
+    {
+      "name": {
+        "default": "PermissionAudit Agent"
+      },
+      "description": {
+        "default": "Interactive audit of SPFx API permission grants, packages and Function Apps"
+      },
+      "components": [
+        "06c2e289-d8e1-4466-830c-10c346026e31"
+      ]
+    }
+  ]
+}

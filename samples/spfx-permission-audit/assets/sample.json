@@ -1,0 +1,77 @@
+[
+  {
+    "name": "pnp-spfx-copilot-components-spfx-permission-audit",
+    "source": "pnp",
+    "title": "SPFx Permission Audit \u2014 Read-Only API Grant Audit Copilot",
+    "shortDescription": "A Microsoft 365 Copilot UX component (SPFx 1.24 Copilot Component) that audits the delegated API permission grants used by SPFx applications: risk-classified permission usage, unrequested and pending grants, per-application details, and an inline audit summary \u2014 all read-only and deterministic.",
+    "url": "https://github.com/pnp/spfx-copilot-components/tree/main/samples/spfx-permission-audit",
+    "downloadUrl": "https://pnp.github.io/download-partial/?url=https://github.com/pnp/spfx-copilot-components/tree/main/samples/spfx-permission-audit",
+    "longDescription": [
+      "SPFx Permission Audit is a SharePoint Copilot App built as an SPFx 1.24 Copilot Component. It answers administrator questions such as 'Which SPFx applications use Files.ReadWrite.All?' or 'Show me high-risk grants' with deterministic, read-only results rendered inline in the conversation, expandable to the full audit application with searchable Permissions and SPFx applications views.",
+      "The component queries the SharePoint Online Web Client Extensibility service principal through Microsoft Graph, correlates delegated grants with SPFx packages found in the tenant App Catalog, and classifies every permission with a deterministic, explainable risk model. The tenant App Catalog is always scanned; site collection App Catalogs are scanned only when the user explicitly opts in, and partial coverage is always reported.",
+      "All audit logic runs in the user's browser session with read-only Microsoft Graph calls \u2014 no backend service, no data storage, and no elevated permissions beyond Directory.Read.All with admin consent. The sample intentionally excludes Azure Resource Manager scanning, because interactive Azure pop-up sign-in is blocked inside the Microsoft 365 Copilot host."
+    ],
+    "creationDateTime": "2026-12-08",
+    "updateDateTime": "2026-12-10",
+    "products": [
+      "SharePoint",
+      "Microsoft Copilot"
+    ],
+    "metadata": [
+      {
+        "key": "SAMPLE-TYPE",
+        "value": "SPFx-CopilotComponent"
+      },
+      {
+        "key": "CLIENT-SIDE-DEV",
+        "value": "React"
+      },
+      {
+        "key": "SPFX-VERSION",
+        "value": "1.24.2"
+      }
+    ],
+    "thumbnails": [
+      {
+        "name": "preview.png",
+        "type": "image",
+        "order": 100,
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/spfx-permission-audit/assets/preview.png",
+        "alt": "SPFx Permission Audit Copilot component showing audit summary tiles for delegated API permission grants"
+      },
+      {
+        "name": "detailed.png",
+        "type": "image",
+        "order": 110,
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/spfx-permission-audit/assets/detailed.png",
+        "alt": "Detailed permission results card inside Microsoft 365 Copilot"
+      },
+      {
+        "name": "expanded.png",
+        "type": "image",
+        "order": 120,
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/spfx-permission-audit/assets/expanded.png",
+        "alt": "Expanded full-screen audit application with searchable permissions and SPFx applications"
+      }
+    ],
+    "authors": [
+      {
+        "gitHubAccount": "joaojmendes",
+        "pictureUrl": "https://github.com/joaojmendes.png",
+        "name": "Jo\u00e3o Mendes"
+      }
+    ],
+    "references": [
+      {
+        "name": "Build agents for Microsoft Copilot",
+        "description": "Extend Microsoft Copilot with declarative agents, plugins, and connectors to tailor Copilot to your organization's needs.",
+        "url": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/"
+      },
+      {
+        "name": "Overview of the SharePoint Framework",
+        "description": "The SharePoint Framework (SPFx) is a page and web part model that provides full support for client-side SharePoint development.",
+        "url": "https://learn.microsoft.com/sharepoint/dev/spfx/sharepoint-framework-overview"
+      }
+    ]
+  }
+]
