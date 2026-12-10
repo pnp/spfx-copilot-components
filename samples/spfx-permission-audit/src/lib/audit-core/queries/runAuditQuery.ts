@@ -75,7 +75,9 @@ function metadata(
     warnings: [...snapshot.issues].sort(),
     coverage: {
       status:
+        snapshot.catalogs.length > 0 &&
         readableCatalogCount === snapshot.catalogs.length &&
+        snapshot.issues.length === 0 &&
         azureScanStatus !== "partial"
           ? "complete"
           : "partial",

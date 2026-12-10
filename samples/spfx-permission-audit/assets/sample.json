@@ -12,7 +12,7 @@
       "All audit logic runs in the user's browser session with read-only Microsoft Graph calls \u2014 no backend service, no data storage, and no elevated permissions beyond Directory.Read.All with admin consent. The sample intentionally excludes Azure Resource Manager scanning, because interactive Azure pop-up sign-in is blocked inside the Microsoft 365 Copilot host."
     ],
     "creationDateTime": "2026-12-08",
-    "updateDateTime": "2026-12-08",
+    "updateDateTime": "2026-12-10",
     "products": [
       "SharePoint",
       "Microsoft Copilot"

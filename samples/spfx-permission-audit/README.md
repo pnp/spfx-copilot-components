@@ -36,11 +36,13 @@ The component queries the SharePoint Online Web Client Extensibility service pri
 | Version | Date             | Comments        |
 | ------- | ---------------- | --------------- |
 | 1.0     | December 8, 2026 | Initial release |
+| 1.1     | December 10, 2026 | Report incomplete scan coverage accurately; clarify limitations and support |
 
 ## Prerequisites
 
 - A Microsoft 365 tenant with SharePoint Online and Microsoft 365 Copilot licenses for the users who run the agent.
 - An administrator to grant tenant-wide admin consent for the Microsoft Graph `Directory.Read.All` permission requested by the solution package. The component itself is read-only and never requests additional scopes.
+- Run the audit as a Global Administrator, SharePoint Administrator, or Global Reader with access to the App Catalogs being scanned.
 - The `Microsoft 365 Copilot` agent packaging flow described below (uploading the generated agent package to the Microsoft 365 admin center).
 
 ## Minimal path to awesome
@@ -48,7 +50,8 @@ The component queries the SharePoint Online Web Client Extensibility service pri
 - Clone this repository (or [download this solution as a .ZIP file](https://pnp.github.io/download-partial/?url=https://github.com/pnp/spfx-copilot-components/tree/main/samples/spfx-permission-audit) then unzip it)
 - From your command line, change your current directory to the directory containing this sample (`spfx-permission-audit`, located under `samples`)
 - In the command line run:
-  - `npm install`
+  - `npm ci`
+  - `npm test` to run the coverage-reporting regression tests
   - `npm run start` to trust the local development certificate and serve the component, or
   - `npm run build` to produce the SharePoint package (`sharepoint/solution/spfx-permission-audit-agent.sppkg`) and the agent package (`teams/permissionaudit-agent.zip`)
 - Upload `sharepoint/solution/spfx-permission-audit-agent.sppkg` to your tenant App Catalog and approve the `Directory.Read.All` permission request.
@@ -59,7 +62,7 @@ The component queries the SharePoint Online Web Client Extensibility service pri
 
 - **Deterministic audit queries** — every intent (`permissionUsage`, `permissionDetails`, `highRiskPermissions`, `unrequestedPermissions`, `pendingPermissions`, `appPermissions`, `auditSummary`) maps to a fixed query against the already-loaded, read-only snapshot. The language model never calculates or fabricates findings.
 - **Inline results with full-screen expansion** — answers render as summary tiles or a details card inside the conversation and can expand into the full audit application, like a web part, with searchable Permissions and SPFx applications views.
-- **Explainable risk classification** — delegated permissions are classified as high, medium, or low risk with a deterministic rule set that you can inspect in `src/lib/audit-core/src/classification`.
+- **Explainable risk classification** — delegated permissions are classified as high, medium, or low risk with a deterministic rule set that you can inspect in `src/lib/audit-core/classification`.
 - **Site collection App Catalog opt-in** — the tenant App Catalog is always scanned. Set `includeSiteCatalogs: true` on the tool call to additionally scan accessible site collection App Catalogs; the default is `false`, and partial coverage is always reported instead of silently claiming complete results.
 - **Scoped data access** — the component uses the signed-in user's Microsoft Graph token via the SPFx `AadHttpClient` only for read operations. Nothing is stored, cached server-side, or shared with third-party services.
 
@@ -69,5 +72,23 @@ The component queries the SharePoint Online Web Client Extensibility service pri
 - [SharePoint Framework documentation](https://learn.microsoft.com/sharepoint/dev/spfx/sharepoint-framework-overview)
 - [Microsoft Graph permission scopes](https://learn.microsoft.com/graph/permissions-reference)
 - [Source repository](https://github.com/joaojmendes/spfx-permission-audit)
+
+## Limitations
+
+- Azure Resource Manager (ARM) and Azure Function App scanning are intentionally disabled in this Copilot component. The Copilot host webview blocks the interactive MSAL popup needed to acquire an Azure token; Azure findings are not included.
+- Results cover only the App Catalogs accessible to the signed-in user and the selected scan scope. Missing catalogs, unreadable packages, and discovery failures produce partial coverage and warnings. A grant not requested by scanned packages is not proven to be unused.
+- Deployment and live Microsoft Graph behavior require verification in your own tenant.
+
+## Help
+
+We do not support samples, but this community is always willing to help, and we want to improve these samples. We use GitHub to track issues, which makes it easy for community members to volunteer their time and help resolve issues.
+
+You can try looking at [issues related to this sample](https://github.com/pnp/spfx-copilot-components/issues) to see if anybody else is having the same issues.
+
+If you encounter any issues using this sample, [create a new issue](https://github.com/pnp/spfx-copilot-components/issues/new).
+
+## Disclaimer
+
+**THIS CODE IS PROVIDED _AS IS_ WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING ANY IMPLIED WARRANTIES OF FITNESS FOR A PARTICULAR PURPOSE, MERCHANTABILITY, OR NON-INFRINGEMENT.**
 
 <img src="https://m365-visitor-stats.azurewebsites.net/spfx-copilot-components/samples/spfx-permission-audit" />
