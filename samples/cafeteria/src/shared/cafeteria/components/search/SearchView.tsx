@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Title2, Skeleton, makeStyles, tokens } from "@fluentui/react-components"
-import { Search24Regular } from "@fluentui/react-icons"
+import { FaMagnifyingGlass } from "react-icons/fa6"
 import { Fade, Stagger } from "@fluentui/react-motion-components-preview"
 
 import type { ISearchMenuItemsFilter } from "../../models"
@@ -74,7 +74,7 @@ export default function SearchView(props: ISearchViewProps): React.ReactElement 
     <div className={styles.root}>
       <div className={styles.titleRow}>
         <IconChip hue="brand">
-          <Search24Regular />
+          <FaMagnifyingGlass />
         </IconChip>
         <Title2>{hasAnyFilter ? "Search results" : "Compare across cafeterias"}</Title2>
       </div>

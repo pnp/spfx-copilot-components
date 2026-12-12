@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "5d3b7f19-a2b4-4c4d-9e01-2f7b6d8a1005",
+  "alias": "GetWeeklyMenuCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+  "capabilities": { "availableDisplayModes": ["inline", "fullscreen"] },
+  "tools": [{
+    "name": "getWeeklyMenu",
+    "description": { "default": "Show a cafeteria's menu for a working week, Monday through Friday, for planning ahead." },
+    "propertiesSchema": { "id": "$../../../lib/copilotComponents/getWeeklyMenu/GetWeeklyMenuCopilotComponentProperties.js:default;" }
+  }]
+}

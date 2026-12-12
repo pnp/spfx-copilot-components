@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "7c54e9db-d216-4cef-9023-4f7e8bad1007",
+  "alias": "GetDishDetailsCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+  "capabilities": { "availableDisplayModes": ["inline", "fullscreen"] },
+  "tools": [{
+    "name": "getDishDetails",
+    "description": { "default": "Show a dish's ingredients and confirmed allergen list, or directly answer whether it contains a named allergen." },
+    "propertiesSchema": { "id": "$../../../lib/copilotComponents/getDishDetails/GetDishDetailsCopilotComponentProperties.js:default;" }
+  }]
+}

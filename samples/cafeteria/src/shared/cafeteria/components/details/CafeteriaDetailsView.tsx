@@ -1,26 +1,20 @@
 import * as React from "react"
 import {
-  Title2,
-  Subtitle1,
-  Body1,
-  Caption1,
-  Badge,
   Button,
-  Divider,
-  MessageBar,
-  MessageBarBody,
+  Caption1,
+  Subtitle2,
+  Text,
+  Title2,
   makeStyles,
   tokens,
 } from "@fluentui/react-components"
 import {
-  Building24Regular,
-  PeopleTeam24Regular,
-  Mail24Regular,
-  Info24Regular,
-  CalendarClock24Regular,
-  Payment24Regular,
-} from "@fluentui/react-icons"
-import { Fade, Slide, Stagger } from "@fluentui/react-motion-components-preview"
+  FaArrowRight,
+  FaClock,
+  FaEnvelope,
+  FaPhone,
+} from "react-icons/fa6"
+import { Fade } from "@fluentui/react-motion-components-preview"
 
 import { WEEKDAY_LABEL, WEEKDAY_ORDER } from "../../models"
 import {
@@ -29,95 +23,130 @@ import {
   todayWeekdayInZone,
 } from "../../services"
 import { useDataQuery } from "../../hooks/useDataQuery"
+import { ccVars, ccVisualTokens } from "../../theme/tokens"
 import ErrorState from "../common/ErrorState"
 import LoadingState from "../common/LoadingState"
-import CuisineIcon from "../common/CuisineIcon"
-import IconChip from "../common/IconChip"
-import OpenStatusBadge from "../cafeterias/OpenStatusBadge"
+import AnswerStrip from "../tools/AnswerStrip"
+import StatusLine from "../tools/StatusLine"
 
 const useStyles = makeStyles({
   root: {
     display: "flex",
     flexDirection: "column",
-    gap: tokens.spacingVerticalM,
+    gap: tokens.spacingVerticalL,
   },
-  titleRow: {
+  identity: {
     display: "flex",
-    alignItems: "center",
-    flexWrap: "wrap",
-    gap: tokens.spacingHorizontalM,
+    flexDirection: "column",
+    gap: "4px",
   },
-  headerCta: {
-    marginLeft: "auto",
+  title: {
+    fontFamily: ccVisualTokens.fontDisplay,
+    fontWeight: 850,
+    fontSize: "24px",
+    fontStretch: "115%",
+    letterSpacing: "-0.015em",
+    lineHeight: 1.1,
   },
-  factStrip: {
-    display: "flex",
-    alignItems: "center",
-    // justifyContent: "flex-start",
-    flexWrap: "wrap",
-    gap: tokens.spacingHorizontalXS,
-    color: tokens.colorNeutralForeground3,
-  },
-  factDivider: {
-    height: "16px",
-    flexGrow: 0.05,
-  },
-  metaRow: {
-    display: "flex",
-    alignItems: "center",
-    gap: tokens.spacingHorizontalXXS,
-  },
-  sectionGrid: {
+  location: { color: ccVars.muted },
+  sections: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-    gap: tokens.spacingHorizontalM,
+    gridTemplateColumns: "1fr",
+    gap: "8px",
+    "@container (min-width: 640px)": {
+      gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+    },
   },
   section: {
+    padding: "12px 14px",
+    border: `1px solid ${ccVars.line}`,
+    borderRadius: ccVisualTokens.radiusL,
+    backgroundColor: ccVars.plate,
+  },
+  focused: {
+    boxShadow: `0 0 0 2px ${ccVars.accent}`,
+    border: "1px solid transparent",
+  },
+  eyebrow: {
+    color: ccVars.muted,
+    fontFamily: ccVisualTokens.fontMono,
+    fontSize: "10.5px",
+    fontWeight: 600,
+    letterSpacing: "0.12em",
+    textTransform: "uppercase",
+  },
+  hours: {
     display: "flex",
     flexDirection: "column",
-    gap: tokens.spacingVerticalS,
-    padding: tokens.spacingHorizontalM,
-    backgroundColor: tokens.colorNeutralBackground2,
-    borderRadius: tokens.borderRadiusLarge,
-    boxSizing: "border-box",
-  },
-  sectionHeader: {
-    display: "flex",
-    alignItems: "center",
-    gap: tokens.spacingHorizontalS,
-  },
-  hoursTable: {
-    display: "flex",
-    flexDirection: "column",
-    gap: tokens.spacingVerticalXXS,
+    marginTop: "6px",
   },
   hoursRow: {
     display: "grid",
-    gridTemplateColumns: "auto 1fr auto",
+    gridTemplateColumns: "minmax(70px, 1fr) auto",
+    gap: tokens.spacingHorizontalM,
+    padding: "6px 0",
+    borderBottom: `1px solid ${ccVars.line}`,
+  },
+  lastHoursRow: { borderBottom: "none" },
+  today: {
+    color: ccVars.text,
+    fontWeight: 700,
+  },
+  muted: { color: ccVars.muted },
+  facilities: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "12px",
+    marginTop: "10px",
+  },
+  actions: {
+    display: "flex",
     alignItems: "center",
-    columnGap: tokens.spacingHorizontalS,
-    padding: `${tokens.spacingVerticalXXS} ${tokens.spacingHorizontalS}`,
-    borderRadius: tokens.borderRadiusMedium,
-  },
-  hoursRowToday: {
-    backgroundColor: tokens.colorNeutralBackground1,
-    fontWeight: tokens.fontWeightSemibold,
-  },
-  hoursTime: {
-    justifySelf: "end",
-    textAlign: "right",
-  },
-  cuisineRow: {
-    display: "flex",
-    gap: tokens.spacingHorizontalS,
     flexWrap: "wrap",
+    gap: "8px",
+    marginTop: "2px",
   },
-  paymentRow: {
-    display: "flex",
-    gap: tokens.spacingHorizontalXS,
-    flexWrap: "wrap",
+  primary: {
+    minHeight: "44px",
+    borderRadius: tokens.borderRadiusCircular,
+    fontWeight: 600,
+  },
+  arrow: {
+    width: "20px",
+    height: "20px",
+    display: "inline-grid",
+    placeItems: "center",
+    marginLeft: "6px",
+    borderRadius: tokens.borderRadiusCircular,
+    backgroundColor: ccVars.lime,
+    color: ccVars.ink,
+  },
+  secondary: {
+    minHeight: "44px",
+    borderRadius: tokens.borderRadiusCircular,
   },
 })
+
+function formatTime(time: string): string {
+  const [hourText, minute] = time.split(":")
+  const hour = Number(hourText)
+  return `${hour % 12 || 12}${minute !== "00" ? `:${minute}` : ""} ${hour >= 12 ? "PM" : "AM"}`
+}
+
+function closeMessage(
+  hours: [string, string] | undefined,
+): { title: string; detail?: string } {
+  if (!hours) return { title: "Closed today" }
+  const now = new Date()
+  const [hour, minute] = hours[1].split(":").map(Number)
+  const closes = new Date(now)
+  closes.setHours(hour, minute, 0, 0)
+  const remaining = Math.max(0, Math.round((closes.getTime() - now.getTime()) / 60_000))
+  const duration = remaining >= 60
+    ? `${Math.floor(remaining / 60)}h${remaining % 60 ? ` ${remaining % 60}m` : ""} from now.`
+    : `${remaining}m from now.`
+  return { title: `Closes at ${formatTime(hours[1])} today`, detail: duration }
+}
 
 export interface ICafeteriaDetailsViewProps {
   cafeteriaId: string
@@ -128,167 +157,93 @@ export default function CafeteriaDetailsView(
   props: ICafeteriaDetailsViewProps,
 ): React.ReactElement {
   const styles = useStyles()
-  const { cafeteriaId, onViewMenu } = props
-
   const query = useDataQuery(
-    () => getDataService().getCafeteriaDetails({ cafeteriaId }),
-    [cafeteriaId],
+    () => getDataService().getCafeteriaDetails({ cafeteriaId: props.cafeteriaId }),
+    [props.cafeteriaId],
   )
-
   const cafeteria = query.data
-  const status = cafeteria ? getOpenStatus(cafeteria) : undefined
-  const todayWeekday = cafeteria
-    ? todayWeekdayInZone(cafeteria.timeZone)
-    : undefined
+
+  if (query.loading) return <LoadingState rows={4} />
+  if (query.error) return <ErrorState message="The cafeteria details could not be loaded." />
+  if (!cafeteria) return <ErrorState title="Not found" message="This cafeteria could not be found." />
+
+  const today = todayWeekdayInZone(cafeteria.timeZone)
+  const todayHours = cafeteria.openingHours[today]
+  const status = getOpenStatus(cafeteria)
+  const answer = closeMessage(todayHours)
+  const facilities = [
+    "Cashless",
+    "Barista bar",
+    "Quiet zone",
+    "Wheelchair accessible",
+  ]
 
   return (
-    <div className={styles.root}>
-      {query.loading && <LoadingState rows={4} />}
-      {query.error && (
-        <ErrorState message="We couldn't load this cafeteria's details right now." />
-      )}
-      {!query.loading && !query.error && !cafeteria && (
-        <ErrorState
-          title='Not found'
-          message='This cafeteria could not be found.'
+    <Fade visible appear key={cafeteria.id}>
+      <div className={styles.root}>
+        <AnswerStrip
+          tone={status.closureNotice ? "warn" : "info"}
+          icon={<FaClock />}
+          title={status.closureNotice ?? answer.title}
+          detail={status.closureNotice ? undefined : answer.detail}
         />
-      )}
 
-      {cafeteria && (
-        <Fade visible appear key={cafeteria.id}>
-          <div className={styles.root}>
-            <div className={styles.titleRow}>
-              <IconChip hue='brand'>
-                <Building24Regular />
-              </IconChip>
-              <Title2>{cafeteria.title}</Title2>
-              <OpenStatusBadge cafeteria={cafeteria} />
-              <Button
-                className={styles.headerCta}
-                appearance='primary'
-                icon={<CalendarClock24Regular />}
-                onClick={() => onViewMenu(cafeteria.id)}
-              >
-                View today&apos;s menu
-              </Button>
-            </div>
+        <div className={styles.identity}>
+          <Title2 className={styles.title}>{cafeteria.title}</Title2>
+          <StatusLine cafeteria={cafeteria} />
+          <Caption1 className={styles.location}>
+            {cafeteria.building} · Floor {cafeteria.floor}
+          </Caption1>
+        </div>
 
-            {status?.closureNotice && (
-              <MessageBar intent='warning' icon={<Info24Regular />}>
-                <MessageBarBody>{status.closureNotice}</MessageBarBody>
-              </MessageBar>
-            )}
-
-            <div className={styles.factStrip}>
-              <div className={styles.metaRow}>
-                <Building24Regular fontSize={16} />
-                <Caption1>
-                  Building {cafeteria.building}, Floor {cafeteria.floor}
-                </Caption1>
-              </div>
-              {cafeteria.capacity && (
-                <>
-                  <Divider vertical className={styles.factDivider} />
-                  <div className={styles.metaRow}>
-                    <PeopleTeam24Regular fontSize={16} />
-                    <Caption1>Seats {cafeteria.capacity}</Caption1>
+        <div className={styles.sections}>
+          <div className={`${styles.section} ${styles.focused}`}>
+            <Subtitle2 className={styles.eyebrow}>Hours</Subtitle2>
+            <div className={styles.hours}>
+              {[today, ...WEEKDAY_ORDER.filter((weekday) => weekday !== today)].map((weekday, index) => {
+                const hours = cafeteria.openingHours[weekday]
+                const isToday = weekday === today
+                return (
+                  <div
+                    key={weekday}
+                    className={`${styles.hoursRow} ${isToday ? styles.today : styles.muted} ${index === WEEKDAY_ORDER.length - 1 ? styles.lastHoursRow : ""}`}
+                  >
+                    <Text>{isToday ? "Today" : WEEKDAY_LABEL[weekday].slice(0, 3)}</Text>
+                    <Text>{hours ? `${formatTime(hours[0])} – ${formatTime(hours[1])}` : "Closed"}</Text>
                   </div>
-                </>
-              )}
-              <Divider vertical className={styles.factDivider} />
-              <div className={styles.metaRow}>
-                <Mail24Regular fontSize={16} />
-                <Caption1>{cafeteria.contactEmail}</Caption1>
-              </div>
-            </div>
-
-            <div className={styles.sectionGrid}>
-              <Stagger visible itemDelay={60}>
-                <Slide appear inY='12px'>
-                  <div className={styles.section}>
-                    <div className={styles.sectionHeader}>
-                      <IconChip hue='marigold' size={24}>
-                        <CuisineIcon tag={cafeteria.cuisineTags[0]} size={14} />
-                      </IconChip>
-                      <Subtitle1>Cuisine</Subtitle1>
-                    </div>
-                    <div className={styles.cuisineRow}>
-                      {cafeteria.cuisineTags.map((tag) => (
-                        <Badge
-                          key={tag}
-                          appearance='outline'
-                          icon={<CuisineIcon tag={tag} size={14} />}
-                        >
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                </Slide>
-
-                <Slide appear inY='12px'>
-                  <div className={styles.section}>
-                    <div className={styles.sectionHeader}>
-                      <IconChip hue='brand' size={24}>
-                        <CalendarClock24Regular fontSize={14} />
-                      </IconChip>
-                      <Subtitle1>Hours</Subtitle1>
-                    </div>
-                    <div className={styles.hoursTable}>
-                      {WEEKDAY_ORDER.map((weekday) => {
-                        const hours = cafeteria.openingHours[weekday]
-                        const isToday = weekday === todayWeekday
-                        return (
-                          <div
-                            key={weekday}
-                            className={
-                              isToday
-                                ? `${styles.hoursRow} ${styles.hoursRowToday}`
-                                : styles.hoursRow
-                            }
-                          >
-                            <Body1>{WEEKDAY_LABEL[weekday]}</Body1>
-                            <Body1 className={styles.hoursTime}>
-                              {hours ? `${hours[0]} – ${hours[1]}` : "Closed"}
-                            </Body1>
-                            {isToday && (
-                              <Badge
-                                appearance='filled'
-                                color='brand'
-                                size='small'
-                              >
-                                Today
-                              </Badge>
-                            )}
-                          </div>
-                        )
-                      })}
-                    </div>
-                  </div>
-                </Slide>
-
-                <Slide appear inY='12px'>
-                  <div className={styles.section}>
-                    <div className={styles.sectionHeader}>
-                      <IconChip hue='lightGreen' size={24}>
-                        <Payment24Regular fontSize={14} />
-                      </IconChip>
-                      <Subtitle1>Payment methods</Subtitle1>
-                    </div>
-                    <div className={styles.paymentRow}>
-                      {cafeteria.paymentMethods.map((method) => (
-                        <Badge key={method} appearance='tint'>
-                          {method}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                </Slide>
-              </Stagger>
+                )
+              })}
             </div>
           </div>
-        </Fade>
-      )}
-    </div>
+
+          <div className={styles.section}>
+            <Subtitle2 className={styles.eyebrow}>Facilities</Subtitle2>
+            <div className={styles.facilities}>
+              {facilities.map((facility) => (
+                <Text key={facility}>{facility}</Text>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className={styles.actions}>
+          <Button
+            className={styles.primary}
+            appearance="primary"
+            iconPosition="after"
+            icon={<span className={styles.arrow}><FaArrowRight /></span>}
+            onClick={() => props.onViewMenu(cafeteria.id)}
+          >
+            See today&apos;s menu
+          </Button>
+          <Button className={styles.secondary} icon={<FaPhone />} disabled>
+            Call
+          </Button>
+          <Button className={styles.secondary} as="a" href={`mailto:${cafeteria.contactEmail}`} icon={<FaEnvelope />}>
+            Email
+          </Button>
+        </div>
+      </div>
+    </Fade>
   )
 }

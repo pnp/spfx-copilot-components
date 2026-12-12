@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "6b43d8ca-c105-4bde-8f12-3e6d7a9b1006",
+  "alias": "SuggestLunchCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+  "capabilities": { "availableDisplayModes": ["inline", "fullscreen"] },
+  "tools": [{
+    "name": "suggestLunch",
+    "description": { "default": "Recommend exactly one available lunch dish with reasons it was selected. Do not use for listing multiple options." },
+    "propertiesSchema": { "id": "$../../../lib/copilotComponents/suggestLunch/SuggestLunchCopilotComponentProperties.js:default;" }
+  }]
+}

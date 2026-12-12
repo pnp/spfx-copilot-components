@@ -19,6 +19,30 @@
         {
           "entrypoint": "./lib/copilotComponents/getCafeteriaDetails/GetCafeteriaDetailsCopilotComponent.js",
           "manifest": "./src/copilotComponents/getCafeteriaDetails/GetCafeteriaDetailsCopilotComponent.manifest.json"
+        },
+        {
+          "entrypoint": "./lib/copilotComponents/getWeeklyMenu/GetWeeklyMenuCopilotComponent.js",
+          "manifest": "./src/copilotComponents/getWeeklyMenu/GetWeeklyMenuCopilotComponent.manifest.json"
+        },
+        {
+          "entrypoint": "./lib/copilotComponents/suggestLunch/SuggestLunchCopilotComponent.js",
+          "manifest": "./src/copilotComponents/suggestLunch/SuggestLunchCopilotComponent.manifest.json"
+        },
+        {
+          "entrypoint": "./lib/copilotComponents/getDishDetails/GetDishDetailsCopilotComponent.js",
+          "manifest": "./src/copilotComponents/getDishDetails/GetDishDetailsCopilotComponent.manifest.json"
+        },
+        {
+          "entrypoint": "./lib/copilotComponents/findNearestCafeteria/FindNearestCafeteriaCopilotComponent.js",
+          "manifest": "./src/copilotComponents/findNearestCafeteria/FindNearestCafeteriaCopilotComponent.manifest.json"
+        },
+        {
+          "entrypoint": "./lib/copilotComponents/getTodaysSpecials/GetTodaysSpecialsCopilotComponent.js",
+          "manifest": "./src/copilotComponents/getTodaysSpecials/GetTodaysSpecialsCopilotComponent.manifest.json"
+        },
+        {
+          "entrypoint": "./lib/copilotComponents/rateDish/RateDishCopilotComponent.js",
+          "manifest": "./src/copilotComponents/rateDish/RateDishCopilotComponent.manifest.json"
         }
       ]
     }
@@ -28,6 +52,12 @@
     "GetListCafeteriaCopilotComponentStrings": "lib/copilotComponents/getListCafeteria/loc/{locale}.js",
     "GetMenuCopilotComponentStrings": "lib/copilotComponents/getMenu/loc/{locale}.js",
     "SearchMenuItemsCopilotComponentStrings": "lib/copilotComponents/searchMenuItems/loc/{locale}.js",
-    "GetCafeteriaDetailsCopilotComponentStrings": "lib/copilotComponents/getCafeteriaDetails/loc/{locale}.js"
+    "GetCafeteriaDetailsCopilotComponentStrings": "lib/copilotComponents/getCafeteriaDetails/loc/{locale}.js",
+    "GetWeeklyMenuCopilotComponentStrings": "lib/copilotComponents/getWeeklyMenu/loc/{locale}.js",
+    "SuggestLunchCopilotComponentStrings": "lib/copilotComponents/suggestLunch/loc/{locale}.js",
+    "GetDishDetailsCopilotComponentStrings": "lib/copilotComponents/getDishDetails/loc/{locale}.js",
+    "FindNearestCafeteriaCopilotComponentStrings": "lib/copilotComponents/findNearestCafeteria/loc/{locale}.js",
+    "GetTodaysSpecialsCopilotComponentStrings": "lib/copilotComponents/getTodaysSpecials/loc/{locale}.js",
+    "RateDishCopilotComponentStrings": "lib/copilotComponents/rateDish/loc/{locale}.js"
   }
 }

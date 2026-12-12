@@ -6,12 +6,13 @@ import {
   Option,
   Button,
   Label,
+  ToggleButton,
   Skeleton,
   makeStyles,
   tokens,
 } from "@fluentui/react-components"
 import { DatePicker } from "@fluentui/react-datepicker-compat"
-import { Info24Regular, CalendarClock24Regular } from "@fluentui/react-icons"
+import { FaCircleInfo, FaCalendarDays } from "react-icons/fa6"
 import { Fade } from "@fluentui/react-motion-components-preview"
 
 import { getDataService, getOpenStatus, todayIsoDateInZone } from "../../services"
@@ -23,15 +24,18 @@ import AllergyDisclaimer from "../common/AllergyDisclaimer"
 import OpenStatusBadge from "../cafeterias/OpenStatusBadge"
 import MenuBoard from "./MenuBoard"
 import NotPublishedEmptyState from "./NotPublishedEmptyState"
+import type { MealPeriod } from "../../models"
+import { MEAL_PERIOD_ORDER } from "../../models"
+import { getServingWindow } from "../../services/servingWindows"
 
-function isoDateToDate(iso?: string): Date | null {
-  if (!iso) return null
+function isoDateToDate(iso?: string): Date | undefined {
+  if (!iso) return undefined
   const [year, month, day] = iso.split("-").map(Number)
-  if (!year || !month || !day) return null
+  if (!year || !month || !day) return undefined
   return new Date(year, month - 1, day)
 }
 
-function dateToIsoDate(date: Date | null | undefined): string | undefined {
+function dateToIsoDate(date: Date | undefined): string | undefined {
   if (!date) return undefined
   const year = date.getFullYear()
   const month = date.getMonth() + 1
@@ -82,6 +86,15 @@ const useStyles = makeStyles({
   disclaimer: {
     marginTop: tokens.spacingVerticalM,
   },
+  mealTabs: {
+    display: "flex",
+    gap: "4px",
+    padding: "4px",
+    borderRadius: tokens.borderRadiusCircular,
+    backgroundColor: tokens.colorNeutralBackground3,
+    overflowX: "auto",
+  },
+  mealTab: { borderRadius: tokens.borderRadiusCircular, whiteSpace: "nowrap" },
 })
 
 export interface IMenuViewProps {
@@ -95,6 +108,8 @@ export interface IMenuViewProps {
 export default function MenuView(props: IMenuViewProps): React.ReactElement {
   const styles = useStyles()
   const { cafeteriaId, date, onCafeteriaChange, onDateChange, onViewDetails } = props
+  const servingPeriod = getServingWindow(new Date())?.mealPeriod ?? "Lunch"
+  const [selectedPeriod, setSelectedPeriod] = React.useState<MealPeriod>(servingPeriod)
 
   const cafeteriasQuery = useDataQuery(() => getDataService().listCafeterias(), [])
   const cafeteria = React.useMemo(
@@ -125,7 +140,7 @@ export default function MenuView(props: IMenuViewProps): React.ReactElement {
       <div className={styles.headerRow}>
         <div className={styles.titleRow}>
           <IconChip hue="brand">
-            <CalendarClock24Regular />
+            <FaCalendarDays />
           </IconChip>
           <Title2>{cafeteria?.title ?? "Today's Menu"}</Title2>
           {cafeteria && <OpenStatusBadge cafeteria={cafeteria} />}
@@ -139,7 +154,7 @@ export default function MenuView(props: IMenuViewProps): React.ReactElement {
 
       {status?.closureNotice && (
         <div className={styles.closureBanner}>
-          <Info24Regular />
+          <FaCircleInfo />
           <Body1>{status.closureNotice}</Body1>
         </div>
       )}
@@ -165,7 +180,7 @@ export default function MenuView(props: IMenuViewProps): React.ReactElement {
           <DatePicker
             id="menu-view-date"
             value={isoDateToDate(effectiveDate)}
-            onSelectDate={(selectedDate) => onDateChange(dateToIsoDate(selectedDate))}
+            onSelectDate={(selectedDate) => onDateChange(dateToIsoDate(selectedDate ?? undefined))}
           />
         </div>
       </div>
@@ -190,7 +205,23 @@ export default function MenuView(props: IMenuViewProps): React.ReactElement {
               />
             ) : (
               <>
-                <MenuBoard items={menuQuery.data.items} />
+                <div className={styles.mealTabs} role="group" aria-label="Meal">
+                  {MEAL_PERIOD_ORDER.map((period) => {
+                    const count = (menuQuery.data?.items ?? []).filter((item) => item.mealPeriod === period).length
+                    return (
+                      <ToggleButton
+                        key={period}
+                        className={styles.mealTab}
+                        checked={selectedPeriod === period}
+                        disabled={count === 0}
+                        onClick={() => setSelectedPeriod(period)}
+                      >
+                        {period} · {count}
+                      </ToggleButton>
+                    )
+                  })}
+                </div>
+                <MenuBoard items={(menuQuery.data?.items ?? []).filter((item) => item.mealPeriod === selectedPeriod)} />
                 <div className={styles.disclaimer}>
                   <AllergyDisclaimer />
                 </div>
