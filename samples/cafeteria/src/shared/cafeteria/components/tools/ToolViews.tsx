@@ -43,7 +43,7 @@ import type {
   IRateDishArgs,
   ISuggestLunchArgs,
 } from "../../models"
-import { getDataService, getOpenStatus } from "../../services"
+import { getDataService, getOpenStatus, todayIsoDateInZone } from "../../services"
 import AllergyDisclaimer from "../common/AllergyDisclaimer"
 import ErrorState from "../common/ErrorState"
 import DietaryBadge from "../menu/DietaryBadge"
@@ -491,7 +491,7 @@ export function WeeklyMenuView(props: {
             onClick={() => setSelectedDay(index)}
           >
             <Caption1 className={styles.dayLabel}>
-              {index === 0
+              {cafeteria && entry.date === todayIsoDateInZone(cafeteria.timeZone)
                 ? "Today"
                 : new Date(`${entry.date}T00:00:00`).toLocaleDateString(
                     undefined,
@@ -869,7 +869,7 @@ export function TodaysSpecialsView(props: {
 
   return (
     <div className={styles.root}>
-      <Caption1>{props.args.date ?? "Wednesday · 2 December"}</Caption1>
+      <Caption1>{props.args.date ?? "Today"}</Caption1>
       <Text className={styles.displayHeadline}>
         What&apos;s for <span className={styles.highlight}>lunch</span>?
       </Text>

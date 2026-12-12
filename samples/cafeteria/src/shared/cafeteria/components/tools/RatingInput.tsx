@@ -25,8 +25,7 @@ export default function RatingInput(props: IRatingInputProps): React.ReactElemen
     <Rating
       className={styles.root}
       color="marigold"
-      value={props.value > 0 ? props.value : undefined}
-      defaultValue={props.value > 0 ? undefined : 4}
+      value={props.value}
       aria-disabled={props.disabled || undefined}
       step={0.5}
       size="extra-large"

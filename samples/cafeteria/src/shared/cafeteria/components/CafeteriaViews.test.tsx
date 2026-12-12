@@ -8,12 +8,15 @@ import * as React from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import type { ICafeteriaNavigation } from "../hooks/useCafeteriaNavigation"
 import { useDataQuery } from "../hooks/useDataQuery"
-import { SEED_CAFETERIAS, NORTHSIDE_KITCHEN_ID, SPICE_ROUTE_ID } from "../services/seedData"
+import { SEED_CAFETERIAS, SEED_TODAYS_MENU_ITEMS, NORTHSIDE_KITCHEN_ID, SPICE_ROUTE_ID } from "../services/seedData"
 import CafeteriaContent from "./shell/CafeteriaContent"
 import MenuView from "./menu/MenuView"
 import FilterRail from "./search/FilterRail"
 import SearchView from "./search/SearchView"
 import OpenStatusBadge from "./cafeterias/OpenStatusBadge"
+import CafeteriaDetailsView from "./details/CafeteriaDetailsView"
+import RatingInput from "./tools/RatingInput"
+import { TodaysSpecialsView, WeeklyMenuView } from "./tools/ToolViews"
 
 const mockQuery = useDataQuery as jest.MockedFunction<typeof useDataQuery>
 const mockMenuView = MenuView as jest.MockedFunction<typeof MenuView>
@@ -82,6 +85,75 @@ describe("Cafeteria views", () => {
       expect(html).not.toContain("opens")
     } finally {
       jest.useRealTimers()
+    }
+  })
+
+  it("does not display a selected rating before the user chooses one", () => {
+    const html = renderToStaticMarkup(
+      <RatingInput itemName="Paneer Butter Masala" value={0} onChange={jest.fn()} />,
+    )
+
+    expect(html).toContain('role="radiogroup"')
+    expect(html).not.toContain('checked=""')
+  })
+
+  it.each([
+    ["2026-10-19", false],
+    ["2026-10-22", true],
+  ])("labels %s as Today only when it is the cafeteria's current date", (date, isToday) => {
+    jest.useFakeTimers()
+    jest.setSystemTime(new Date("2026-10-22T12:00:00Z"))
+    try {
+      mockQuery.mockReturnValueOnce({
+        data: [{ date, published: false, items: [] }],
+        loading: false,
+        error: undefined,
+      })
+      mockQuery.mockReturnValueOnce({ data: SEED_CAFETERIAS, loading: false, error: undefined })
+
+      const html = renderToStaticMarkup(
+        <WeeklyMenuView args={{ cafeteriaId: SPICE_ROUTE_ID }} onSelectDay={jest.fn()} />,
+      )
+
+      expect(html.includes(">Today<")).toBe(isToday)
+    } finally {
+      jest.useRealTimers()
+    }
+  })
+
+  it("labels unspecified specials dates as Today instead of a fixed mockup date", () => {
+    mockQuery.mockReturnValueOnce({
+      data: [{
+        cafeteria: SEED_CAFETERIAS[0],
+        item: SEED_TODAYS_MENU_ITEMS[SPICE_ROUTE_ID][0],
+      }],
+      loading: false,
+      error: undefined,
+    })
+
+    const html = renderToStaticMarkup(
+      <TodaysSpecialsView args={{}} onViewMenu={jest.fn()} />,
+    )
+
+    expect(html).toContain(">Today<")
+    expect(html).not.toContain("Wednesday")
+    expect(html).not.toContain("2 December")
+  })
+
+  it("shows the cafeteria's published payment methods in its details", () => {
+    mockQuery.mockReturnValueOnce({
+      data: SEED_CAFETERIAS[0],
+      loading: false,
+      error: undefined,
+    })
+
+    const html = renderToStaticMarkup(
+      <CafeteriaDetailsView cafeteriaId={SPICE_ROUTE_ID} onViewMenu={jest.fn()} />,
+    )
+
+    expect(html).toContain("Payment methods")
+    for (const method of SEED_CAFETERIAS[0].paymentMethods) {
+      expect(html).toContain(method)
     }
   })
 })

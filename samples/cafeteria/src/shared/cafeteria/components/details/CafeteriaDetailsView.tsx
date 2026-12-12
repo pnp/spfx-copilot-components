@@ -217,6 +217,15 @@ export default function CafeteriaDetailsView(
           </div>
 
           <div className={styles.section}>
+            <Subtitle2 className={styles.eyebrow}>Payment methods</Subtitle2>
+            <div className={styles.hours}>
+              {cafeteria.paymentMethods.map((method) => (
+                <Text key={method}>{method}</Text>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.section}>
             <Subtitle2 className={styles.eyebrow}>Facilities</Subtitle2>
             <div className={styles.facilities}>
               {facilities.map((facility) => (
