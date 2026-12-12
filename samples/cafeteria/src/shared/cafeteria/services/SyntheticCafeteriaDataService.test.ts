@@ -86,6 +86,7 @@ describe("SyntheticCafeteriaDataService", () => {
     const suggestion = await result
 
     expect(suggestion).toBeDefined()
+    expect(suggestion?.item.mealPeriod).toBe("Lunch")
     expect(suggestion?.item.isSoldOut).not.toBe(true)
     expect(suggestion?.item.dietaryTags).toContain("Vegan")
     expect(suggestion?.item.price).toBeLessThanOrEqual(100)
@@ -125,6 +126,15 @@ describe("SyntheticCafeteriaDataService", () => {
 
     expect(specials.length).toBeGreaterThan(0)
     expect(specials.every(({ item }) => item.isSpecial && !item.isSoldOut)).toBe(true)
+  })
+
+  it("uses the unknown-location fallback when the starting building has no number", async () => {
+    const result = service.findNearestCafeteria({ fromBuilding: "Headquarters", openNow: false })
+    jest.runAllTimers()
+    const nearby = await result
+
+    expect(nearby.length).toBeGreaterThan(0)
+    expect(nearby.every((entry) => entry.walkMinutes === 10)).toBe(true)
   })
 
   it("replaces the current user's rating for the same dish", async () => {

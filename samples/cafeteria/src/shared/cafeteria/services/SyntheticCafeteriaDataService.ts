@@ -190,7 +190,7 @@ export class SyntheticCafeteriaDataService implements ICafeteriaDataService {
       items.forEach((item) => candidates.push({ cafeteria, item }))
     })
     const eligible = candidates.filter(({ item }) => {
-      if (item.isSoldOut || excluded.has(item.id)) return false
+      if (item.mealPeriod !== "Lunch" || item.isSoldOut || excluded.has(item.id)) return false
       if (
         args.dietaryTags &&
         !args.dietaryTags.every((tag) => item.dietaryTags.includes(tag))
@@ -244,7 +244,7 @@ export class SyntheticCafeteriaDataService implements ICafeteriaDataService {
   ): Promise<INearbyCafeteria[]> {
     if (!args.fromBuilding) return delay([])
     const origin = args.fromBuilding.toLowerCase().replace(/\D/g, "")
-    const originNumber = Number(origin)
+    const originNumber = origin ? Number(origin) : NaN
     const cafeterias = SEED_CAFETERIAS.filter((cafeteria) => {
       if (!cafeteria.isActive) return false
       return args.openNow === false || getOpenStatus(cafeteria).isOpen
