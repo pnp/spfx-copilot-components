@@ -1,0 +1,23 @@
+// Layout for the controls and KPI tiles. Colors come from the Fluent UI
+// theme tokens (CSS variables set by FluentProvider).
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--spacingHorizontalM);
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacingHorizontalS);
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacingVerticalS) var(--spacingHorizontalM);
+  border-radius: var(--borderRadiusMedium);
+  background: var(--colorNeutralBackground3);
+}

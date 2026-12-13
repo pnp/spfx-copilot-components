@@ -1,0 +1,65 @@
+// Layout shared by all three components. Fluent UI handles the colors,
+// fonts, and controls. FluentProvider also sets every theme token as a CSS
+// variable (for example --colorNeutralForeground3), so these rules stay
+// correct in the light and dark themes.
+
+.root {
+  padding: var(--spacingVerticalS) var(--spacingHorizontalS);
+  background: transparent;
+}
+
+// A vertical stack of fields or text.
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalM);
+}
+
+// Two fields side by side.
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacingHorizontalM);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacingHorizontalXS);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacingHorizontalS);
+}
+
+.muted {
+  color: var(--colorNeutralForeground3);
+}
+
+// The read-only "Prefilled from Microsoft Graph" block: label, value.
+.prefill {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--spacingVerticalXXS) var(--spacingHorizontalM);
+  padding: var(--spacingVerticalS) var(--spacingHorizontalM);
+  border-radius: var(--borderRadiusMedium);
+  background: var(--colorNeutralBackground3);
+}
+
+.prefillTitle {
+  grid-column: 1 / -1;
+}
+
+// Workaround for SPFx 1.24: the page that hosts a component inside the
+// Copilot iframe sets html and body to 100% height. SPFx resizes the
+// iframe by watching html and body, so it never sees the content grow or
+// shrink (a row expands, the form turns into its confirmation), and the
+// content gets clipped. Letting both size to their content fixes it.
+:global {
+  html,
+  body {
+    height: auto !important;
+  }
+}

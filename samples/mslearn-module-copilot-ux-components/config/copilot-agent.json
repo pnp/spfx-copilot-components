@@ -1,0 +1,18 @@
+{
+  "$schema": "../node_modules/@microsoft/spfx-heft-plugins/lib-commonjs/plugins/copilotAgentPlugin/copilot-agent.schema.json",
+  "agents": [
+    {
+      "name": {
+        "default": "Zava IT Concierge"
+      },
+      "description": {
+        "default": "Helps Zava employees raise IT requests, helps the service desk approve them, and charts the numbers for leadership."
+      },
+      "components": [
+        "a7aa38c5-40b1-48a6-a74c-2bd5e965bdf6",
+        "6dc6943f-d32a-4d70-bc63-2459f8a69148",
+        "1800ed45-a006-486b-8cb1-eaf0e7e3df4b"
+      ]
+    }
+  ]
+}

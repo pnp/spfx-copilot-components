@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "namespace": "zavaItConcierge",
+  "name_for_human": "Zava IT Concierge",
+  "description_for_human": "Raise, approve, and chart Zava IT requests.",
+  "description_for_model": "Opens the IT request form, the approval queue, and the IT requests dashboard for Zava employees.",
+  "contact_email": "publisher@contoso.com"
+}
