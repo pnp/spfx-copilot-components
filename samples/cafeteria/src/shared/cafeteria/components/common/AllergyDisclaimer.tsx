@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Caption1, makeStyles, tokens } from "@fluentui/react-components"
-import { Info16Regular } from "@fluentui/react-icons"
+import { FaCircleInfo } from "react-icons/fa6"
 
 const useStyles = makeStyles({
   root: {
@@ -20,11 +20,10 @@ export default function AllergyDisclaimer(): React.ReactElement {
 
   return (
     <div className={styles.root}>
-      <Info16Regular className={styles.icon} />
+      <FaCircleInfo className={styles.icon} />
       <Caption1>
-        Dietary tags are provided by each cafeteria as a guide and are not a guarantee against
-        cross-contamination. If you have a severe allergy, please confirm with cafeteria staff
-        before ordering.
+        Allergen information comes from the kitchen. If you have a severe allergy, always confirm
+        at the counter.
       </Caption1>
     </div>
   )

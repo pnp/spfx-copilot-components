@@ -1,11 +1,11 @@
 import * as React from "react"
-import { Title3, makeStyles, tokens } from "@fluentui/react-components"
+import { makeStyles, tokens } from "@fluentui/react-components"
 import { Fade, Stagger } from "@fluentui/react-motion-components-preview"
 
 import type { IMenuItem } from "../../models"
 import { MEAL_PERIOD_ORDER } from "../../models"
-import MealPeriodIcon from "../common/MealPeriodIcon"
-import MenuItemCard from "./MenuItemCard"
+import SectionHeader from "../tools/SectionHeader"
+import DishRow from "./DishRow"
 
 const useStyles = makeStyles({
   root: {
@@ -13,15 +13,9 @@ const useStyles = makeStyles({
     flexDirection: "column",
     gap: tokens.spacingVerticalXL,
   },
-  sectionHeader: {
-    display: "flex",
-    alignItems: "center",
-    gap: tokens.spacingHorizontalS,
-    marginBottom: tokens.spacingVerticalM,
-  },
   grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+    display: "flex",
+    flexDirection: "column",
     gap: tokens.spacingHorizontalM,
   },
 })
@@ -46,15 +40,12 @@ export default function MenuBoard(props: IMenuBoardProps): React.ReactElement {
     <div className={styles.root}>
       {sections.map((section) => (
         <section key={section.period}>
-          <div className={styles.sectionHeader}>
-            <MealPeriodIcon period={section.period} />
-            <Title3>{section.period}</Title3>
-          </div>
+          <SectionHeader label={section.period} count={section.items.length} />
           <div className={styles.grid}>
             <Stagger visible itemDelay={40}>
               {section.items.map((item) => (
                 <Fade key={item.id} appear>
-                  <MenuItemCard item={item} />
+                  <DishRow item={item} />
                 </Fade>
               ))}
             </Stagger>

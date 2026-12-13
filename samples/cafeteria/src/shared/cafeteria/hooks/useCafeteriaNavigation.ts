@@ -1,6 +1,15 @@
 import * as React from "react"
 
-import type { IListCafeteriasFilter, ISearchMenuItemsFilter } from "../models"
+import type {
+  IFindNearestCafeteriaArgs,
+  IGetDishDetailsArgs,
+  IGetTodaysSpecialsArgs,
+  IGetWeeklyMenuArgs,
+  IListCafeteriasFilter,
+  IRateDishArgs,
+  ISearchMenuItemsFilter,
+  ISuggestLunchArgs,
+} from "../models"
 
 export type NavSection = "cafeterias" | "menu" | "search"
 
@@ -9,6 +18,12 @@ export type CafeteriaView =
   | { name: "menu"; cafeteriaId: string; date?: string }
   | { name: "search" }
   | { name: "details"; cafeteriaId: string; from: NavSection }
+  | { name: "weekly-menu"; args: IGetWeeklyMenuArgs }
+  | { name: "suggest-lunch"; args: ISuggestLunchArgs }
+  | { name: "dish-details"; args: IGetDishDetailsArgs }
+  | { name: "nearest"; args: IFindNearestCafeteriaArgs }
+  | { name: "specials"; args: IGetTodaysSpecialsArgs }
+  | { name: "rate-dish"; args: IRateDishArgs }
 
 export interface ICafeteriaNavigation {
   view: CafeteriaView
@@ -41,7 +56,21 @@ export function useCafeteriaNavigation(
   const [searchFilter, setSearchFilter] =
     React.useState<ISearchMenuItemsFilter>(initialSearchFilter)
 
-  const activeSection: NavSection = view.name === "details" ? view.from : view.name
+  const activeSection: NavSection =
+    view.name === "details"
+      ? view.from
+      : view.name === "menu" || view.name === "weekly-menu"
+        ? "menu"
+        : view.name === "cafeterias" || view.name === "nearest"
+          ? "cafeterias"
+          : "search"
+
+  const sectionForView = (current: CafeteriaView): NavSection => {
+    if (current.name === "details") return current.from
+    if (current.name === "cafeterias" || current.name === "nearest") return "cafeterias"
+    if (current.name === "menu" || current.name === "weekly-menu") return "menu"
+    return "search"
+  }
 
   return {
     view,
@@ -57,7 +86,7 @@ export function useCafeteriaNavigation(
       setView((prev) => ({
         name: "details",
         cafeteriaId,
-        from: prev.name === "details" ? prev.from : prev.name,
+        from: sectionForView(prev),
       })),
   }
 }

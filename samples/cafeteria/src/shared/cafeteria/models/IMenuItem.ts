@@ -1,4 +1,4 @@
-import type { DietaryTag, MealPeriod, SpiceLevel } from "./enums"
+import type { Allergen, DietaryTag, MealPeriod, SpiceLevel } from "./enums"
 
 export interface IMenuItem {
   id: string
@@ -14,4 +14,11 @@ export interface IMenuItem {
   spiceLevel?: SpiceLevel
   sortOrder: number
   isSoldOut?: boolean
+  isSpecial?: boolean
+  ingredients?: string[]
+  allergens?: Allergen[]
+  allergensConfirmed?: boolean
+  averageRating?: number
+  ratingCount?: number
+  calories?: number
 }

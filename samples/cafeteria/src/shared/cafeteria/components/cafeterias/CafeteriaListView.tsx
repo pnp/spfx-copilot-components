@@ -1,15 +1,13 @@
 import * as React from "react"
 import {
-  Title2,
-  Body1,
   Switch,
   Dropdown,
   Option,
+  Button,
   Skeleton,
   makeStyles,
   tokens,
 } from "@fluentui/react-components"
-import { Building24Regular } from "@fluentui/react-icons"
 import { Fade, Stagger } from "@fluentui/react-motion-components-preview"
 
 import type { IListCafeteriasFilter } from "../../models"
@@ -17,19 +15,14 @@ import { getDataService } from "../../services"
 import { useDataQuery } from "../../hooks/useDataQuery"
 import ErrorState from "../common/ErrorState"
 import CardSkeleton from "../common/CardSkeleton"
-import IconChip from "../common/IconChip"
 import CafeteriaCard from "./CafeteriaCard"
+import SectionHeader from "../tools/SectionHeader"
 
 const useStyles = makeStyles({
   root: {
     display: "flex",
     flexDirection: "column",
     gap: tokens.spacingVerticalM,
-  },
-  titleRow: {
-    display: "flex",
-    alignItems: "center",
-    gap: tokens.spacingHorizontalM,
   },
   filters: {
     display: "flex",
@@ -38,8 +31,8 @@ const useStyles = makeStyles({
     flexWrap: "wrap",
   },
   grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
+    display: "flex",
+    flexDirection: "column",
     gap: tokens.spacingHorizontalM,
   },
 })
@@ -67,12 +60,10 @@ export default function CafeteriaListView(props: ICafeteriaListViewProps): React
 
   return (
     <div className={styles.root}>
-      <div className={styles.titleRow}>
-        <IconChip hue="brand">
-          <Building24Regular />
-        </IconChip>
-        <Title2>Cafeterias</Title2>
-      </div>
+      <SectionHeader
+        label={filter.openNow ? "Open right now" : "Cafeterias near you"}
+        count={query.data?.length}
+      />
 
       <div className={styles.filters}>
         <Switch
@@ -109,7 +100,7 @@ export default function CafeteriaListView(props: ICafeteriaListViewProps): React
         <ErrorState message="We couldn't load cafeterias right now." />
       )}
       {!query.loading && !query.error && query.data && query.data.length === 0 && (
-        <Body1>No cafeterias match these filters.</Body1>
+        <CafeteriaCardFallback filter={filter} onClear={() => onFilterChange({})} />
       )}
       {!query.loading && !query.error && query.data && query.data.length > 0 && (
         <div className={styles.grid}>
@@ -122,6 +113,18 @@ export default function CafeteriaListView(props: ICafeteriaListViewProps): React
           </Stagger>
         </div>
       )}
+    </div>
+  )
+}
+
+function CafeteriaCardFallback(props: {
+  filter: IListCafeteriasFilter
+  onClear: () => void
+}): React.ReactElement {
+  return (
+    <div role="status">
+      No cafeterias match these filters.{" "}
+      {(props.filter.openNow || props.filter.building) && <Button appearance="subtle" onClick={props.onClear}>Clear filters</Button>}
     </div>
   )
 }

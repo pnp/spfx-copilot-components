@@ -1,6 +1,6 @@
 import * as React from "react"
 import { TabList, Tab, makeStyles, tokens } from "@fluentui/react-components"
-import { Building24Regular, CalendarClock24Regular, Search24Regular } from "@fluentui/react-icons"
+import { FaBuilding, FaCalendarDays, FaMagnifyingGlass } from "react-icons/fa6"
 
 import type { NavSection } from "../../hooks/useCafeteriaNavigation"
 
@@ -45,13 +45,13 @@ export default function SidebarNav(props: ISidebarNavProps): React.ReactElement 
           if (data.value === "search") props.onSelectSearch()
         }}
       >
-        <Tab className={styles.tab} value="cafeterias" icon={<Building24Regular />}>
+        <Tab className={styles.tab} value="cafeterias" icon={<FaBuilding />}>
           Cafeterias
         </Tab>
-        <Tab className={styles.tab} value="menu" icon={<CalendarClock24Regular />}>
+        <Tab className={styles.tab} value="menu" icon={<FaCalendarDays />}>
           Today&apos;s Menu
         </Tab>
-        <Tab className={styles.tab} value="search" icon={<Search24Regular />}>
+        <Tab className={styles.tab} value="search" icon={<FaMagnifyingGlass />}>
           Search &amp; Compare
         </Tab>
       </TabList>

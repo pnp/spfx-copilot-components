@@ -2,24 +2,48 @@
   "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.8/schema.json",
   "version": "v1.8",
   "name": "Cafeteria Agent",
-  "description": "Find out what's for lunch, which cafeterias are open, and what dishes fit your diet and budget.",
+  "description": "Discover cafeterias, browse menus, plan the week, find suitable dishes, check allergens and specials, and rate meals.",
   "instructions": "$[file('instruction.txt')]",
   "conversation_starters": [
     {
       "title": "What's for lunch?",
-      "text": "What's for lunch today?"
+      "text": "What's for lunch at Spice Route today?"
     },
     {
       "title": "Open now",
       "text": "Which cafeterias are open right now?"
     },
     {
-      "title": "Vegan options",
-      "text": "Show me vegan options today"
+      "title": "Vegan search",
+      "text": "Find vegan dishes under 150 today."
     },
     {
-      "title": "Closing time",
-      "text": "When does the Building 4 cafeteria close?"
+      "title": "Cafeteria details",
+      "text": "Show the hours, location, and payment options for Spice Route."
+    },
+    {
+      "title": "Plan the week",
+      "text": "Show the lunch menu at Spice Route for this week."
+    },
+    {
+      "title": "Suggest lunch",
+      "text": "Suggest one vegetarian lunch under 150."
+    },
+    {
+      "title": "Allergen check",
+      "text": "Does the Paneer Butter Masala contain dairy?"
+    },
+    {
+      "title": "Find nearby",
+      "text": "Which open cafeteria is nearest to Building 7?"
+    },
+    {
+      "title": "Today's specials",
+      "text": "What are today's chef specials?"
+    },
+    {
+      "title": "Rate a dish",
+      "text": "Rate the Paneer Butter Masala four stars."
     }
   ],
   "actions": [

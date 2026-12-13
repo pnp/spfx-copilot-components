@@ -2,14 +2,22 @@
 
 ## Summary
 
-**Cafeteria** is an SPFx 1.24 Copilot Component sample that brings cafeteria listings, daily menus, dish search, and cafeteria details into Microsoft 365 Copilot. The Cafeteria Agent selects the matching tool from a natural-language request and renders an interactive result in the Copilot canvas.
+**Cafeteria** is an SPFx 1.24 Copilot Component sample that brings cafeteria discovery, menus, dish recommendations, dietary details, walking-time estimates, specials, and ratings into Microsoft 365 Copilot. The Cafeteria Agent selects the matching tool from a natural-language request and renders an interactive result in the Copilot canvas.
 
-The sample includes four tools:
+The sample includes ten tools:
 
-- **Browse cafeterias** by building or whether they are open now
-- **Show a menu** for a cafeteria and date, grouped by meal period
-- **Search menu items** by dish name, dietary requirements, price, cafeteria, or date
-- **Show cafeteria details**, including hours, floor, contact, payment methods, and closure notices
+| Tool | Purpose |
+| ---- | ------- |
+| `getListCafeteria` | Browse cafeterias by building or current open status |
+| `getMenu` | Show a cafeteria's menu for one day, grouped by meal period |
+| `searchMenuItems` | Find dishes by name, dietary requirements, price, cafeteria, or date |
+| `getCafeteriaDetails` | Show hours, floor, contact, payment methods, and closure notices |
+| `getWeeklyMenu` | Show a Monday-to-Friday menu for one cafeteria |
+| `suggestLunch` | Recommend exactly one matching lunch with selection reasons |
+| `getDishDetails` | Show ingredients and confirmed allergen information |
+| `findNearestCafeteria` | Rank cafeterias by estimated building-to-building walking time |
+| `getTodaysSpecials` | Show available chef's specials across cafeterias |
+| `rateDish` | Save a one-to-five-star dish rating |
 
 All tools use bundled synthetic data. No SharePoint lists, Microsoft Graph permissions, or other live data source are required.
 
@@ -29,7 +37,7 @@ All tools use bundled synthetic data. No SharePoint lists, Microsoft Graph permi
 
 ## Compatibility
 
-![SPFx 1.24.0-beta.5](https://img.shields.io/badge/SPFx-1.24.0--beta.5-yellow.svg)
+![SPFx 1.24.2](https://img.shields.io/badge/SPFx-1.24.2-green.svg)
 ![Node.js 22](https://img.shields.io/badge/Node.js-22.x-339933.svg)
 ![React 18](https://img.shields.io/badge/React-18-61DAFB.svg)
 
@@ -62,6 +70,7 @@ The sample uses local synthetic data and does not request additional Microsoft G
 
 | Version | Date          | Comments        |
 | ------- | ------------- | --------------- |
+| 1.1.0 | December 13, 2026 | Added weekly menus, lunch recommendations, dish details, nearest cafeteria lookup, daily specials, and dish ratings. Keep recommendations lunch-only and use the unknown-location fallback for building names without a number. Correct empty rating selection and menu date labels, and retain payment methods in cafeteria details. Preserve dietary badges and accessible dish rows, and select a populated meal tab when the initial period has no dishes. |
 | 1.0.1 | October 22, 2026 | Correct dietary matching, filter accessibility/reset, unpublished-menu messages, date retention, agent IDs, debugger host, and SPFx gallery metadata; regenerate the dependency lockfile and add nine regression tests. |
 | 1.0.0 | October 19, 2026 | Initial release |
 
@@ -97,24 +106,36 @@ The sample uses local synthetic data and does not request additional Microsoft G
 1. Upload the generated `sharepoint/solution/cafeteria.sppkg` to the tenant **App Catalog**.
 2. Select **Enable this app and add it to all sites**, then select **Enable app** to deploy the solution tenant-wide. This is required for Copilot integration.
 3. In the App Catalog, select the app and choose **Add to Teams**. This provisions the Cafeteria Agent in Copilot.
-4. In Microsoft Copilot, add or select **Cafeteria Agent** and start a new conversation to try its four tools.
+4. In Microsoft Copilot, add or select **Cafeteria Agent** and start a new conversation to try its ten tools.
 
 ## Features
 
-- **Copilot agent tool routing** — the Cafeteria Agent routes requests to the narrowest matching tool: `getListCafeteria`, `getMenu`, `searchMenuItems`, or `getCafeteriaDetails`.
+- **Copilot agent tool routing** — the Cafeteria Agent routes requests to the narrowest matching tool from its ten-tool catalog.
 - **Cafeteria discovery** — list active cafeterias, optionally filtered by building or open status.
 - **Menu browsing** — display a cafeteria's menu grouped by breakfast, lunch, and snacks.
 - **Dish search** — filter today's menu by dish name, dietary tags, maximum price, or cafeteria.
 - **Cafeteria details** — display location, hours, contact, payment options, and closure notices.
+- **Weekly planning** — display Monday-to-Friday menus and open an individual day from the week strip.
+- **Lunch recommendations** — recommend one available dish with the reasons it matched.
+- **Dish and allergen details** — show ingredients, confirmed allergens, and an always-visible allergy disclaimer.
+- **Nearby cafeterias** — rank locations by estimated walking time and current availability.
+- **Chef's specials** — show available specials across cafeterias.
+- **Dish ratings** — let an employee save a one-to-five-star rating with an in-session replacement behavior for repeated ratings. Saved ratings update subsequent menus, dish details, specials, and recommendation scores without changing the bundled seed totals.
 - **Inline and full-screen rendering** — each component supports both display modes and follows the Copilot host's theme.
 - **Synthetic data service** — bundled sample data allows offline demos without tenant data connections. The sample menu data represents today's menus only; dates without seeded menus return an unpublished-menu state.
 
 ### Suggested prompts
 
 - Which cafeterias are open now?
-- What is for lunch at the cafeteria in Building 4?
+- What is for lunch at Spice Route?
 - Find vegan dishes under 150.
-- Show me the hours and payment options for the cafeteria in Building 4.
+- Show me the hours and payment options for Spice Route.
+- What's on the menu at Spice Route this week?
+- Suggest a vegetarian lunch under 150.
+- Does the Paneer Butter Masala contain dairy?
+- Which cafeteria is nearest to Building 7?
+- What are today's chef specials?
+- Rate the Paneer Butter Masala four stars.
 
 ## References
 

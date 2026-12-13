@@ -1,21 +1,28 @@
 import * as React from "react"
-import { Button, Card, CardHeader, makeStyles, tokens } from "@fluentui/react-components"
-import { ArrowExpand24Regular } from "@fluentui/react-icons"
+import { Card, makeStyles, tokens } from "@fluentui/react-components"
 
 import type { ICafeteriaNavigation } from "../../hooks/useCafeteriaNavigation"
 import type { ICafeteriaStrings } from "../ICafeteriaProps"
 import CafeteriaContent from "./CafeteriaContent"
+import CardFooter from "../tools/CardFooter"
 
 const useStyles = makeStyles({
   root: {
     display: "flex",
     flexDirection: "column",
     gap: tokens.spacingVerticalM,
-    padding: tokens.spacingHorizontalM,
+    padding: "14px",
   },
   scrollArea: {
-    maxHeight: "420px",
+    maxHeight: "620px",
     overflowY: "auto",
+  },
+  card: {
+    backgroundColor: "transparent",
+    boxShadow: "none",
+    border: "none",
+    maxWidth: "620px",
+    margin: "0 auto",
   },
 })
 
@@ -38,22 +45,11 @@ export default function InlineShell(props: IInlineShellProps): React.ReactElemen
 
   return (
     <div className={styles.root}>
-      <Card>
-        <CardHeader
-          action={
-            <Button
-              appearance="subtle"
-              size="small"
-              icon={<ArrowExpand24Regular />}
-              onClick={props.onExpand}
-            >
-              {props.strings.ExpandButtonLabel}
-            </Button>
-          }
-        />
+      <Card className={styles.card}>
         <div className={styles.scrollArea}>
           <CafeteriaContent nav={props.nav} />
         </div>
+        {props.nav.view.name !== "rate-dish" && <CardFooter onOpenFullView={props.onExpand} />}
       </Card>
     </div>
   )

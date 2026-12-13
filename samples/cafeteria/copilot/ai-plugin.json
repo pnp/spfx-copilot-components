@@ -3,7 +3,7 @@
   "schema_version": "v2.4",
   "namespace": "cafeteria",
   "name_for_human": "Cafeteria Agent",
-  "description_for_human": "Browse cafeterias, today's menu, and dietary/price filters right in the Copilot conversation.",
-  "description_for_model": "Answers employee questions about workplace cafeterias: which are open now, today's menu grouped by breakfast/lunch/snacks, dishes matching dietary tags or a price limit, and a cafeteria's hours, floor, contact, and closure notices. Always call the matching tool rather than answering from memory, since cafeteria and menu data changes daily.",
+  "description_for_human": "Discover cafeterias, browse daily and weekly menus, find dishes, check allergens and specials, get recommendations, and rate meals.",
+  "description_for_model": "Answers employee questions using ten cafeteria tools: list cafeterias; show a daily menu; search dishes; show cafeteria details; show a working-week menu; suggest exactly one lunch; show dish ingredients and allergens; find the nearest cafeteria; list today's specials; and save a dish rating. Always call the matching tool rather than answering from memory, since cafeteria and menu data changes daily.",
   "contact_email": "publisher@contoso.com"
 }
