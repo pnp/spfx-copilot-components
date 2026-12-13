@@ -134,6 +134,11 @@ export default function MenuView(props: IMenuViewProps): React.ReactElement {
   )
 
   const status = cafeteria ? getOpenStatus(cafeteria) : undefined
+  const menuItems = menuQuery.data?.items ?? []
+  const activePeriod = menuItems.some((item) => item.mealPeriod === selectedPeriod)
+    ? selectedPeriod
+    : MEAL_PERIOD_ORDER.find((period) => menuItems.some((item) => item.mealPeriod === period))
+      ?? selectedPeriod
 
   return (
     <div className={styles.root}>
@@ -207,12 +212,12 @@ export default function MenuView(props: IMenuViewProps): React.ReactElement {
               <>
                 <div className={styles.mealTabs} role="group" aria-label="Meal">
                   {MEAL_PERIOD_ORDER.map((period) => {
-                    const count = (menuQuery.data?.items ?? []).filter((item) => item.mealPeriod === period).length
+                    const count = menuItems.filter((item) => item.mealPeriod === period).length
                     return (
                       <ToggleButton
                         key={period}
                         className={styles.mealTab}
-                        checked={selectedPeriod === period}
+                        checked={activePeriod === period}
                         disabled={count === 0}
                         onClick={() => setSelectedPeriod(period)}
                       >
@@ -221,7 +226,7 @@ export default function MenuView(props: IMenuViewProps): React.ReactElement {
                     )
                   })}
                 </div>
-                <MenuBoard items={(menuQuery.data?.items ?? []).filter((item) => item.mealPeriod === selectedPeriod)} />
+                <MenuBoard items={menuItems.filter((item) => item.mealPeriod === activePeriod)} />
                 <div className={styles.disclaimer}>
                   <AllergyDisclaimer />
                 </div>

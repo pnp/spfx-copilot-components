@@ -6,6 +6,7 @@ import type { IMenuItem } from "../../models"
 import { ccVars, ccVisualTokens } from "../../theme/tokens"
 import FoodImage from "../tools/FoodImage"
 import VegMark from "../tools/VegMark"
+import DietaryBadge from "./DietaryBadge"
 
 const useStyles = makeStyles({
   row: {
@@ -58,13 +59,9 @@ export interface IDishRowProps {
 export default function DishRow(props: IDishRowProps): React.ReactElement {
   const styles = useStyles()
   const { item } = props
-  return (
-    <Button
-      appearance="transparent"
-      className={`${styles.row} ${item.isSoldOut ? styles.soldOut : ""}`}
-      onClick={() => props.onSelect?.(item)}
-      aria-label={`${item.title}, ₹${item.price}${item.isSoldOut ? ", sold out" : ""}`}
-    >
+  const className = `${styles.row} ${item.isSoldOut ? styles.soldOut : ""}`
+  const content = (
+    <>
       <FoodImage name={item.title} imageUrl={item.imageUrl} width={64} height={64} soldOut={item.isSoldOut} />
       <div className={styles.copy}>
         <div className={styles.name}>
@@ -73,6 +70,7 @@ export default function DishRow(props: IDishRowProps): React.ReactElement {
         </div>
         {item.description && <Caption1 className={styles.description}>{item.description}</Caption1>}
         <div className={styles.meta}>
+          {item.dietaryTags.map((tag) => <DietaryBadge key={tag} tag={tag} />)}
           {item.isSpecial && <Badge appearance="filled" color="danger" size="small">Chef&apos;s special</Badge>}
           {item.isSoldOut && <Badge appearance="filled" color="subtle" size="small">Sold out</Badge>}
           {item.averageRating !== undefined && (item.ratingCount ?? 0) >= 5 && (
@@ -83,6 +81,18 @@ export default function DishRow(props: IDishRowProps): React.ReactElement {
         </div>
       </div>
       <Caption1 className={styles.price}>₹{item.price}</Caption1>
+    </>
+  )
+
+  return props.onSelect ? (
+    <Button
+      appearance="transparent"
+      className={className}
+      onClick={() => props.onSelect?.(item)}
+    >
+      {content}
     </Button>
+  ) : (
+    <div className={className}>{content}</div>
   )
 }
