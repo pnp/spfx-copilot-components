@@ -120,7 +120,7 @@ The sample uses local synthetic data and does not request additional Microsoft G
 - **Dish and allergen details** — show ingredients, confirmed allergens, and an always-visible allergy disclaimer.
 - **Nearby cafeterias** — rank locations by estimated walking time and current availability.
 - **Chef's specials** — show available specials across cafeterias.
-- **Dish ratings** — let an employee save a one-to-five-star rating with an in-session replacement behavior for repeated ratings.
+- **Dish ratings** — let an employee save a one-to-five-star rating with an in-session replacement behavior for repeated ratings. Saved ratings update subsequent menus, dish details, specials, and recommendation scores without changing the bundled seed totals.
 - **Inline and full-screen rendering** — each component supports both display modes and follows the Copilot host's theme.
 - **Synthetic data service** — bundled sample data allows offline demos without tenant data connections. The sample menu data represents today's menus only; dates without seeded menus return an unpublished-menu state.
 

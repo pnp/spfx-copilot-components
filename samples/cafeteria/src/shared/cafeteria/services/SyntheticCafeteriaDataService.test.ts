@@ -1,5 +1,5 @@
 import { SyntheticCafeteriaDataService } from "./SyntheticCafeteriaDataService"
-import { NORTHSIDE_KITCHEN_ID, SPICE_ROUTE_ID } from "./seedData"
+import { NORTHSIDE_KITCHEN_ID, SEED_TODAYS_MENU_ITEMS, SPICE_ROUTE_ID } from "./seedData"
 import { getOpenStatus } from "./openStatus"
 import type { IMenuItem } from "../models"
 
@@ -147,5 +147,56 @@ describe("SyntheticCafeteriaDataService", () => {
 
     expect(receipt.stars).toBe(5)
     expect(receipt.ratingCount).toBe(firstReceipt.ratingCount)
+  })
+
+  it("applies a saved rating to every dish read without changing seed totals", async () => {
+    const item = SEED_TODAYS_MENU_ITEMS[SPICE_ROUTE_ID]
+      .find((candidate) => candidate.title === "Paneer Butter Masala")!
+    const seedCount = item.ratingCount!
+    const seedAverage = item.averageRating!
+    const save = service.rateDish({ menuItemId: item.id, stars: 1 })
+    jest.runAllTimers()
+    const receipt = await save
+    const excluded = Object.keys(SEED_TODAYS_MENU_ITEMS).reduce<string[]>(
+      (ids, cafeteriaId) => ids.concat(SEED_TODAYS_MENU_ITEMS[cafeteriaId]
+        .filter((candidate) => candidate.id !== item.id)
+        .map((candidate) => candidate.id)),
+      [],
+    )
+    const reads = Promise.all([
+      service.getMenu({ cafeteriaId: SPICE_ROUTE_ID }),
+      service.searchMenuItems({ cafeteriaId: SPICE_ROUTE_ID }),
+      service.getWeeklyMenu({ cafeteriaId: SPICE_ROUTE_ID }),
+      service.getDishDetails({ menuItemId: item.id }),
+      service.getTodaysSpecials({}),
+      service.suggestLunch({ excludeDishIds: excluded }),
+    ])
+    jest.runAllTimers()
+    const [menu, search, week, details, specials, suggestion] = await reads
+    const results = [
+      receipt.item,
+      menu.items.find((candidate) => candidate.id === item.id),
+      search[0].items.find((candidate) => candidate.id === item.id),
+      week.find((day) => day.published)?.items.find((candidate) => candidate.id === item.id),
+      details[0],
+      specials.find((special) => special.item.id === item.id)?.item,
+      suggestion?.item,
+    ]
+    for (const result of results) {
+      expect(result?.ratingCount).toBe(seedCount + 1)
+      expect(result?.averageRating).toBeCloseTo((seedAverage * seedCount + 1) / (seedCount + 1))
+    }
+    expect(suggestion?.reasons).toContain(`Rated ${receipt.averageRating!.toFixed(1)}/5`)
+
+    const replace = service.rateDish({ menuItemId: item.id, stars: 5 })
+    jest.runAllTimers()
+    await replace
+    const subsequent = service.getDishDetails({ menuItemId: item.id })
+    jest.runAllTimers()
+    const [updated] = await subsequent
+    expect(updated.ratingCount).toBe(seedCount + 1)
+    expect(updated.averageRating).toBeCloseTo((seedAverage * seedCount + 5) / (seedCount + 1))
+    expect(item.ratingCount).toBe(seedCount)
+    expect(item.averageRating).toBe(seedAverage)
   })
 })

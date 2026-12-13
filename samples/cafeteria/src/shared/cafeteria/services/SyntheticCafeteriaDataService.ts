@@ -63,8 +63,21 @@ function delay<T>(value: T): Promise<T> {
   return new Promise((resolve) => setTimeout(() => resolve(value), ARTIFICIAL_DELAY_MS))
 }
 
+function withSessionRating(item: IMenuItem): IMenuItem {
+  const ratings = ratingsByDish.get(item.id)
+  if (!ratings?.length) return item
+
+  const seedCount = item.ratingCount ?? 0
+  const seedTotal = (item.averageRating ?? 0) * seedCount
+  const ratingCount = seedCount + ratings.length
+  const averageRating = ratingCount >= 5
+    ? (seedTotal + ratings.reduce((total, rating) => total + rating, 0)) / ratingCount
+    : undefined
+  return { ...item, ratingCount, averageRating }
+}
+
 function sortItems(items: IMenuItem[]): IMenuItem[] {
-  return [...items].sort((a, b) => {
+  return items.map(withSessionRating).sort((a, b) => {
     const mealDiff = MEAL_PERIOD_ORDER.indexOf(a.mealPeriod) - MEAL_PERIOD_ORDER.indexOf(b.mealPeriod)
     return mealDiff !== 0 ? mealDiff : a.sortOrder - b.sortOrder
   })
@@ -187,7 +200,7 @@ export class SyntheticCafeteriaDataService implements ICafeteriaDataService {
       if (openMinutes === undefined || openMinutes <= 20) return
 
       const items = SEED_TODAYS_MENU_ITEMS[cafeteria.id] ?? []
-      items.forEach((item) => candidates.push({ cafeteria, item }))
+      items.forEach((item) => candidates.push({ cafeteria, item: withSessionRating(item) }))
     })
     const eligible = candidates.filter(({ item }) => {
       if (item.mealPeriod !== "Lunch" || item.isSoldOut || excluded.has(item.id)) return false
@@ -236,7 +249,7 @@ export class SyntheticCafeteriaDataService implements ICafeteriaDataService {
       items = items.filter((item) => item.cafeteriaId === args.cafeteriaId)
     }
 
-    return delay(items)
+    return delay(items.map(withSessionRating))
   }
 
   public async findNearestCafeteria(
@@ -272,7 +285,7 @@ export class SyntheticCafeteriaDataService implements ICafeteriaDataService {
       if (args.openNow && !getOpenStatus(cafeteria).isOpen) return specials
       const cafeteriaSpecials = (SEED_TODAYS_MENU_ITEMS[cafeteria.id] ?? [])
         .filter((item) => item.isSpecial && !item.isSoldOut)
-        .map((item) => ({ cafeteria, item }))
+        .map((item) => ({ cafeteria, item: withSessionRating(item) }))
       return specials.concat(cafeteriaSpecials)
     }, [])
     return delay(results)
@@ -304,13 +317,12 @@ export class SyntheticCafeteriaDataService implements ICafeteriaDataService {
     const ratings = ratingsByDish.get(item.id) ?? []
     ratings[0] = args.stars
     ratingsByDish.set(item.id, ratings)
-    const previousCount = item.ratingCount ?? 0
-    const previousTotal = (item.averageRating ?? 0) * previousCount
-    const ratingCount = previousCount + ratings.length
-    const averageRating = ratingCount >= 5
-      ? (previousTotal + ratings.reduce((total, rating) => total + rating, 0)) / ratingCount
-      : undefined
-
-    return delay({ item, stars: args.stars, averageRating, ratingCount })
+    const ratedItem = withSessionRating(item)
+    return delay({
+      item: ratedItem,
+      stars: args.stars,
+      averageRating: ratedItem.averageRating,
+      ratingCount: ratedItem.ratingCount ?? 0,
+    })
   }
 }

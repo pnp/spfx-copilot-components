@@ -11,7 +11,7 @@
       "The sample uses bundled synthetic data, supports inline and full-screen display modes, and requires no live SharePoint or Microsoft Graph connection."
     ],
     "creationDateTime": "2026-10-19",
-    "updateDateTime": "2026-12-12",
+    "updateDateTime": "2026-12-13",
     "products": [
       "SharePoint",
       "Microsoft Copilot"
