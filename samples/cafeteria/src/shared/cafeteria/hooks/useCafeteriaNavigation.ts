@@ -36,6 +36,7 @@ export interface ICafeteriaNavigation {
   goToMenu: (cafeteriaId: string, date?: string) => void
   goToSearch: () => void
   goToDetails: (cafeteriaId: string) => void
+  goToDishDetails: (menuItemId: string) => void
 }
 
 /**
@@ -82,6 +83,7 @@ export function useCafeteriaNavigation(
     goToCafeterias: () => setView({ name: "cafeterias" }),
     goToMenu: (cafeteriaId: string, date?: string) => setView({ name: "menu", cafeteriaId, date }),
     goToSearch: () => setView({ name: "search" }),
+    goToDishDetails: (menuItemId: string) => setView({ name: "dish-details", args: { menuItemId } }),
     goToDetails: (cafeteriaId: string) =>
       setView((prev) => ({
         name: "details",

@@ -66,7 +66,7 @@ export default function CafeteriaContent(props: ICafeteriaContentProps): React.R
       content = <WeeklyMenuView args={view.args} onSelectDay={nav.goToMenu} />
       break
     case "suggest-lunch":
-      content = <SuggestLunchView args={view.args} onViewMenu={nav.goToMenu} />
+      content = <SuggestLunchView args={view.args} onViewDishDetails={nav.goToDishDetails} />
       break
     case "dish-details":
       content = <DishDetailsView args={view.args} />

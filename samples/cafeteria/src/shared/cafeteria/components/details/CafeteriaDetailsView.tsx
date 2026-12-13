@@ -23,6 +23,7 @@ import {
   todayWeekdayInZone,
 } from "../../services"
 import { useDataQuery } from "../../hooks/useDataQuery"
+import { minutesInZone } from "../../services/openStatus"
 import { ccVars, ccVisualTokens } from "../../theme/tokens"
 import ErrorState from "../common/ErrorState"
 import LoadingState from "../common/LoadingState"
@@ -135,13 +136,13 @@ function formatTime(time: string): string {
 
 function closeMessage(
   hours: [string, string] | undefined,
+  timeZone: string,
 ): { title: string; detail?: string } {
   if (!hours) return { title: "Closed today" }
   const now = new Date()
   const [hour, minute] = hours[1].split(":").map(Number)
-  const closes = new Date(now)
-  closes.setHours(hour, minute, 0, 0)
-  const remaining = Math.max(0, Math.round((closes.getTime() - now.getTime()) / 60_000))
+  const remaining = Math.max(0, hour * 60 + minute - minutesInZone(now, timeZone))
+  if (remaining === 0) return { title: "Closed for today" }
   const duration = remaining >= 60
     ? `${Math.floor(remaining / 60)}h${remaining % 60 ? ` ${remaining % 60}m` : ""} from now.`
     : `${remaining}m from now.`
@@ -170,7 +171,7 @@ export default function CafeteriaDetailsView(
   const today = todayWeekdayInZone(cafeteria.timeZone)
   const todayHours = cafeteria.openingHours[today]
   const status = getOpenStatus(cafeteria)
-  const answer = closeMessage(todayHours)
+  const answer = closeMessage(todayHours, cafeteria.timeZone)
   const facilities = [
     "Cashless",
     "Barista bar",

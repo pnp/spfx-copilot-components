@@ -44,6 +44,7 @@ import type {
   ISuggestLunchArgs,
 } from "../../models"
 import { getDataService, getOpenStatus, todayIsoDateInZone } from "../../services"
+import { getMealServiceStatus } from "../../services/servingWindows"
 import AllergyDisclaimer from "../common/AllergyDisclaimer"
 import ErrorState from "../common/ErrorState"
 import DietaryBadge from "../menu/DietaryBadge"
@@ -558,7 +559,7 @@ export function WeeklyMenuView(props: {
 
 export function SuggestLunchView(props: {
   args: ISuggestLunchArgs
-  onViewMenu: (cafeteriaId: string) => void
+  onViewDishDetails: (menuItemId: string) => void
 }): React.ReactElement {
   const styles = useStyles()
   const [excluded, setExcluded] = React.useState<string[]>([
@@ -622,7 +623,7 @@ export function SuggestLunchView(props: {
             >
               Suggest another
             </Button>
-            <Button onClick={() => props.onViewMenu(data.cafeteria.id)}>
+            <Button onClick={() => props.onViewDishDetails(data.item.id)}>
               Allergens &amp; details
             </Button>
           </div>
@@ -860,12 +861,13 @@ export function TodaysSpecialsView(props: {
       />
     )
   }
-  const servingNow = data.filter(
-    ({ cafeteria }) => getOpenStatus(cafeteria).isOpen,
-  )
-  const laterToday = data.filter(
-    ({ cafeteria }) => !getOpenStatus(cafeteria).isOpen,
-  )
+  const classified = data.map((special) => ({
+    ...special,
+    status: getMealServiceStatus(special.cafeteria, special.item.mealPeriod),
+  }))
+  const servingNow = classified.filter(({ status }) => status === "current")
+  const laterToday = classified.filter(({ status }) => status === "upcoming")
+  const unavailable = classified.filter(({ status }) => status === "finished" || status === "closed")
 
   return (
     <div className={styles.root}>
@@ -899,6 +901,22 @@ export function TodaysSpecialsView(props: {
                 item={item}
                 cafeteriaName={cafeteria.title}
                 servingText={item.mealPeriod}
+                onSelect={() => props.onViewMenu(cafeteria.id)}
+              />
+            ))}
+          </div>
+        </>
+      )}
+      {unavailable.length > 0 && (
+        <>
+          <SectionHeader label='Finished or unavailable today' count={unavailable.length} />
+          <div className={styles.specialGrid}>
+            {unavailable.map(({ cafeteria, item, status }) => (
+              <DishTile
+                key={item.id}
+                item={item}
+                cafeteriaName={cafeteria.title}
+                servingText={status === "finished" ? "Service finished" : "Closed today"}
                 onSelect={() => props.onViewMenu(cafeteria.id)}
               />
             ))}

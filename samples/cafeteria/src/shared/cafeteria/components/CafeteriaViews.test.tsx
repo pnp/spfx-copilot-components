@@ -3,10 +3,20 @@ jest.mock("./menu/MenuView", () => ({
   __esModule: true,
   default: jest.fn(() => null),
 }))
+jest.mock("@fluentui/react-components", () => {
+  const actual = jest.requireActual<typeof import("@fluentui/react-components")>("@fluentui/react-components")
+  const react = jest.requireActual<typeof import("react")>("react")
+  return {
+    ...actual,
+    SearchBox: jest.fn((props) => react.createElement(actual.SearchBox, props)),
+    Button: jest.fn((props) => react.createElement(actual.Button, props)),
+  }
+})
 
 import * as React from "react"
 import { renderToStaticMarkup } from "react-dom/server"
-import type { ICafeteriaNavigation } from "../hooks/useCafeteriaNavigation"
+import { Button, SearchBox } from "@fluentui/react-components"
+import { useCafeteriaNavigation, type ICafeteriaNavigation } from "../hooks/useCafeteriaNavigation"
 import { useDataQuery } from "../hooks/useDataQuery"
 import { SEED_CAFETERIAS, SEED_TODAYS_MENU_ITEMS, NORTHSIDE_KITCHEN_ID, SPICE_ROUTE_ID } from "../services/seedData"
 import CafeteriaContent from "./shell/CafeteriaContent"
@@ -18,10 +28,15 @@ import OpenStatusBadge from "./cafeterias/OpenStatusBadge"
 import CafeteriaDetailsView from "./details/CafeteriaDetailsView"
 import RatingInput from "./tools/RatingInput"
 import { TodaysSpecialsView, WeeklyMenuView } from "./tools/ToolViews"
+import DashboardShell from "./shell/DashboardShell"
+import NowServingBoard from "./tools/NowServingBoard"
+import DishPanel from "./tools/DishPanel"
 import * as servingWindows from "../services/servingWindows"
 
 const mockQuery = useDataQuery as jest.MockedFunction<typeof useDataQuery>
 const mockMenuView = MenuView as jest.MockedFunction<typeof MenuView>
+const mockButton = Button as jest.MockedFunction<typeof Button>
+const mockSearchBox = SearchBox as jest.MockedFunction<typeof SearchBox>
 
 describe("Cafeteria views", () => {
   beforeEach(() => {
@@ -40,6 +55,7 @@ describe("Cafeteria views", () => {
       goToMenu: jest.fn(),
       goToSearch: jest.fn(),
       goToDetails: jest.fn(),
+      goToDishDetails: jest.fn(),
     }
 
     renderToStaticMarkup(<CafeteriaContent nav={nav} />)
@@ -212,4 +228,107 @@ describe("Cafeteria views", () => {
       }
     },
   )
+
+  it("uses the campus clock for the serving board and the cafeteria clock for closing", () => {
+    jest.useFakeTimers()
+    jest.setSystemTime(new Date("2026-10-22T12:00:00Z"))
+    try {
+      const board = renderToStaticMarkup(<NowServingBoard />)
+      expect(board).toContain(">Snacks<")
+      expect(board).toContain("30m left")
+      expect(board).toContain("65.78947368421053%")
+
+      mockQuery.mockReturnValueOnce({ data: SEED_CAFETERIAS[0], loading: false, error: undefined })
+      const details = renderToStaticMarkup(
+        <CafeteriaDetailsView cafeteriaId={SPICE_ROUTE_ID} onViewMenu={jest.fn()} />,
+      )
+      expect(details).toContain("3h 30m from now.")
+    } finally {
+      jest.useRealTimers()
+    }
+  })
+
+  it.each([
+    ["Asia/Kolkata", "Snacks"],
+    ["America/New_York", "Breakfast"],
+  ])("selects the current meal in %s rather than the viewer's time zone", (timeZone, meal) => {
+    jest.useFakeTimers()
+    jest.setSystemTime(new Date("2026-10-22T12:00:00Z"))
+    try {
+      const RealMenuView = jest.requireActual<typeof import("./menu/MenuView")>("./menu/MenuView").default
+      mockQuery.mockReturnValueOnce({
+        data: [{ ...SEED_CAFETERIAS[0], timeZone }], loading: false, error: undefined,
+      })
+      mockQuery.mockReturnValueOnce({
+        data: { published: true, items: SEED_TODAYS_MENU_ITEMS[SPICE_ROUTE_ID] },
+        loading: false, error: undefined,
+      })
+      const html = renderToStaticMarkup(
+        <RealMenuView cafeteriaId={SPICE_ROUTE_ID} onCafeteriaChange={jest.fn()}
+          onDateChange={jest.fn()} onViewDetails={jest.fn()} />,
+      )
+      const selected = html.match(/<button\b[^>]*aria-pressed="true"[^>]*>[\s\S]*?<\/button>/g)
+      expect(selected).toHaveLength(1)
+      expect(selected?.[0]).toContain(meal)
+    } finally {
+      jest.useRealTimers()
+    }
+  })
+
+  it("does not label finished lunch specials as current or upcoming service", () => {
+    jest.useFakeTimers()
+    jest.setSystemTime(new Date("2026-10-22T13:30:00Z"))
+    try {
+      const cafeteria = SEED_CAFETERIAS[0]
+      const item = SEED_TODAYS_MENU_ITEMS[SPICE_ROUTE_ID].find((entry) => entry.mealPeriod === "Lunch")!
+      mockQuery.mockReturnValue({ data: [{ cafeteria, item }], loading: false, error: undefined })
+      const html = renderToStaticMarkup(<TodaysSpecialsView args={{}} onViewMenu={jest.fn()} />)
+      expect(html).toContain("0 chef&#x27;s specials serving now")
+      expect(html).toContain("0 more later today")
+      expect(html).toContain("Service finished")
+      const panel = renderToStaticMarkup(<DishPanel onOpenMenu={jest.fn()} />)
+      expect(panel).not.toContain(item.title)
+    } finally {
+      jest.useRealTimers()
+    }
+  })
+
+  it("keeps a usable dashboard search route after opening a menu", () => {
+    let navigation: ICafeteriaNavigation | undefined
+    const goToSearch = jest.fn()
+    const setSearchFilter = jest.fn()
+    const CaptureShell = (): React.ReactElement => {
+      const nav = useCafeteriaNavigation({ name: "menu", cafeteriaId: SPICE_ROUTE_ID }, {}, {})
+      navigation = { ...nav, goToSearch, setSearchFilter }
+      return <DashboardShell siteTitle="" userDisplayName="" strings={{
+        AppTitle: "", GreetingPrefix: "", ExpandButtonLabel: "",
+      }} nav={navigation} />
+    }
+    mockQuery.mockReturnValue({ data: [], loading: false, error: undefined })
+    renderToStaticMarkup(<CaptureShell />)
+    const props = mockSearchBox.mock.calls[0][0]
+    expect(props.disabled).not.toBe(true)
+    expect(props.onFocus).toBe(navigation?.goToSearch)
+    props.onChange?.({} as React.ChangeEvent<HTMLInputElement>, { value: "soup" })
+    expect(setSearchFilter).toHaveBeenCalledWith({ query: "soup" })
+    expect(goToSearch).toHaveBeenCalled()
+  })
+
+  it("opens the recommended dish's details instead of its cafeteria menu", () => {
+    const cafeteria = SEED_CAFETERIAS[0]
+    const item = SEED_TODAYS_MENU_ITEMS[SPICE_ROUTE_ID][0]
+    const goToDishDetails = jest.fn()
+    const goToMenu = jest.fn()
+    mockQuery.mockReturnValue({ data: { cafeteria, item, reasons: [] }, loading: false, error: undefined })
+    const CaptureContent = (): React.ReactElement => {
+      const nav = useCafeteriaNavigation({ name: "suggest-lunch", args: {} }, {}, {})
+      return <CafeteriaContent nav={{ ...nav, goToDishDetails, goToMenu }} />
+    }
+    renderToStaticMarkup(<CaptureContent />)
+    const button = mockButton.mock.calls.find(([props]) => props.children === "Allergens & details")?.[0]
+    expect(button?.onClick).toBeDefined()
+    button?.onClick?.({} as React.MouseEvent<HTMLButtonElement & HTMLAnchorElement>)
+    expect(goToDishDetails).toHaveBeenCalledWith(item.id)
+    expect(goToMenu).not.toHaveBeenCalled()
+  })
 })

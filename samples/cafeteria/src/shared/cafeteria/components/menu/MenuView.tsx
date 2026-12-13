@@ -108,8 +108,7 @@ export interface IMenuViewProps {
 export default function MenuView(props: IMenuViewProps): React.ReactElement {
   const styles = useStyles()
   const { cafeteriaId, date, onCafeteriaChange, onDateChange, onViewDetails } = props
-  const servingPeriod = getServingWindow(new Date())?.mealPeriod ?? "Lunch"
-  const [selectedPeriod, setSelectedPeriod] = React.useState<MealPeriod>(servingPeriod)
+  const [selectedPeriod, setSelectedPeriod] = React.useState<MealPeriod>()
 
   const cafeteriasQuery = useDataQuery(() => getDataService().listCafeterias(), [])
   const cafeteria = React.useMemo(
@@ -135,10 +134,11 @@ export default function MenuView(props: IMenuViewProps): React.ReactElement {
 
   const status = cafeteria ? getOpenStatus(cafeteria) : undefined
   const menuItems = menuQuery.data?.items ?? []
-  const activePeriod = menuItems.some((item) => item.mealPeriod === selectedPeriod)
-    ? selectedPeriod
+  const preferredPeriod = selectedPeriod ?? getServingWindow(new Date(), cafeteria?.timeZone)?.mealPeriod ?? "Lunch"
+  const activePeriod = menuItems.some((item) => item.mealPeriod === preferredPeriod)
+    ? preferredPeriod
     : MEAL_PERIOD_ORDER.find((period) => menuItems.some((item) => item.mealPeriod === period))
-      ?? selectedPeriod
+      ?? preferredPeriod
 
   return (
     <div className={styles.root}>

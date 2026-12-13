@@ -1,4 +1,7 @@
-import type { MealPeriod } from "../models"
+import type { ICafeteria, MealPeriod } from "../models"
+import { getOpenStatus, minutesInZone } from "./openStatus"
+
+export const CAMPUS_TIME_ZONE = "Asia/Kolkata"
 
 export interface IServingWindow {
   mealPeriod: MealPeriod
@@ -18,8 +21,8 @@ export function minuteOfDay(time: string): number {
   return hours * 60 + minutes
 }
 
-export function getServingWindow(now: Date): IServingWindow | undefined {
-  const current = now.getHours() * 60 + now.getMinutes()
+export function getServingWindow(now: Date, timeZone = CAMPUS_TIME_ZONE): IServingWindow | undefined {
+  const current = minutesInZone(now, timeZone)
   return CAMPUS_SERVING_WINDOWS.find(
     (window) =>
       current >= minuteOfDay(window.start) &&
@@ -27,7 +30,24 @@ export function getServingWindow(now: Date): IServingWindow | undefined {
   )
 }
 
-export function getNextServingWindow(now: Date): IServingWindow | undefined {
-  const current = now.getHours() * 60 + now.getMinutes()
+export function getNextServingWindow(now: Date, timeZone = CAMPUS_TIME_ZONE): IServingWindow | undefined {
+  const current = minutesInZone(now, timeZone)
   return CAMPUS_SERVING_WINDOWS.find((window) => minuteOfDay(window.start) > current)
+}
+
+export function getMealServiceStatus(
+  cafeteria: ICafeteria,
+  mealPeriod: MealPeriod,
+  now: Date = new Date(),
+): "current" | "upcoming" | "finished" | "closed" {
+  const status = getOpenStatus(cafeteria, now)
+  const window = CAMPUS_SERVING_WINDOWS.find((entry) => entry.mealPeriod === mealPeriod)
+  if (!cafeteria.isActive || status.closureNotice || !status.todayHours || !window) return "closed"
+
+  const start = Math.max(minuteOfDay(window.start), minuteOfDay(status.todayHours[0]))
+  const end = Math.min(minuteOfDay(window.end), minuteOfDay(status.todayHours[1]))
+  if (start >= end) return "closed"
+  const current = minutesInZone(now, cafeteria.timeZone)
+  if (current >= end) return "finished"
+  return current < start ? "upcoming" : "current"
 }

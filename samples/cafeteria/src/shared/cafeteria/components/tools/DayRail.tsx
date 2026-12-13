@@ -2,7 +2,8 @@ import * as React from "react"
 import { makeStyles, tokens } from "@fluentui/react-components"
 
 import type { IServingWindow } from "../../services/servingWindows"
-import { minuteOfDay } from "../../services/servingWindows"
+import { CAMPUS_TIME_ZONE, minuteOfDay } from "../../services/servingWindows"
+import { minutesInZone } from "../../services/openStatus"
 import { ccVars } from "../../theme/tokens"
 
 const useStyles = makeStyles({
@@ -38,7 +39,7 @@ export default function DayRail(props: {
   const styles = useStyles()
   const start = 5 * 60
   const end = 24 * 60
-  const current = props.now.getHours() * 60 + props.now.getMinutes()
+  const current = minutesInZone(props.now, CAMPUS_TIME_ZONE)
   const percent = (value: number): number =>
     ((Math.max(start, Math.min(end, value)) - start) / (end - start)) * 100
 

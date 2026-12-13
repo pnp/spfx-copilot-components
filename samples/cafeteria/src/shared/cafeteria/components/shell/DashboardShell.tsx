@@ -143,9 +143,14 @@ export default function DashboardShell(props: IDashboardShellProps): React.React
           <Caption1 className={styles.location}>Bengaluru campus · Employee dining</Caption1>
           <SearchBox
             className={styles.search}
-            placeholder="Search dishes or cafeterias"
-            disabled
-            aria-label="Search dishes or cafeterias"
+            placeholder="Search dishes"
+            value={nav.searchFilter.query ?? ""}
+            onChange={(_, data) => {
+              nav.setSearchFilter({ ...nav.searchFilter, query: data.value })
+              nav.goToSearch()
+            }}
+            onFocus={nav.goToSearch}
+            aria-label="Search dishes"
           />
           <Caption1 className={styles.location}>{props.userDisplayName}</Caption1>
         </div>

@@ -3,11 +3,13 @@ import { Caption1, makeStyles, tokens } from "@fluentui/react-components"
 
 import { ccVars, ccVisualTokens } from "../../theme/tokens"
 import {
+  CAMPUS_TIME_ZONE,
   CAMPUS_SERVING_WINDOWS,
   getNextServingWindow,
   getServingWindow,
   minuteOfDay,
 } from "../../services/servingWindows"
+import { minutesInZone } from "../../services/openStatus"
 import DayRail from "./DayRail"
 
 const useStyles = makeStyles({
@@ -43,13 +45,6 @@ const useStyles = makeStyles({
   dim: { color: ccVars.boardMuted },
 })
 
-function formatTime(date: Date): string {
-  return new Intl.DateTimeFormat(undefined, {
-    hour: "numeric",
-    minute: date.getMinutes() === 0 ? undefined : "2-digit",
-  }).format(date)
-}
-
 function formatClock(time: string): string {
   const [hour, minute] = time.split(":").map(Number)
   return `${hour % 12 || 12}${minute ? `:${minute < 10 ? "0" : ""}${minute}` : ""} ${hour >= 12 ? "PM" : "AM"}`
@@ -65,11 +60,7 @@ export default function NowServingBoard(props: { showLabels?: boolean }): React.
 
   const meal = getServingWindow(now)
   const nextMeal = getNextServingWindow(now)
-  const end = meal ? new Date(now) : undefined
-  if (end && meal) {
-    end.setHours(Math.floor(minuteOfDay(meal.end) / 60), minuteOfDay(meal.end) % 60, 0, 0)
-  }
-  const remaining = end ? Math.max(0, Math.round((end.getTime() - now.getTime()) / 60_000)) : 0
+  const remaining = meal ? Math.max(0, minuteOfDay(meal.end) - minutesInZone(now, CAMPUS_TIME_ZONE)) : 0
   const remainingLabel = remaining >= 60
     ? `${Math.floor(remaining / 60)}h${remaining % 60 ? ` ${remaining % 60}m` : ""} left`
     : `${remaining}m left`
@@ -83,8 +74,8 @@ export default function NowServingBoard(props: { showLabels?: boolean }): React.
         <Caption1 className={styles.dim}>· Campus</Caption1>
         <span className={styles.spacer} />
         <Caption1>
-          {meal && end
-            ? <>till <strong className={styles.meal}>{formatTime(end)}</strong> · {remainingLabel}</>
+          {meal
+            ? <>till <strong className={styles.meal}>{formatClock(meal.end)}</strong> · {remainingLabel}</>
             : nextMeal
               ? <>next <strong className={styles.meal}>{nextMeal.mealPeriod}</strong> at {formatClock(nextMeal.start)}</>
               : "Done for today"}

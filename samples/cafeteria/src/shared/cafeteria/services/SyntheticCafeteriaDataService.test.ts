@@ -1,6 +1,7 @@
 import { SyntheticCafeteriaDataService } from "./SyntheticCafeteriaDataService"
-import { NORTHSIDE_KITCHEN_ID, SEED_TODAYS_MENU_ITEMS, SPICE_ROUTE_ID } from "./seedData"
+import { NORTHSIDE_KITCHEN_ID, SEED_CAFETERIAS, SEED_TODAYS_MENU_ITEMS, SPICE_ROUTE_ID } from "./seedData"
 import { getOpenStatus } from "./openStatus"
+import { getMealServiceStatus, getNextServingWindow, getServingWindow } from "./servingWindows"
 import type { IMenuItem } from "../models"
 
 describe("SyntheticCafeteriaDataService", () => {
@@ -198,5 +199,39 @@ describe("SyntheticCafeteriaDataService", () => {
     expect(updated.averageRating).toBeCloseTo((seedAverage * seedCount + 5) / (seedCount + 1))
     expect(item.ratingCount).toBe(seedCount)
     expect(item.averageRating).toBe(seedAverage)
+  })
+
+  it("uses explicit campus and cafeteria zones for meal windows", () => {
+    const now = new Date("2026-10-22T12:00:00Z")
+    expect(getServingWindow(now)?.mealPeriod).toBe("Snacks")
+    expect(getNextServingWindow(now)?.mealPeriod).toBe("Dinner")
+    expect(getServingWindow(now, "America/New_York")?.mealPeriod).toBe("Breakfast")
+    expect(getNextServingWindow(now, "America/New_York")?.mealPeriod).toBe("Lunch")
+  })
+
+  it.each([
+    ["2026-10-22T05:45:00Z", "upcoming"],
+    ["2026-10-22T06:00:00Z", "current"],
+    ["2026-10-22T09:30:00Z", "finished"],
+    ["2026-10-22T13:30:00Z", "finished"],
+  ])("classifies lunch at %s as %s even when the cafeteria is open", (instant, expected) => {
+    expect(getMealServiceStatus(SEED_CAFETERIAS[0], "Lunch", new Date(instant))).toBe(expected)
+  })
+
+  it("does not advertise service outside opening hours or during a closure override", () => {
+    const cafeteria = SEED_CAFETERIAS[0]
+    const now = new Date("2026-10-22T07:00:00Z")
+    expect(getMealServiceStatus({
+      ...cafeteria, closureNotice: "Kitchen closed", closureUntil: "2026-10-22",
+    }, "Lunch", now)).toBe("closed")
+    expect(getMealServiceStatus({
+      ...cafeteria, openingHours: { ...cafeteria.openingHours, thu: ["16:00", "18:00"] },
+    }, "Lunch", now)).toBe("closed")
+    expect(getMealServiceStatus({
+      ...cafeteria, openingHours: { ...cafeteria.openingHours, thu: ["13:00", "14:00"] },
+    }, "Lunch", now)).toBe("upcoming")
+    expect(getMealServiceStatus({
+      ...cafeteria, openingHours: { ...cafeteria.openingHours, thu: ["11:30", "12:00"] },
+    }, "Lunch", now)).toBe("finished")
   })
 })
