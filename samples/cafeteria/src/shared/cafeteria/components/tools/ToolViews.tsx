@@ -43,7 +43,7 @@ import type {
   IRateDishArgs,
   ISuggestLunchArgs,
 } from "../../models"
-import { getDataService, getOpenStatus, todayIsoDateInZone } from "../../services"
+import { getDataService, todayIsoDateInZone } from "../../services"
 import { getMealServiceStatus } from "../../services/servingWindows"
 import AllergyDisclaimer from "../common/AllergyDisclaimer"
 import ErrorState from "../common/ErrorState"
