@@ -75,3 +75,8 @@ export function todayIsoDateInZone(timeZone: string, now: Date = new Date()): st
 export function todayWeekdayInZone(timeZone: string, now: Date = new Date()): Weekday {
   return partsInZone(now, timeZone).weekday
 }
+
+export function minutesInZone(now: Date, timeZone: string): number {
+  const [hour, minute] = partsInZone(now, timeZone).hhmm.split(":").map(Number)
+  return hour * 60 + minute
+}

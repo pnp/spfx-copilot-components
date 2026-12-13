@@ -1,8 +1,9 @@
 import * as React from "react"
-import { Title3, Link, makeStyles, tokens } from "@fluentui/react-components"
+import { Button, makeStyles, tokens } from "@fluentui/react-components"
 
 import type { ISearchResultGroup } from "../../models"
-import MenuItemCard from "../menu/MenuItemCard"
+import DishRow from "../menu/DishRow"
+import SectionHeader from "../tools/SectionHeader"
 
 const useStyles = makeStyles({
   root: {
@@ -10,15 +11,9 @@ const useStyles = makeStyles({
     flexDirection: "column",
     gap: tokens.spacingVerticalS,
   },
-  header: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: tokens.spacingHorizontalM,
-  },
   grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+    display: "flex",
+    flexDirection: "column",
     gap: tokens.spacingHorizontalM,
   },
 })
@@ -34,13 +29,14 @@ export default function SearchResultsGroup(props: ISearchResultsGroupProps): Rea
 
   return (
     <section className={styles.root}>
-      <div className={styles.header}>
-        <Title3>{group.cafeteria.title}</Title3>
-        <Link onClick={() => props.onViewMenu(group.cafeteria.id)}>View full menu</Link>
-      </div>
+      <SectionHeader
+        label={group.cafeteria.title}
+        count={group.items.length}
+        action={<Button appearance="subtle" size="small" onClick={() => props.onViewMenu(group.cafeteria.id)}>View full menu</Button>}
+      />
       <div className={styles.grid}>
         {group.items.map((item) => (
-          <MenuItemCard key={item.id} item={item} />
+          <DishRow key={item.id} item={item} />
         ))}
       </div>
     </section>

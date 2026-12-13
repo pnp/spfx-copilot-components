@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "0a87bc0e-0549-4f02-c356-7091de0a1010",
+  "alias": "RateDishCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+  "capabilities": { "availableDisplayModes": ["inline"] },
+  "tools": [{
+    "name": "rateDish",
+    "description": { "default": "Open a rating card for a dish the user ate, pre-filled with any stars they stated. It does not save until the user selects Save rating and does not accept written reviews." },
+    "propertiesSchema": { "id": "$../../../lib/copilotComponents/rateDish/RateDishCopilotComponentProperties.js:default;" }
+  }]
+}

@@ -6,6 +6,14 @@ import CafeteriaListView from "../cafeterias/CafeteriaListView"
 import MenuView from "../menu/MenuView"
 import SearchView from "../search/SearchView"
 import CafeteriaDetailsView from "../details/CafeteriaDetailsView"
+import {
+  DishDetailsView,
+  NearestCafeteriaView,
+  RateDishView,
+  SuggestLunchView,
+  TodaysSpecialsView,
+  WeeklyMenuView,
+} from "../tools/ToolViews"
 
 export interface ICafeteriaContentProps {
   nav: ICafeteriaNavigation
@@ -53,6 +61,24 @@ export default function CafeteriaContent(props: ICafeteriaContentProps): React.R
       break
     case "details":
       content = <CafeteriaDetailsView cafeteriaId={view.cafeteriaId} onViewMenu={(id) => nav.goToMenu(id)} />
+      break
+    case "weekly-menu":
+      content = <WeeklyMenuView args={view.args} onSelectDay={nav.goToMenu} />
+      break
+    case "suggest-lunch":
+      content = <SuggestLunchView args={view.args} onViewDishDetails={nav.goToDishDetails} />
+      break
+    case "dish-details":
+      content = <DishDetailsView args={view.args} />
+      break
+    case "nearest":
+      content = <NearestCafeteriaView args={view.args} onOpenMenu={nav.goToMenu} />
+      break
+    case "specials":
+      content = <TodaysSpecialsView args={view.args} onViewMenu={nav.goToMenu} />
+      break
+    case "rate-dish":
+      content = <RateDishView args={view.args} />
       break
     default:
       content = <CafeteriaListView

@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Title3, Body1, makeStyles, tokens } from "@fluentui/react-components"
-import { CalendarClock24Regular } from "@fluentui/react-icons"
+import { FaCalendarXmark } from "react-icons/fa6"
 
 import IconChip from "../common/IconChip"
 
@@ -27,7 +27,7 @@ export default function NotPublishedEmptyState(props: INotPublishedEmptyStatePro
   return (
     <div className={styles.root}>
       <IconChip hue="brand" size={48}>
-        <CalendarClock24Regular fontSize={24} />
+        <FaCalendarXmark fontSize={24} />
       </IconChip>
       <Title3>No menu published yet</Title3>
       <Body1>

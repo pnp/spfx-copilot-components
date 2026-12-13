@@ -65,6 +65,17 @@ export type SpiceLevel = "Mild" | "Medium" | "Hot"
 
 export type MenuStatus = "Draft" | "Published"
 
+export type Allergen =
+  | "TreeNuts"
+  | "Peanuts"
+  | "Dairy"
+  | "Gluten"
+  | "Egg"
+  | "Soy"
+  | "Shellfish"
+  | "Fish"
+  | "Sesame"
+
 export type Weekday = "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun"
 
 export const WEEKDAY_ORDER: Weekday[] = [
