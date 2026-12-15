@@ -1,0 +1,22 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "whichFolder": "subdir",
+    "solutionName": "parking-ev-booking",
+    "environment": "spo",
+    "packageManager": "npm",
+    "skipFeatureDeployment": true,
+    "useGulp": false,
+    "componentType": "copilotComponent",
+    "template": "react",
+    "componentName": "MyParkingBookings",
+    "componentDescription": "Shows and releases the current user parking bookings.",
+    "plusBeta": false,
+    "isCreatingSolution": false,
+    "nodeVersion": "22.22.2",
+    "sdksVersions": {},
+    "version": "1.24.2",
+    "libraryName": "parking-ev-booking",
+    "libraryId": "d4311336-e899-415e-99f2-30eae2981d74",
+    "solutionShortDescription": "parking-ev-booking description"
+  }
+}

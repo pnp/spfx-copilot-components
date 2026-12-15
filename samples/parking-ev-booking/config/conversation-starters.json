@@ -1,0 +1,29 @@
+{
+  "dateTokens": "{today}, {tomorrow}, {next:mon|tue|wed|thu|fri|sat|sun} (next such weekday strictly after today)",
+  "starters": [
+    {
+      "title": "Parking tomorrow",
+      "text": "Is there parking available at the office tomorrow?",
+      "tool": "ShowParkingAvailability",
+      "properties": { "date": "{tomorrow}", "focus": "summary" }
+    },
+    {
+      "title": "Book an EV bay",
+      "text": "Book me an EV charging bay for tomorrow morning.",
+      "tool": "ReserveParkingBay",
+      "properties": { "date": "{tomorrow}", "bayType": "ev", "startTime": "08:00", "endTime": "12:00" }
+    },
+    {
+      "title": "My bookings",
+      "text": "Show my parking bookings.",
+      "tool": "ShowMyParkingBookings",
+      "properties": { "focus": "upcoming" }
+    },
+    {
+      "title": "Best office Friday",
+      "text": "Which office has the most free bays on Friday?",
+      "tool": "ShowParkingAvailability",
+      "properties": { "date": "{next:fri}", "focus": "compare" }
+    }
+  ]
+}

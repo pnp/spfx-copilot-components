@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "12c9bdc3-6ff7-40cb-88f4-73eb525a523c",
+  "alias": "ParkingAvailabilityCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+
+  "capabilities": {
+    "availableDisplayModes": ["inline", "fullscreen"]
+  },
+
+  "tools": [
+    {
+      "name": "ShowParkingAvailability",
+      "description": {
+        "default": "Shows read-only parking bay and EV charger availability for an office on a date, as a bay grid with free counts. Use when the user asks whether parking bays or EV chargers are free, how many are free, which office has the most free space, or where to park on a given day. Do not use when the user wants to book or reserve a bay (use ReserveParkingBay) or asks about their own bookings, including releasing or cancelling one (use ShowMyParkingBookings)."
+      },
+      "propertiesSchema": {
+        "id": "$../../../lib/copilotComponents/parkingAvailability/ParkingAvailabilityCopilotComponentProperties.js:default;"
+      }
+    }
+  ]
+}

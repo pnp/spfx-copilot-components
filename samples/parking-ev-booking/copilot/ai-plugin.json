@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "namespace": "parkWise",
+  "name_for_human": "ParkWise",
+  "description_for_human": "Find and book a parking bay or EV charger at the office, without leaving Copilot.",
+  "description_for_model": "ParkWise renders interactive office parking and EV charger experiences for the signed-in user. Use ShowParkingAvailability when the user asks whether bays or chargers are free, how many are free, which office has the most space, or where to park on a given day. Use ReserveParkingBay when the user asks to book, reserve, grab or get a bay or charger; it only prefills a draft and the user must pick a bay, review and confirm in the component. Use ShowMyParkingBookings when the user asks about their own parking bookings or wants to cancel or release one. Do not use ParkWise for meeting rooms, desks, parking payments, barrier or gate control, or another person's bookings. This sample runs on demo data, so never invent bay numbers, booking references or availability in chat.",
+  "contact_email": "pnp@microsoft.com"
+}

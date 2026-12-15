@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "f6a4c27f-b1c2-4029-abd0-085535804090",
+  "alias": "MyParkingBookingsCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+
+  "capabilities": {
+    "availableDisplayModes": ["inline", "fullscreen"]
+  },
+
+  "tools": [
+    {
+      "name": "ShowMyParkingBookings",
+      "description": {
+        "default": "Shows the signed-in user's own upcoming and past parking bookings; a booking can be released in the component after confirmation. Use when the user asks about their own parking bookings or wants to cancel or release one. Do not use when the user wants a new booking (use ReserveParkingBay) or asks about general availability (use ShowParkingAvailability)."
+      },
+      "propertiesSchema": {
+        "id": "$../../../lib/copilotComponents/myParkingBookings/MyParkingBookingsCopilotComponentProperties.js:default;"
+      }
+    }
+  ]
+}
