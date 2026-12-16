@@ -1,6 +1,10 @@
 # Test the Zava IT Concierge
 
-Test each component in the Copilot Workbench, run the demo in Microsoft 365 Copilot, and deploy the package. Complete the [setup in the README](README.md#setup) first.
+Test each component in the Copilot Workbench, run the demo in Microsoft 365 Copilot, and deploy the package. Complete the [setup in the README](README.md#minimal-path-to-awesome) first.
+
+## Local regression checks
+
+Run `npm ci` and `npm run build` with a supported Node.js version. The build runs the HTTP failure and UI error-feedback tests before creating the solution package. These tests use mocked responses and do not access a tenant.
 
 ## Test in the Copilot Workbench
 
@@ -96,3 +100,4 @@ The agent can take some time to appear in the search results. An admin can also 
 - Copilot UX components run in Microsoft 365 Copilot on the web and desktop. They don't run on iOS or Android, including Teams mobile.
 - **Add to Teams** (the first **Sync to Teams**) is needed only for the first deployment and when the agent definition changes, for example the name, instructions, or conversation starters. Component code and tool argument changes need only a new package upload.
 - Text sent to Copilot with `createCopilotTextContent` can't exceed 10 KB. The solution sends one short sentence and a small JSON object.
+- `APPROVERS` controls the sample UI, not SharePoint authorization. Users with list edit permission can update items outside this component. Use a demo list; production approval workflows need server-enforced authorization.

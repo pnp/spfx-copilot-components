@@ -10,8 +10,8 @@ export class ItRequestsService {
   private readonly listUrl: string = `${SITE_URL}/_api/web/lists/getbytitle('${LIST_TITLE}')`;
 
   public constructor(
-    private readonly spHttpClient: SPHttpClient,
-    private readonly graphClientFactory: MSGraphClientFactory
+    private readonly spHttpClient: Pick<SPHttpClient, 'get' | 'post'>,
+    private readonly graphClientFactory: Pick<MSGraphClientFactory, 'getClient'>
   ) {}
 
   // Signed-in user's profile from Microsoft Graph (User.Read).
@@ -49,6 +49,9 @@ export class ItRequestsService {
         ManagerName: managerName
       })
     });
+    if (!response.ok) {
+      throw new Error(`Could not create the request (HTTP ${response.status}).`);
+    }
     const item: { Id: number } = await response.json();
     return item.Id;
   }

@@ -29,6 +29,7 @@ export default function RequestForm(props: IRequestFormProps): React.ReactElemen
   const [description, setDescription] = React.useState('');
   const [showError, setShowError] = React.useState(false);
   const [saving, setSaving] = React.useState(false);
+  const [saveError, setSaveError] = React.useState(false);
   const [result, setResult] = React.useState<{ requestId: number; chatUpdated: boolean }>();
   const summaryInput = React.useRef<HTMLInputElement>(null);
 
@@ -41,7 +42,14 @@ export default function RequestForm(props: IRequestFormProps): React.ReactElemen
       return;
     }
     setSaving(true);
-    setResult(await props.onSubmit({ title: title.trim(), category, priority, deviceOrApp, description }));
+    setSaveError(false);
+    try {
+      setResult(await props.onSubmit({ title: title.trim(), category, priority, deviceOrApp, description }));
+    } catch {
+      setSaveError(true);
+    } finally {
+      setSaving(false);
+    }
   };
 
   // After a successful submit, swap the form for a confirmation.
@@ -77,6 +85,11 @@ export default function RequestForm(props: IRequestFormProps): React.ReactElemen
       </div>
 
       <form className={styles.stack} onSubmit={submit} noValidate>
+        {saveError && (
+          <MessageBar intent="error">
+            <MessageBarBody>Could not save your request. Please try again.</MessageBarBody>
+          </MessageBar>
+        )}
         <Field
           label="Summary"
           required

@@ -10,8 +10,8 @@ export class ItRequestsService {
   private readonly listUrl: string = `${SITE_URL}/_api/web/lists/getbytitle('${LIST_TITLE}')`;
 
   public constructor(
-    private readonly spHttpClient: SPHttpClient,
-    private readonly graphClientFactory: MSGraphClientFactory
+    private readonly spHttpClient: Pick<SPHttpClient, 'get' | 'post'>,
+    private readonly graphClientFactory: Pick<MSGraphClientFactory, 'getClient'>
   ) {}
 
   // Signed-in user's profile from Microsoft Graph (User.Read).
@@ -49,6 +49,9 @@ export class ItRequestsService {
         ManagerName: managerName
       })
     });
+    if (!response.ok) {
+      throw new Error(`Could not create the request (HTTP ${response.status}).`);
+    }
     const item: { Id: number } = await response.json();
     return item.Id;
   }
@@ -71,6 +74,9 @@ export class ItRequestsService {
       `${this.listUrl}/items?$select=${select}${where}&$orderby=Created desc&$top=500`,
       SPHttpClient.configurations.v1
     );
+    if (!response.ok) {
+      throw new Error(`Could not load requests (HTTP ${response.status}).`);
+    }
     const json: { value: Record<string, string | number | null>[] } = await response.json();
 
     // Map SharePoint's column names to the camelCase model.
@@ -93,7 +99,7 @@ export class ItRequestsService {
 
   // Approve or decline a request. MERGE updates only the fields we send.
   public async decideRequest(id: number, status: Status, comment: string, deciderName: string): Promise<void> {
-    await this.spHttpClient.post(`${this.listUrl}/items(${id})`, SPHttpClient.configurations.v1, {
+    const response = await this.spHttpClient.post(`${this.listUrl}/items(${id})`, SPHttpClient.configurations.v1, {
       headers: { 'IF-MATCH': '*', 'X-HTTP-Method': 'MERGE' },
       body: JSON.stringify({
         Status: status,
@@ -102,5 +108,8 @@ export class ItRequestsService {
         DecidedOn: new Date().toISOString()
       })
     });
+    if (!response.ok) {
+      throw new Error(`Could not save the decision (HTTP ${response.status}).`);
+    }
   }
 }

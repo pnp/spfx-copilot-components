@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Button, Caption1, Field, Select, Spinner, Switch, Text } from '@fluentui/react-components';
+import { Button, Caption1, Field, MessageBar, MessageBarBody, Select, Spinner, Switch, Text } from '@fluentui/react-components';
 import { FullScreenMaximizeRegular } from '@fluentui/react-icons';
 
 import type { IItRequest } from '../../models/IItRequest';
@@ -31,12 +31,14 @@ export default function RequestsDashboard(props: IRequestsDashboardProps): React
   const [period, setPeriod] = React.useState<Period>(props.initialPeriod);
   const [openOnly, setOpenOnly] = React.useState(props.initialStatus === 'open');
   const [requests, setRequests] = React.useState<IItRequest[]>();
+  const [loadError, setLoadError] = React.useState(false);
 
   // Reload whenever the period changes. Group by and Open only just
   // regroup the rows we already have.
   React.useEffect(() => {
     setRequests(undefined);
-    props.loadRequests(periodStart(period)).then(setRequests, () => setRequests([]));
+    setLoadError(false);
+    props.loadRequests(periodStart(period)).then(setRequests, () => setLoadError(true));
   }, [period]);
 
   const all = requests ?? [];
@@ -66,7 +68,11 @@ export default function RequestsDashboard(props: IRequestsDashboardProps): React
         <Switch label="Open only" checked={openOnly} onChange={(_, data) => setOpenOnly(data.checked)} />
       </div>
 
-      {!requests ? <Spinner size="small" label="Loading requests…" /> : (
+      {loadError ? (
+        <MessageBar intent="error">
+          <MessageBarBody>Could not load requests. Change the period to try again.</MessageBarBody>
+        </MessageBar>
+      ) : !requests ? <Spinner size="small" label="Loading requests…" /> : (
         <>
           <div className={dashStyles.kpis}>
             {kpis.map(([label, value]) => (

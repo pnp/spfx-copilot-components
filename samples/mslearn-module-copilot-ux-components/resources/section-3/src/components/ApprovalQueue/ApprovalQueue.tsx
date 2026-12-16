@@ -24,6 +24,7 @@ export default function ApprovalQueue(props: IApprovalQueueProps): React.ReactEl
   const [tab, setTab] = React.useState<Status>(props.initialStatus);
   const [busy, setBusy] = React.useState(false);
   const [chatFailed, setChatFailed] = React.useState(false);
+  const [saveError, setSaveError] = React.useState(false);
 
   // Pending shows the oldest first so nothing waits too long. The other
   // tabs keep the newest-first order the requests arrive in.
@@ -32,8 +33,15 @@ export default function ApprovalQueue(props: IApprovalQueueProps): React.ReactEl
 
   const decide = async (id: number, status: Status, comment: string): Promise<void> => {
     setBusy(true);
-    setChatFailed(!(await props.onDecide(id, status, comment)));
-    setBusy(false);
+    setSaveError(false);
+    setChatFailed(false);
+    try {
+      setChatFailed(!(await props.onDecide(id, status, comment)));
+    } catch {
+      setSaveError(true);
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -67,6 +75,11 @@ export default function ApprovalQueue(props: IApprovalQueueProps): React.ReactEl
         ))}
       </Accordion>
 
+      {saveError && (
+        <MessageBar intent="error">
+          <MessageBarBody>Could not save or refresh the request. Refresh the queue before trying again.</MessageBarBody>
+        </MessageBar>
+      )}
       {chatFailed && (
         <MessageBar intent="warning">
           <MessageBarBody>Saved, but Copilot wasn&apos;t notified.</MessageBarBody>

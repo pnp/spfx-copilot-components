@@ -44,6 +44,7 @@ The [`resources`](resources/README.md) folder has the presentational React compo
 
 | Version | Date | Comments |
 | ------- | ---- | -------- |
+| 1.1 | December 16, 2026 | Report failed list operations, keep actions usable after errors, and add local regression checks. |
 | 1.0 | December 13, 2026 | Initial release |
 
 ## Prerequisites

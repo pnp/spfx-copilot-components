@@ -39,3 +39,4 @@ obj
 
 # Teams/Copilot app package written by the build
 teams/*.zip
+teams/
