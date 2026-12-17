@@ -12,7 +12,7 @@
       "Data is deterministic, date-relative mock data behind an IParkingDataService interface, so no tenant resources are required to run the sample. The README maps the interface to SharePoint lists and Microsoft Graph for a live implementation. Built with Heft, React 18, Fluent UI v9 tokens and host-driven light and dark themes."
     ],
     "creationDateTime": "2026-12-14",
-    "updateDateTime": "2026-12-15",
+    "updateDateTime": "2026-12-17",
     "products": [
       "SharePoint",
       "Copilot"
