@@ -1,0 +1,62 @@
+[
+  {
+    "name": "pnp-spfx-copilot-components-mslearn-module-copilot-ux-components",
+    "source": "pnp",
+    "title": "Microsoft Learn module: Build Copilot UX components with the SharePoint Framework",
+    "shortDescription": "Completed code and checkpoints for the Microsoft Learn module. The Zava IT Concierge agent has a request form, an approval queue, and a dashboard in Microsoft 365 Copilot.",
+    "url": "https://github.com/pnp/spfx-copilot-components/tree/main/samples/mslearn-module-copilot-ux-components",
+    "downloadUrl": "https://pnp.github.io/download-partial/?url=https://github.com/pnp/spfx-copilot-components/tree/main/samples/mslearn-module-copilot-ux-components",
+    "longDescription": [
+      "The Zava IT Concierge is a declarative agent with three Copilot UX components built with the SharePoint Framework. Employees raise IT requests in a form prefilled from Microsoft Graph, the service desk approves or declines them inline, and leaders see a chart of the numbers. The requests are stored in a SharePoint list.",
+      "This sample is the completed code for the Microsoft Learn module Build Copilot UX components with the SharePoint Framework. It includes a checkpoint for each exercise and the resource files that the exercises copy into the project."
+    ],
+    "creationDateTime": "2026-12-13",
+    "updateDateTime": "2026-12-16",
+    "products": [
+      "SharePoint",
+      "Copilot"
+    ],
+    "metadata": [
+      {
+        "key": "SAMPLE-TYPE",
+        "value": "SPFx-CopilotComponent"
+      },
+      {
+        "key": "CLIENT-SIDE-DEV",
+        "value": "React"
+      },
+      {
+        "key": "SPFX-VERSION",
+        "value": "1.24.2"
+      }
+    ],
+    "thumbnails": [
+      {
+        "name": "preview.png",
+        "type": "image",
+        "order": 100,
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/mslearn-module-copilot-ux-components/assets/preview.png",
+        "alt": "The IT requests dashboard in Microsoft 365 Copilot"
+      }
+    ],
+    "authors": [
+      {
+        "gitHubAccount": "andrewconnell",
+        "pictureUrl": "https://github.com/andrewconnell.png",
+        "name": "Andrew Connell"
+      }
+    ],
+    "references": [
+      {
+        "name": "Build agents for Microsoft Copilot",
+        "description": "Extend Microsoft Copilot with declarative agents, plugins, and connectors to tailor Copilot to your organization's needs.",
+        "url": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/"
+      },
+      {
+        "name": "Overview of the SharePoint Framework",
+        "description": "The SharePoint Framework (SPFx) is a page and web part model that provides full support for client-side SharePoint development.",
+        "url": "https://learn.microsoft.com/sharepoint/dev/spfx/sharepoint-framework-overview"
+      }
+    ]
+  }
+]

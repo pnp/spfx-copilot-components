@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "6dc6943f-d32a-4d70-bc63-2459f8a69148",
+  "alias": "ApprovalQueueCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+
+  "capabilities": {
+    "availableDisplayModes": ["inline"]
+  },
+
+  "tools": [
+    {
+      "name": "show_request_queue",
+      "description": {
+        "default": "Shows the IT request queue with Pending, Approved, and Declined tabs, where approvers approve or decline requests. Use it for the queue, pending or approved or declined requests, approvals, or the status of the user's own requests."
+      },
+      "propertiesSchema": {
+        "id": "$../../../lib/copilotComponents/approvalQueue/ApprovalQueueCopilotComponentProperties.js:default;"
+      }
+    }
+  ]
+}
