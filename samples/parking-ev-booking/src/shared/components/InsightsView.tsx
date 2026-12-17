@@ -7,7 +7,7 @@ import type { IInsightDay, IInsightPick, IInsightSeries, IInsights } from '../ru
 import { fadeInUp, REDUCED_MOTION } from '../utils/motion';
 import { formatShortDate } from '../utils/format';
 import { EmptyState, LoadError } from './AvailabilityStates';
-import { GLASS } from './AvailabilityHero';
+import { HERO_GRADIENT, HERO_SURFACE } from './AvailabilityHero';
 
 const BAR_VIEWBOX: number = 100;
 const BAR_HEIGHT: number = 9;
@@ -28,7 +28,7 @@ const useStyles = makeStyles({
     borderRadius: tokens.borderRadiusXLarge,
     boxShadow: tokens.shadow16,
     color: tokens.colorNeutralForegroundOnBrand,
-    backgroundImage: `linear-gradient(135deg, ${tokens.colorBrandBackground} 0%, ${tokens.colorBrandBackgroundPressed} 100%)`,
+    backgroundImage: HERO_GRADIENT,
     animationName: fadeInUp,
     animationDuration: tokens.durationSlow,
     animationTimingFunction: tokens.curveDecelerateMid,
@@ -39,7 +39,7 @@ const useStyles = makeStyles({
   eyebrow: { display: 'inline-flex', alignItems: 'center', columnGap: tokens.spacingHorizontalS, fontSize: tokens.fontSizeBase200, fontWeight: tokens.fontWeightSemibold, letterSpacing: '0.12em', textTransform: 'uppercase' },
   sentence: { margin: 0, maxWidth: '56ch', fontSize: tokens.fontSizeHero700, lineHeight: tokens.lineHeightHero700, fontWeight: tokens.fontWeightSemibold, letterSpacing: '-0.02em', '@media (max-width: 599px)': { fontSize: tokens.fontSizeBase600, lineHeight: tokens.lineHeightBase600 } },
   heroChips: { display: 'flex', flexWrap: 'wrap', columnGap: tokens.spacingHorizontalS, rowGap: tokens.spacingVerticalS },
-  chip: { display: 'inline-flex', alignItems: 'center', columnGap: tokens.spacingHorizontalXS, paddingTop: '4px', paddingBottom: '4px', paddingLeft: tokens.spacingHorizontalS, paddingRight: tokens.spacingHorizontalM, borderRadius: tokens.borderRadiusCircular, backgroundColor: GLASS, fontSize: tokens.fontSizeBase200, fontWeight: tokens.fontWeightSemibold },
+  chip: { display: 'inline-flex', alignItems: 'center', columnGap: tokens.spacingHorizontalXS, paddingTop: '4px', paddingBottom: '4px', paddingLeft: tokens.spacingHorizontalS, paddingRight: tokens.spacingHorizontalM, borderRadius: tokens.borderRadiusCircular, backgroundColor: HERO_SURFACE, fontSize: tokens.fontSizeBase200, fontWeight: tokens.fontWeightSemibold },
   kpis: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', columnGap: tokens.spacingHorizontalM, rowGap: tokens.spacingVerticalM },
   kpi: { display: 'flex', flexDirection: 'column', rowGap: tokens.spacingVerticalXS, paddingTop: tokens.spacingVerticalM, paddingBottom: tokens.spacingVerticalM, paddingLeft: tokens.spacingHorizontalL, paddingRight: tokens.spacingHorizontalL, borderRadius: tokens.borderRadiusXLarge, backgroundColor: tokens.colorNeutralBackground1, boxShadow: tokens.shadow4, ...shorthands.border(tokens.strokeWidthThin, 'solid', tokens.colorNeutralStroke2) },
   kpiGood: { borderTopWidth: tokens.strokeWidthThicker, borderTopColor: tokens.colorPaletteLightTealBorderActive },

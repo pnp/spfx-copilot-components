@@ -16,6 +16,8 @@
     "build:visual": "node scripts/build-visual-harness.mjs",
     "capture:visual": "node scripts/capture-visual-evidence.mjs",
     "capture:flows": "node scripts/capture-flow-evidence.mjs",
+    "audit:controls": "node scripts/audit-controls.mjs",
+    "measure:contrast": "node scripts/measure-hero-contrast.mjs",
     "clean": "heft clean",
     "eject-webpack": "heft eject-webpack",
     "start": "heft start --clean",

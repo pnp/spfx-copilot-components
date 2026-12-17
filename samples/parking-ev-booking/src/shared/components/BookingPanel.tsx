@@ -5,7 +5,6 @@ import {
   ArrowSwap16Regular,
   Building16Regular,
   CalendarLtr16Regular,
-  CheckmarkCircle24Filled,
   Clock16Regular,
   ErrorCircle16Filled,
   Flash16Regular,
@@ -23,7 +22,7 @@ import { DEMO_NOTE } from '../rules/parkingRules';
 import { slotTimes, vehicleRegError, windowHours, type IBookingFlowState } from '../rules/bookingFlow';
 import { toMinutes } from '../rules/parkingRules';
 import { formatShortDate } from '../utils/format';
-import { fadeIn, REDUCED_MOTION } from '../utils/motion';
+import { drawCheck, REDUCED_MOTION, slideIn } from '../utils/motion';
 import { STATE_LABEL, StateIcon, TYPE_LABEL, freeText, useStateStyles } from './bayVisuals';
 
 const useStyles = makeStyles({
@@ -40,9 +39,10 @@ const useStyles = makeStyles({
     borderTopWidth: tokens.strokeWidthThickest,
     borderTopColor: tokens.colorPaletteLightTealBorderActive,
     boxShadow: tokens.shadow8,
-    animationName: fadeIn,
+    animationName: slideIn,
     animationDuration: tokens.durationNormal,
-    animationFillMode: 'both',
+    animationTimingFunction: tokens.curveDecelerateMid,
+    animationFillMode: 'backwards',
     [REDUCED_MOTION]: { animationName: 'none' }
   },
   persistent: { position: 'sticky', top: tokens.spacingVerticalM },
@@ -93,7 +93,22 @@ const useStyles = makeStyles({
   altText: { display: 'flex', flexDirection: 'column', minWidth: 0, fontSize: tokens.fontSizeBase200 },
   altLabel: { fontWeight: tokens.fontWeightSemibold, fontSize: tokens.fontSizeBase300 },
   actions: { display: 'flex', flexWrap: 'wrap', columnGap: tokens.spacingHorizontalS, rowGap: tokens.spacingVerticalS },
-  receiptMark: { color: tokens.colorStatusSuccessForeground1, display: 'inline-flex' },
+  receiptMark: { display: 'inline-flex' },
+  checkDisc: { fill: tokens.colorStatusSuccessForeground1 },
+  checkPath: {
+    fill: 'none',
+    stroke: tokens.colorNeutralForegroundOnBrand,
+    strokeWidth: 2.5,
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    strokeDasharray: 32,
+    animationName: drawCheck,
+    animationDuration: tokens.durationSlow,
+    animationDelay: tokens.durationFast,
+    animationTimingFunction: tokens.curveEasyEase,
+    animationFillMode: 'backwards',
+    [REDUCED_MOTION]: { animationName: 'none' }
+  },
   reference: { fontFamily: tokens.fontFamilyMonospace, fontSize: tokens.fontSizeBase400, fontWeight: tokens.fontWeightBold, letterSpacing: '0.04em' },
   demo: { margin: 0, color: tokens.colorNeutralForeground3, fontSize: tokens.fontSizeBase200 }
 });
@@ -222,10 +237,13 @@ export function BookingPanel(props: IBookingPanelProps): React.ReactElement {
     const receipt: IBookingReceipt = flow.receipt;
     const code: string = bay?.bay.bayCode ?? receipt.booking.bayId;
     return (
-      <aside className={mergeClasses(styles.panel, variantClass)} aria-label="Booking receipt">
+      <aside key="receipt" className={mergeClasses(styles.panel, variantClass)} aria-label="Booking receipt">
         <div className={styles.header}>
           <span className={styles.receiptMark}>
-            <CheckmarkCircle24Filled aria-hidden />
+            <svg width={28} height={28} viewBox="0 0 28 28" aria-hidden focusable="false">
+              <circle className={styles.checkDisc} cx={14} cy={14} r={13} />
+              <path className={styles.checkPath} d="M8 14.5l4 4 8-9" />
+            </svg>
           </span>
           <h3 className={styles.heading} tabIndex={-1} ref={headingRef}>{`Bay ${code} is booked`}</h3>
           <span className={styles.reference} aria-label={`Reference ${receipt.reference}`}>
@@ -261,7 +279,7 @@ export function BookingPanel(props: IBookingPanelProps): React.ReactElement {
   if (flow.stage === 'review') {
     const reviewBay: IParkingBay | undefined = bay?.bay;
     return (
-      <aside className={mergeClasses(styles.panel, variantClass)} aria-label="Review booking">
+      <aside key="review" className={mergeClasses(styles.panel, variantClass)} aria-label="Review booking">
         {heading('Review your booking', 'Step 2 of 2')}
         {!reviewBay ? (
           <p className={styles.sub} role="status">
@@ -329,7 +347,7 @@ export function BookingPanel(props: IBookingPanelProps): React.ReactElement {
 
   const chosen: IParkingBay | undefined = bay?.bay;
   return (
-    <aside className={mergeClasses(styles.panel, variantClass)} aria-label="Book a bay" ref={selectRef}>
+    <aside key="select" className={mergeClasses(styles.panel, variantClass)} aria-label="Book a bay" ref={selectRef}>
       {heading('Book a bay', 'Step 1 of 2 \u00b7 Choose a bay')}
       {props.bayTypeHint && <span className={styles.sub}>{`Looking for: ${props.bayTypeHint}`}</span>}
       <div className={styles.form}>

@@ -11,9 +11,17 @@ function routedFixtures(): IRoutingFixture[] {
 describe('routing fixtures (offline: proves fixtures and normalizers, not model routing)', () => {
   it('covers four starters and every overlap row', () => {
     expect(getStarterFixtures()).toHaveLength(4);
-    expect(getOverlapFixtures().length).toBeGreaterThanOrEqual(16);
+    expect(getOverlapFixtures().length).toBeGreaterThanOrEqual(18);
   });
 
+  it('routes the generic office-parking prompt to availability and keeps policy and permit prompts out', () => {
+    const byId = (id: string): IRoutingFixture | undefined => getOverlapFixtures().find((fixture: IRoutingFixture) => fixture.id === id);
+    const generic = getStarterFixtures().find((fixture: IRoutingFixture) => fixture.prompt === 'Is there parking available at the office tomorrow?');
+    expect(generic).toMatchObject({ route: 'ShowParkingAvailability' });
+    expect(generic?.mustNotRoute).toEqual(expect.arrayContaining(['ReserveParkingBay']));
+    expect(byId('parking-policy')?.route).toBe('none');
+    expect(byId('parking-permit-contact')?.route).toBe('none');
+  });
   it.each(TODAYS)('normalizes every routed fixture without corrections when today is %s', (today: string) => {
     for (const fixture of routedFixtures()) {
       const resolved = resolveFixtureProperties(fixture.properties, today);

@@ -5,6 +5,7 @@ import { ArrowMaximize20Regular, Beaker16Regular, VehicleCarParking20Regular } f
 import type { IAvailabilitySnapshot } from '../models/parkingModels';
 import { formatShortDate } from '../utils/format';
 import { fadeInUp, REDUCED_MOTION } from '../utils/motion';
+import { CancelledNotice } from './CancelledNotice';
 import { CarParkMotif } from './CarParkMotif';
 
 const useStyles = makeStyles({
@@ -21,7 +22,7 @@ const useStyles = makeStyles({
     borderRadius: tokens.borderRadiusXLarge,
     boxShadow: tokens.shadow16,
     color: tokens.colorNeutralForegroundOnBrand,
-    backgroundImage: `linear-gradient(135deg, ${tokens.colorBrandBackground} 0%, ${tokens.colorBrandBackgroundPressed} 100%)`,
+    backgroundImage: `linear-gradient(135deg, ${tokens.colorBrandBackground3Static} 0%, ${tokens.colorBrandBackground4Static} 100%)`,
     animationName: fadeInUp,
     animationDuration: tokens.durationSlow,
     animationTimingFunction: tokens.curveDecelerateMid,
@@ -55,6 +56,9 @@ export interface IReservationInlineProps {
   snapshot: IAvailabilitySnapshot;
   /** The booking panel, already wired to the flow. */
   panel: React.ReactNode;
+  /** Shown instead of the panel after Cancel; the draft is already gone. */
+  cancelled?: boolean;
+  onStartAgain?: () => void;
   onRequestFullscreen?: () => void;
 }
 
@@ -79,7 +83,20 @@ export function ReservationInline(props: IReservationInlineProps): React.ReactEl
           {text}
         </p>
       ))}
-      {props.panel}
+      {props.cancelled ? (
+        <>
+          <CancelledNotice />
+          {props.onStartAgain && (
+            <div className={styles.footer}>
+              <Button appearance="primary" onClick={props.onStartAgain}>
+                Start again
+              </Button>
+            </div>
+          )}
+        </>
+      ) : (
+        props.panel
+      )}
       <div className={styles.footer}>
         <Demo />
       </div>

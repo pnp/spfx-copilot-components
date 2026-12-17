@@ -69,4 +69,25 @@ for (const tool of toolNames) {
 const teams = readJson('copilot', 'manifest.json');
 assert.equal(teams.name.short, catalog.agent.name);
 
+// Standard chat is steered by these model-facing texts, so every copy must carry the same default-office and opening-reply rules.
+const modelFacing = {
+  'plug-in connector': readJson('parkwise-plugin', 'manifest.json').agentConnectors[0].description,
+  'plug-in description_for_model': readJson('parkwise-plugin', 'ai-plugin.json').description_for_model,
+  'agent description_for_model': readJson('copilot', 'ai-plugin.json').description_for_model,
+  'ShowParkingAvailability description': catalog.tools.find(tool => tool.tool === 'ShowParkingAvailability').description,
+  'instruction.txt': instruction,
+  'plug-in declarativeAgent instructions': readJson('parkwise-plugin', 'declarativeAgent.json').instructions
+};
+for (const [name, text] of Object.entries(modelFacing)) {
+  for (const [label, pattern] of [['London HQ default', /London HQ/], ['no Wimbledon inference', /Wimbledon/], ['one short sentence opening reply', /one short sentence/], ['no "cannot be confirmed"', /cannot be confirmed/], ['no invented details', /never invent/i]]) {
+    assert(pattern.test(text), `${name} must state: ${label}.`);
+  }
+}
+for (const name of ['plug-in description_for_model', 'agent description_for_model']) {
+  assert([...modelFacing[name]].length <= 2048, `${name} exceeds 2048 characters.`);
+}
+for (const name of ['plug-in connector', 'plug-in description_for_model', 'agent description_for_model']) {
+  assert(/permits/.test(modelFacing[name]) && /(other people's|another person's) bookings/.test(modelFacing[name]), `${name} must keep the routing exclusions.`);
+}
+
 console.log(`Verified ${toolNames.length} tools, unique GUIDs, one shared bundle, descriptions, plugin v2.4 and ${starters.length} starters.`);

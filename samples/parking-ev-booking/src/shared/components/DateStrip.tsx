@@ -5,9 +5,10 @@ import { scaleLinear, scaleThreshold } from 'd3-scale';
 
 import type { IDayOverview } from '../models/parkingModels';
 import { formatDayNumber, formatShortDate } from '../utils/format';
+import { REDUCED_MOTION } from '../utils/motion';
 
-const BAR_WIDTH: number = 34;
-const BAR_HEIGHT: number = 44;
+const BAR_WIDTH: number = 40;
+const BAR_HEIGHT: number = 56;
 
 const useStyles = makeStyles({
   strip: { display: 'flex', alignItems: 'stretch', columnGap: tokens.spacingHorizontalXS },
@@ -18,10 +19,14 @@ const useStyles = makeStyles({
     columnGap: tokens.spacingHorizontalXS,
     overflowX: 'auto',
     scrollSnapType: 'x mandatory',
-    paddingBottom: tokens.spacingVerticalXS
+    // Room for the selected ring and shadows so they are not clipped by the scroller.
+    paddingTop: tokens.spacingVerticalXXS,
+    paddingBottom: tokens.spacingVerticalS,
+    paddingLeft: tokens.spacingHorizontalXXS,
+    paddingRight: tokens.spacingHorizontalXXS
   },
   day: {
-    flex: '1 0 58px',
+    flex: '1 0 62px',
     scrollSnapAlign: 'start',
     display: 'flex',
     flexDirection: 'column',
@@ -36,19 +41,38 @@ const useStyles = makeStyles({
     fontFamily: tokens.fontFamilyBase,
     cursor: 'pointer',
     boxShadow: tokens.shadow2,
-    ':hover': { boxShadow: tokens.shadow8 },
-    ':focus-visible': { outlineStyle: 'solid', outlineWidth: tokens.strokeWidthThick, outlineColor: tokens.colorStrokeFocus2 },
-    ':disabled': { cursor: 'default', boxShadow: 'none', color: tokens.colorNeutralForegroundDisabled, backgroundColor: tokens.colorNeutralBackground3 }
+    transitionProperty: 'box-shadow, transform, background-color',
+    transitionDuration: tokens.durationNormal,
+    transitionTimingFunction: tokens.curveEasyEase,
+    ':hover': { boxShadow: tokens.shadow8, transform: 'translateY(-1px)' },
+    ':focus-visible': { outlineStyle: 'solid', outlineWidth: tokens.strokeWidthThick, outlineColor: tokens.colorStrokeFocus2, outlineOffset: '2px' },
+    ':disabled': {
+      cursor: 'default',
+      boxShadow: 'none',
+      transform: 'none',
+      color: tokens.colorNeutralForeground3,
+      backgroundColor: tokens.colorNeutralBackground2,
+      borderTopStyle: 'dashed',
+      borderRightStyle: 'dashed',
+      borderBottomStyle: 'dashed',
+      borderLeftStyle: 'dashed'
+    },
+    [REDUCED_MOTION]: { transitionDuration: '0ms' }
   },
   selected: {
     backgroundImage: `linear-gradient(160deg, ${tokens.colorBrandBackground2} 0%, ${tokens.colorBrandBackground2Pressed} 100%)`,
     ...shorthands.borderColor(tokens.colorBrandStroke1),
-    color: tokens.colorBrandForeground2
+    // A second ring (not a border change) so the strip does not shift when the selection moves.
+    boxShadow: `0 0 0 2px ${tokens.colorBrandStroke1}, ${tokens.shadow8}`,
+    color: tokens.colorBrandForeground2,
+    ':hover': { boxShadow: `0 0 0 2px ${tokens.colorBrandStroke1}, ${tokens.shadow8}` }
   },
-  weekday: { fontSize: tokens.fontSizeBase100, textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: tokens.fontWeightSemibold },
-  number: { fontSize: tokens.fontSizeBase400, fontWeight: tokens.fontWeightSemibold, fontVariantNumeric: 'tabular-nums' },
-  small: { fontSize: tokens.fontSizeBase100 },
-  barTrack: { fill: tokens.colorNeutralBackground6 },
+  weekday: { fontSize: tokens.fontSizeBase200, textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: tokens.fontWeightSemibold },
+  number: { fontSize: tokens.fontSizeBase500, lineHeight: tokens.lineHeightBase500, fontWeight: tokens.fontWeightBold, fontVariantNumeric: 'tabular-nums' },
+  small: { fontSize: tokens.fontSizeBase200, fontWeight: tokens.fontWeightSemibold, fontVariantNumeric: 'tabular-nums' },
+  closed: { height: `${BAR_HEIGHT}px`, display: 'flex', alignItems: 'center', fontSize: tokens.fontSizeBase200, fontWeight: tokens.fontWeightSemibold },
+  // A mid-grey tint of the foreground reads as a track on both light and dark cards.
+  barTrack: { fill: `color-mix(in srgb, ${tokens.colorNeutralForeground3} 28%, ${tokens.colorNeutralBackground1})`, stroke: tokens.colorNeutralStroke1, strokeWidth: 1 },
   barHigh: { fill: tokens.colorStatusSuccessForeground1 },
   barMid: { fill: tokens.colorStatusWarningForeground1 },
   barLow: { fill: tokens.colorStatusDangerForeground1 },
@@ -101,7 +125,7 @@ export function DateStrip(props: IDateStripProps): React.ReactElement {
                   <rect className={styles[band(share)]} x={0} y={BAR_HEIGHT - Math.max(height, 4)} width={BAR_WIDTH} height={Math.max(height, 4)} rx={4} />
                 </svg>
               ) : (
-                <span className={styles.small}>Closed</span>
+                <span className={styles.closed}>Closed</span>
               )}
               <span className={styles.small}>{day.isOpen ? `${day.free} free` : '\u00a0'}</span>
             </button>

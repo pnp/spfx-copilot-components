@@ -16,7 +16,7 @@ import { DEMO_NOTE } from '../rules/parkingRules';
 import { formatShortDate } from '../utils/format';
 import { fadeIn, fadeInUp, REDUCED_MOTION } from '../utils/motion';
 import { EmptyState } from './AvailabilityStates';
-import { GLASS } from './AvailabilityHero';
+import { HERO_GRADIENT, HERO_SURFACE } from './AvailabilityHero';
 import { CarParkMotif } from './CarParkMotif';
 
 const useStyles = makeStyles({
@@ -32,7 +32,7 @@ const useStyles = makeStyles({
     borderRadius: tokens.borderRadiusXLarge,
     boxShadow: tokens.shadow16,
     color: tokens.colorNeutralForegroundOnBrand,
-    backgroundImage: `linear-gradient(135deg, ${tokens.colorBrandBackground} 0%, ${tokens.colorBrandBackgroundPressed} 100%)`,
+    backgroundImage: HERO_GRADIENT,
     animationName: fadeInUp,
     animationDuration: tokens.durationSlow,
     animationTimingFunction: tokens.curveDecelerateMid,
@@ -55,7 +55,7 @@ const useStyles = makeStyles({
     paddingLeft: tokens.spacingHorizontalS,
     paddingRight: tokens.spacingHorizontalM,
     borderRadius: tokens.borderRadiusCircular,
-    backgroundColor: GLASS,
+    backgroundColor: HERO_SURFACE,
     fontSize: tokens.fontSizeBase200,
     fontWeight: tokens.fontWeightSemibold
   },

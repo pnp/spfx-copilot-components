@@ -5,8 +5,7 @@ import {
   Beaker16Regular,
   Flash16Regular,
   Grid20Regular,
-  TextBulletListLtr20Regular,
-  VehicleCarParking20Filled
+  TextBulletListLtr20Regular
 } from '@fluentui/react-icons';
 
 import type { IAvailabilitySnapshot, IBayTile, IDayOverview, IParkingLocation } from '../models/parkingModels';
@@ -18,6 +17,7 @@ import { BayLegend, CoveredIcon } from './bayVisuals';
 import { EmptyState } from './AvailabilityStates';
 import { DateStrip } from './DateStrip';
 import { ResetDemoControl } from './ResetDemoControl';
+import { PARKWISE_LOGO_DATA_URI } from './parkwiseLogo';
 
 const useStyles = makeStyles({
   root: {
@@ -43,10 +43,10 @@ const useStyles = makeStyles({
     width: '36px',
     height: '36px',
     borderRadius: tokens.borderRadiusLarge,
-    backgroundImage: `linear-gradient(135deg, ${tokens.colorBrandBackground} 0%, ${tokens.colorBrandBackgroundPressed} 100%)`,
-    color: tokens.colorNeutralForegroundOnBrand,
+    overflow: 'hidden',
     boxShadow: tokens.shadow4
   },
+  markImage: { display: 'block', width: '100%', height: '100%' },
   title: { margin: 0, fontSize: tokens.fontSizeBase500, lineHeight: tokens.lineHeightBase500, fontWeight: tokens.fontWeightSemibold, letterSpacing: '-0.01em' },
   badge: {
     display: 'inline-flex',
@@ -81,7 +81,17 @@ const useStyles = makeStyles({
   },
   planHeader: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', rowGap: tokens.spacingVerticalS, columnGap: tokens.spacingHorizontalM },
   notice: { margin: 0, fontSize: tokens.fontSizeBase200, color: tokens.colorNeutralForeground2 },
-  footer: { display: 'flex', justifyContent: 'flex-end', paddingTop: tokens.spacingVerticalS }
+  footer: { display: 'flex', justifyContent: 'flex-end', paddingTop: tokens.spacingVerticalS },
+  // Cross-fade between tabs; fill-mode backwards leaves no residual stacking context behind the fixed drawers.
+  pane: {
+    display: 'flex',
+    flexDirection: 'column',
+    rowGap: tokens.spacingVerticalL,
+    animationName: fadeIn,
+    animationDuration: tokens.durationNormal,
+    animationFillMode: 'backwards',
+    [REDUCED_MOTION]: { animationName: 'none' }
+  }
 });
 
 export type WorkspaceTab = 'availability' | 'bookings' | 'insights';
@@ -126,6 +136,8 @@ export interface IAvailabilityWorkspaceProps {
   compare?: React.ReactNode;
   /** The booking panel; when set it replaces the detail panel (side column when wide, a card above the plan otherwise). */
   bookingPanel?: React.ReactNode;
+  /** Status feedback shown under the tabs, for example after a cancelled booking. */
+  notice?: React.ReactNode;
   onBook?: (bayId: string) => void;
 }
 
@@ -171,7 +183,7 @@ export function AvailabilityWorkspace(props: IAvailabilityWorkspaceProps): React
       <header className={styles.header}>
         <span className={styles.brand}>
           <span className={styles.mark}>
-            <VehicleCarParking20Filled aria-hidden />
+            <img className={styles.markImage} src={PARKWISE_LOGO_DATA_URI} alt="" aria-hidden />
           </span>
           <h2 className={styles.title}>ParkWise</h2>
           <span className={styles.badge}>
@@ -198,8 +210,10 @@ export function AvailabilityWorkspace(props: IAvailabilityWorkspaceProps): React
         <Tab value="insights">Insights</Tab>
       </TabList>
 
+      {props.notice}
+
       {tab === 'availability' ? (
-        <>
+        <div key="availability" className={styles.pane}>
           <AvailabilityHero snapshot={props.snapshot} ticket={props.ticket} emphasis={props.emphasis} onViewTicket={props.onSelectBay} />
           {props.compare}
           <DateStrip
@@ -231,7 +245,7 @@ export function AvailabilityWorkspace(props: IAvailabilityWorkspaceProps): React
           </div>
           <div className={mergeClasses(styles.layout, props.wide && styles.layoutWide)}>
             {!props.wide && props.bookingPanel}
-            <section className={styles.plan} aria-label="Bays">
+            <section className={styles.plan} aria-label="Bays" key={`${props.snapshot.location.id}|${props.snapshot.date}|${props.filters.evOnly}|${props.filters.accessibleOnly}|${props.filters.coveredOnly}|${props.view}`}>
               <div className={styles.planHeader}>
                 <BayLegend />
               </div>
@@ -248,14 +262,18 @@ export function AvailabilityWorkspace(props: IAvailabilityWorkspaceProps): React
                 <BayTable zones={props.snapshot.zones} locationTitle={props.snapshot.location.title} onSelect={props.onSelectBay} selectedBayId={props.selectedBayId} />
               )}
             </section>
-            {showPanel && <BayDetailPanel tile={tile} snapshot={props.snapshot} variant={variant} onClose={close} onBook={props.onBook} />}
+            {showPanel && <BayDetailPanel tile={tile} snapshot={props.snapshot} variant={variant} onClose={close} onPick={props.onSelectBay} onBook={props.onBook} />}
             {props.wide && props.bookingPanel}
           </div>
-        </>
+        </div>
       ) : tab === 'bookings' ? (
-        props.bookingsView
+        <div key="bookings" className={styles.pane}>
+          {props.bookingsView}
+        </div>
       ) : (
-        props.insightsView
+        <div key="insights" className={styles.pane}>
+          {props.insightsView}
+        </div>
       )}
       {props.onResetDemo && (
         <footer className={styles.footer}>

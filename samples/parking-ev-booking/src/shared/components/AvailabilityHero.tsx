@@ -6,11 +6,15 @@ import type { IAvailabilitySnapshot } from '../models/parkingModels';
 import { freePercent } from '../mappers/parkingMappers';
 import { fadeInUp, REDUCED_MOTION } from '../utils/motion';
 import { formatShortDate } from '../utils/format';
+import { useCountUp } from '../utils/useCountUp';
 import { CarParkMotif } from './CarParkMotif';
 import { OccupancyRing } from './OccupancyRing';
 
-// Frosted surface: a 16% on-brand tint over the gradient keeps white text above 4.5:1 in both themes.
-export const GLASS: string = `color-mix(in srgb, ${tokens.colorNeutralForegroundOnBrand} 16%, transparent)`;
+// Static brand tokens do not flip with the theme, so white text stays above 4.5:1 on the hero in light and dark.
+export const HERO_GRADIENT: string = `linear-gradient(135deg, ${tokens.colorBrandBackground3Static} 0%, ${tokens.colorBrandBackground4Static} 100%)`;
+// Solid (not translucent) surface for chips and the ticket so the motif can never show through text.
+export const HERO_SURFACE: string = tokens.colorBrandBackground4Static;
+const HERO_EDGE: string = `color-mix(in srgb, ${tokens.colorNeutralForegroundOnBrand} 22%, transparent)`;
 
 const useStyles = makeStyles({
   hero: {
@@ -27,7 +31,7 @@ const useStyles = makeStyles({
     borderRadius: tokens.borderRadiusXLarge,
     boxShadow: tokens.shadow16,
     color: tokens.colorNeutralForegroundOnBrand,
-    backgroundImage: `linear-gradient(135deg, ${tokens.colorBrandBackground} 0%, ${tokens.colorBrandBackgroundPressed} 100%)`,
+    backgroundImage: HERO_GRADIENT,
     animationName: fadeInUp,
     animationDuration: tokens.durationSlow,
     animationTimingFunction: tokens.curveDecelerateMid,
@@ -40,9 +44,9 @@ const useStyles = makeStyles({
     display: 'inline-flex',
     alignItems: 'center',
     columnGap: tokens.spacingHorizontalS,
-    fontSize: tokens.fontSizeBase200,
-    fontWeight: tokens.fontWeightSemibold,
-    letterSpacing: '0.12em',
+    fontSize: tokens.fontSizeBase300,
+    fontWeight: tokens.fontWeightBold,
+    letterSpacing: '0.1em',
     textTransform: 'uppercase'
   },
   body: { position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'space-between', columnGap: tokens.spacingHorizontalL, flexWrap: 'wrap', rowGap: tokens.spacingVerticalM },
@@ -57,25 +61,29 @@ const useStyles = makeStyles({
     letterSpacing: '-0.03em'
   },
   numeralCompact: { fontSize: 'clamp(48px, 11vw, 64px)' },
-  label: { fontSize: tokens.fontSizeBase400, fontWeight: tokens.fontWeightSemibold },
-  sub: { fontSize: tokens.fontSizeBase300, opacity: 0.92 },
+  label: { fontSize: tokens.fontSizeBase500, lineHeight: tokens.lineHeightBase500, fontWeight: tokens.fontWeightBold },
+  sub: { fontSize: tokens.fontSizeBase300, fontWeight: tokens.fontWeightSemibold },
+  ringBlock: { display: 'flex', flexDirection: 'column', alignItems: 'center', rowGap: tokens.spacingVerticalXXS },
+  ringBasis: { fontSize: tokens.fontSizeBase200, fontWeight: tokens.fontWeightSemibold, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' },
+  srOnly: { position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' },
   chips: { position: 'relative', display: 'flex', flexWrap: 'wrap', columnGap: tokens.spacingHorizontalS, rowGap: tokens.spacingVerticalS },
   chip: {
     display: 'inline-flex',
     alignItems: 'center',
     columnGap: tokens.spacingHorizontalXS,
-    paddingTop: '4px',
-    paddingBottom: '4px',
+    paddingTop: '6px',
+    paddingBottom: '6px',
     paddingLeft: tokens.spacingHorizontalS,
     paddingRight: tokens.spacingHorizontalM,
     borderRadius: tokens.borderRadiusCircular,
-    backgroundColor: GLASS,
+    backgroundColor: HERO_SURFACE,
+    ...shorthands.border(tokens.strokeWidthThin, 'solid', HERO_EDGE),
     color: tokens.colorNeutralForegroundOnBrand,
-    fontSize: tokens.fontSizeBase200,
+    fontSize: tokens.fontSizeBase300,
     fontWeight: tokens.fontWeightSemibold,
     boxShadow: tokens.shadow4
   },
-  chipIcon: { color: tokens.colorNeutralForegroundOnBrand, display: 'inline-flex' },
+  chipIcon: { color: tokens.colorPaletteLightTealBorderActive, display: 'inline-flex' },
   ticket: {
     position: 'relative',
     display: 'flex',
@@ -88,14 +96,14 @@ const useStyles = makeStyles({
     paddingLeft: tokens.spacingHorizontalM,
     paddingRight: tokens.spacingHorizontalM,
     borderRadius: tokens.borderRadiusLarge,
-    backgroundColor: GLASS,
+    backgroundColor: HERO_SURFACE,
     color: tokens.colorNeutralForegroundOnBrand,
     boxShadow: tokens.shadow8,
     textAlign: 'left',
     fontFamily: tokens.fontFamilyBase,
     boxSizing: 'border-box',
     width: '100%',
-    ...shorthands.borderWidth(0),
+    ...shorthands.border(tokens.strokeWidthThin, 'solid', HERO_EDGE),
     // Perforated edge like a paper ticket stub.
     borderLeftWidth: tokens.strokeWidthThicker,
     borderLeftStyle: 'dashed',
@@ -103,15 +111,20 @@ const useStyles = makeStyles({
   },
   ticketAction: {
     cursor: 'pointer',
-    ':hover': { boxShadow: tokens.shadow16 },
-    ':focus-visible': { outlineStyle: 'solid', outlineWidth: tokens.strokeWidthThick, outlineColor: tokens.colorNeutralForegroundOnBrand, outlineOffset: '2px' }
+    transitionProperty: 'box-shadow, transform',
+    transitionDuration: tokens.durationFast,
+    transitionTimingFunction: tokens.curveEasyEase,
+    ':hover': { boxShadow: tokens.shadow16, transform: 'translateY(-1px)' },
+    ':focus-visible': { outlineStyle: 'solid', outlineWidth: tokens.strokeWidthThick, outlineColor: tokens.colorNeutralForegroundOnBrand, outlineOffset: '2px' },
+    [REDUCED_MOTION]: { transitionDuration: '0ms' }
   },
-  ticketCode: { fontFamily: tokens.fontFamilyMonospace, fontWeight: tokens.fontWeightBold, fontSize: tokens.fontSizeBase400, color: tokens.colorNeutralForegroundOnBrand },
+  ticketCode: { fontFamily: tokens.fontFamilyMonospace, fontWeight: tokens.fontWeightBold, fontSize: tokens.fontSizeBase500, color: tokens.colorNeutralForegroundOnBrand },
   ticketBody: { display: 'flex', flexDirection: 'column', flex: '1 1 140px', minWidth: 0 },
-  ticketTitle: { fontSize: tokens.fontSizeBase200, fontWeight: tokens.fontWeightSemibold },
-  ticketText: { display: 'inline-flex', alignItems: 'center', columnGap: tokens.spacingHorizontalXXS, fontSize: tokens.fontSizeBase200 },
-  ticketView: { display: 'inline-flex', alignItems: 'center', columnGap: tokens.spacingHorizontalXXS, fontSize: tokens.fontSizeBase200, fontWeight: tokens.fontWeightSemibold, color: tokens.colorNeutralForegroundOnBrand }
+  ticketTitle: { fontSize: tokens.fontSizeBase300, fontWeight: tokens.fontWeightBold },
+  ticketText: { display: 'inline-flex', alignItems: 'center', columnGap: tokens.spacingHorizontalXXS, fontSize: tokens.fontSizeBase300, fontWeight: tokens.fontWeightSemibold },
+  ticketView: { display: 'inline-flex', alignItems: 'center', columnGap: tokens.spacingHorizontalXXS, fontSize: tokens.fontSizeBase300, fontWeight: tokens.fontWeightBold, color: tokens.colorNeutralForegroundOnBrand }
 });
+
 
 export interface IHeroTicket {
   bayId: string;
@@ -148,6 +161,7 @@ export function AvailabilityHero(props: IAvailabilityHeroProps): React.ReactElem
   const headline: number = emphasisEv ? snapshot.ev.free : emphasisAccessible ? snapshot.accessible.free : free;
   const label: string = emphasisEv ? 'EV bays free' : emphasisAccessible ? 'accessible bays free' : 'bays free';
   const percent: number = freePercent(snapshot.counts);
+  const shownHeadline: number = useCountUp(headline);
   const ringText: string = `${free} of ${snapshot.counts.total} bookable bays are free for the whole window, ${percent}%.`;
   const ticket: IHeroTicket | undefined = props.ticket;
   const ticketBody: React.ReactNode = ticket && (
@@ -181,15 +195,19 @@ export function AvailabilityHero(props: IAvailabilityHeroProps): React.ReactElem
       </div>
       <div className={styles.body}>
         <div className={styles.figure}>
-          <p className={mergeClasses(styles.numeral, compact && styles.numeralCompact)} aria-live="polite">
-            {headline}
+          <p className={mergeClasses(styles.numeral, compact && styles.numeralCompact)} aria-hidden>
+            {shownHeadline}
           </p>
-          <span className={styles.label}>{label}</span>
+          <span className={styles.srOnly} aria-live="polite">{`${headline} ${label}`}</span>
+          <span className={styles.label} aria-hidden>{label}</span>
           <span className={styles.sub}>
             {empty ? 'Nothing left to book today' : `${snapshot.window.start}\u2013${snapshot.window.end} \u00b7 ${snapshot.counts.partly} partly free`}
           </span>
         </div>
-        <OccupancyRing freePercent={percent} size={compact ? 84 : 104} description={ringText} />
+        <div className={styles.ringBlock}>
+          <OccupancyRing key={`${snapshot.location.id}-${snapshot.date}`} freePercent={percent} size={compact ? 88 : 108} description={ringText} />
+          <span className={styles.ringBasis}>{`${free} of ${snapshot.counts.total} bays free`}</span>
+        </div>
       </div>
       <div className={styles.chips}>
         <span className={styles.chip}>

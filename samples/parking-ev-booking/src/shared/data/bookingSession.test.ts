@@ -37,6 +37,16 @@ describe('booking session', () => {
     expect(JSON.stringify(session)).not.toMatch(/PW12/);
   });
 
+  it('a saved cancel replaces the draft, so a restored session cannot undo it', () => {
+    const store = storage();
+    saveBookingSession(store, session);
+    saveBookingSession(store, { ...session, savedAt: 1500, bayId: undefined, stage: 'select', bookingActive: false });
+    clearBookingSession(undefined);
+    const restored = loadBookingSession(store, 'reserve:a', 2000);
+    expect(restored?.bookingActive).toBe(false);
+    expect(restored?.bayId).toBeUndefined();
+  });
+
   it('survives blocked or corrupt storage', () => {
     const store = storage();
     store.data[SESSION_STORAGE_KEY] = '{oops';

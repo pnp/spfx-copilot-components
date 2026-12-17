@@ -182,6 +182,20 @@ for (const theme of THEMES) {
       await page.close();
     }
 
+    // Cancel, reached by clicking: the draft is abandoned and the user sees a cancelled state, never a silent no-op.
+    for (const mode of ['fullscreen', 'inline']) {
+      const page = await open(width, theme, { mode, intent: 'reserve', bayType: 'ev', startTime: '08:00', endTime: '12:00' });
+      if (mode === 'fullscreen') await pickBay(page, freeBay(page, '[aria-label*="EV charging"]'));
+      else await page.locator('button[aria-label^="Choose bay"]').first().click();
+      const panel = page.getByRole('complementary', { name: 'Book a bay' });
+      await panel.waitFor();
+      await panel.getByRole('button', { name: 'Cancel' }).click();
+      await page.getByRole('status', { name: 'Booking cancelled' }).waitFor();
+      assert.equal(await panel.count(), 0, 'Cancel must remove the booking panel');
+      await shot(page, `booking-cancelled-${mode}-${tag}`);
+      await page.close();
+    }
+
     // Inline cards.
     for (const [name, params] of [
       ['reserve-inline', { intent: 'reserve', bayType: 'ev', startTime: '08:00', endTime: '12:00' }],

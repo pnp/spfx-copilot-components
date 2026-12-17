@@ -26,6 +26,13 @@ const state = {
 const container = document.getElementById('root');
 if (!container) throw new Error('Review root is missing.');
 document.documentElement.style.colorScheme = state.theme;
+// Stand-in for the host follow-up channel so the audit can prove the reminder button sends something.
+const followUps: string[] = [];
+(window as unknown as { __followUps: string[] }).__followUps = followUps;
+// Stand-in for copilotBridge.updateModelContextAsync; ctxFail=1 makes it reject like a failing host.
+const contexts: string[] = [];
+(window as unknown as { __modelContexts: string[] }).__modelContexts = contexts;
+const contextFails: boolean = query.get('ctxFail') === '1';
 
 function render(mode: Mode): void {
   createRoot(container as HTMLElement).render(
@@ -40,6 +47,8 @@ function render(mode: Mode): void {
       targetDocument={document}
       displayMode={mode}
       onRequestFullscreen={() => { state.mode = 'fullscreen'; location.search = `${location.search}${location.search ? '&' : '?'}mode=fullscreen`; }}
+      onSendFollowUp={(text: string) => { followUps.push(text); return Promise.resolve(); }}
+      onUpdateModelContext={(model) => { contexts.push(model.summary); return contextFails ? Promise.reject(new Error('bridge unavailable')) : Promise.resolve(); }}
     />
   );
 }

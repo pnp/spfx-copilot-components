@@ -3,7 +3,7 @@ import { makeStyles, mergeClasses, shorthands, tokens } from '@fluentui/react-co
 import {
   Accessibility16Regular,
   CheckmarkCircle16Filled,
-  CircleHalfFill16Regular,
+  Clock16Regular,
   Flash16Regular,
   Umbrella20Regular,
   LockClosed16Regular,
@@ -32,41 +32,58 @@ export const TYPE_LABEL: { [type in IParkingBay['bayType']]: string } = {
   motorcycle: 'Motorcycle'
 };
 
-/** Softens a status surface toward the card surface so dark mode reads as a tint, not a saturated block. */
-const tint = (surface: string): string => `color-mix(in srgb, ${surface} 55%, ${tokens.colorNeutralBackground1})`;
+/** Softens a status surface toward the card surface so both themes read as a light tint, not a saturated block. */
+const tint = (surface: string, amount: number = 14): string => `color-mix(in srgb, ${surface} ${amount}%, ${tokens.colorNeutralBackground1})`;
+/** Muted painted-line colour so side lines mark status without shouting. */
+const line = (border: string): string => `color-mix(in srgb, ${border} 55%, ${tokens.colorNeutralBackground1})`;
 
-/** Each state pairs a tinted surface with a coloured icon and a text label, never colour alone. Edges stay neutral. */
+/** Each state pairs a quiet surface with a coloured icon (--pw-accent) and a text label, never colour alone. Text stays neutral for contrast. */
 export const useStateStyles = makeStyles({
   free: {
-    backgroundColor: tint(tokens.colorStatusSuccessBackground1),
-    ...shorthands.borderColor(tokens.colorNeutralStroke1),
-    color: tokens.colorStatusSuccessForeground1
+    backgroundColor: tint(tokens.colorStatusSuccessBackground1, 18),
+    ...shorthands.borderColor(line(tokens.colorStatusSuccessBorder1)),
+    color: tokens.colorNeutralForeground1,
+    '--pw-accent': tokens.colorStatusSuccessForeground1
   },
   partly: {
-    backgroundColor: tint(tokens.colorStatusWarningBackground1),
-    ...shorthands.borderColor(tokens.colorNeutralStroke1),
-    color: tokens.colorStatusWarningForeground1
+    backgroundColor: tokens.colorNeutralBackground1,
+    ...shorthands.borderColor(line(tokens.colorStatusWarningBorder1)),
+    color: tokens.colorNeutralForeground1,
+    '--pw-accent': tokens.colorStatusWarningForeground1
   },
   booked: {
-    backgroundColor: tokens.colorNeutralBackground3,
+    backgroundColor: tokens.colorNeutralBackground1Hover,
     ...shorthands.borderColor(tokens.colorNeutralStroke2),
-    color: tokens.colorNeutralForeground3
+    color: tokens.colorNeutralForeground3,
+    '--pw-accent': tokens.colorNeutralForeground3
   },
   mine: {
     backgroundColor: tokens.colorBrandBackground2,
     ...shorthands.borderColor(tokens.colorBrandStroke1),
-    color: tokens.colorBrandForeground2
+    color: tokens.colorNeutralForeground1,
+    '--pw-accent': tokens.colorBrandForeground1
   },
   outOfService: {
     backgroundColor: tint(tokens.colorStatusDangerBackground1),
-    ...shorthands.borderColor(tokens.colorNeutralStroke1),
-    color: tokens.colorStatusDangerForeground1
+    ...shorthands.borderColor(line(tokens.colorStatusDangerBorder1)),
+    color: tokens.colorNeutralForeground1,
+    '--pw-accent': tokens.colorStatusDangerForeground1
   }
 });
 
 const useGlyphStyles = makeStyles({
-  glyph: { display: 'inline-flex', fontSize: '16px' }
+  glyph: { display: 'inline-flex', fontSize: '16px' },
+  accent: { display: 'inline-flex', color: 'var(--pw-accent)' }
 });
+
+export const STATE_SHORT: { [state in BayTileState]: string } = {
+  free: 'Free',
+  partly: 'Partly',
+  booked: 'Booked',
+  mine: 'Yours',
+  outOfService: 'Closed'
+};
+
 
 /** Roof glyph for covered bays; the Fluent set has no 16px umbrella, so the 20px one is sized down. */
 export function CoveredIcon(): React.ReactElement {
@@ -79,21 +96,28 @@ export function CoveredIcon(): React.ReactElement {
 }
 
 export function StateIcon(props: { state: BayTileState }): React.ReactElement {
+  const styles = useGlyphStyles();
+  let icon: React.ReactElement;
   switch (props.state) {
     case 'free':
-      return <CheckmarkCircle16Filled aria-hidden />;
+      icon = <CheckmarkCircle16Filled aria-hidden />;
+      break;
     case 'partly':
-      return <CircleHalfFill16Regular aria-hidden />;
+      icon = <Clock16Regular aria-hidden />;
+      break;
     case 'booked':
-      return <LockClosed16Regular aria-hidden />;
+      icon = <LockClosed16Regular aria-hidden />;
+      break;
     case 'mine':
-      return <VehicleCar16Regular aria-hidden />;
+      icon = <VehicleCar16Regular aria-hidden />;
+      break;
     default:
-      return <Warning16Filled aria-hidden />;
+      icon = <Warning16Filled aria-hidden />;
   }
+  return <span className={styles.accent}>{icon}</span>;
 }
 
-export function TypeIcon(props: { bay: IParkingBay }): React.ReactElement {
+export function TypeIcon(props: { bay: IParkingBay; hideCovered?: boolean }): React.ReactElement {
   switch (props.bay.bayType) {
     case 'ev':
       return <Flash16Regular aria-hidden />;
@@ -102,7 +126,7 @@ export function TypeIcon(props: { bay: IParkingBay }): React.ReactElement {
     case 'motorcycle':
       return <VehicleMotorcycle16Regular aria-hidden />;
     default:
-      return props.bay.covered ? <CoveredIcon /> : <></>;
+      return props.bay.covered && !props.hideCovered ? <CoveredIcon /> : <></>;
   }
 }
 
@@ -131,16 +155,16 @@ const useLegendStyles = makeStyles({
     margin: 0,
     padding: 0,
     listStyleType: 'none',
-    fontSize: tokens.fontSizeBase200,
-    color: tokens.colorNeutralForeground2
+    fontSize: tokens.fontSizeBase300,
+    color: tokens.colorNeutralForeground1
   },
   item: { display: 'inline-flex', alignItems: 'center', columnGap: tokens.spacingHorizontalXS },
   swatch: {
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
-    width: '20px',
-    height: '20px',
+    width: '24px',
+    height: '24px',
     borderRadius: tokens.borderRadiusSmall,
     ...shorthands.borderWidth(tokens.strokeWidthThin),
     ...shorthands.borderStyle('solid')

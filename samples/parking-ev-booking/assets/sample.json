@@ -59,41 +59,6 @@
         "order": 103,
         "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/parking-ev-booking/assets/screenshot-booking-review.png",
         "alt": "Booking review panel summarising the chosen EV bay, date and time with an explicit Confirm booking button"
-      },
-      {
-        "name": "screenshot-conflict.png",
-        "type": "image",
-        "order": 104,
-        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/parking-ev-booking/assets/screenshot-conflict.png",
-        "alt": "Booking conflict message on a partly free bay with up to three alternative bays and Confirm blocked"
-      },
-      {
-        "name": "screenshot-receipt.png",
-        "type": "image",
-        "order": 105,
-        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/parking-ev-booking/assets/screenshot-receipt.png",
-        "alt": "Booking receipt with a reference number after the user confirms a bay"
-      },
-      {
-        "name": "screenshot-bookings.png",
-        "type": "image",
-        "order": 106,
-        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/parking-ev-booking/assets/screenshot-bookings.png",
-        "alt": "My bookings tab with the next booking ticket, upcoming bookings and a release action"
-      },
-      {
-        "name": "screenshot-insights.png",
-        "type": "image",
-        "order": 107,
-        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/parking-ev-booking/assets/screenshot-insights.png",
-        "alt": "Insights tab comparing the share of bays booked per day for two offices, with quietest and busiest day cards"
-      },
-      {
-        "name": "screenshot-inline-narrow.png",
-        "type": "image",
-        "order": 108,
-        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/parking-ev-booking/assets/screenshot-inline-narrow.png",
-        "alt": "Inline ParkWise card at 340 pixels in dark mode with zone summaries and a Book a bay button"
       }
     ],
     "authors": [

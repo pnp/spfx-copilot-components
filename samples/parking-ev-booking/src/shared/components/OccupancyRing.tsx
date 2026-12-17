@@ -14,7 +14,7 @@ const useStyles = makeStyles({
     animationFillMode: 'both',
     [REDUCED_MOTION]: { animationName: 'none' }
   },
-  disc: { fill: tokens.colorBrandBackgroundPressed, opacity: 0.55 },
+  disc: { fill: tokens.colorBrandBackground4Static },
   track: { fill: tokens.colorNeutralForegroundOnBrand, opacity: 0.28 },
   // Teal stays visible on the blue hero in both themes (non-text graphic, 3:1 checked in the evidence run).
   value: { fill: tokens.colorPaletteLightTealBorderActive },
@@ -47,12 +47,10 @@ export function OccupancyRing(props: IOccupancyRingProps): React.ReactElement {
       <circle className={styles.disc} r={radius} />
       <path className={styles.track} d={track} />
       {value && <path className={styles.value} d={value} />}
-      <text className={styles.percent} textAnchor="middle" y={props.size >= 90 ? 4 : 5} fontSize={props.size >= 90 ? 22 : 16}>{`${clamped}%`}</text>
-      {props.size >= 90 && (
-        <text className={styles.caption} textAnchor="middle" y={22} fontSize={10}>
-          free
-        </text>
-      )}
+      <text className={styles.percent} textAnchor="middle" y={props.size >= 100 ? 2 : 0} fontSize={props.size >= 100 ? 24 : 20}>{`${clamped}%`}</text>
+      <text className={styles.caption} textAnchor="middle" y={props.size >= 100 ? 20 : 15} fontSize={11} fontWeight={600}>
+        free
+      </text>
     </svg>
   );
 }

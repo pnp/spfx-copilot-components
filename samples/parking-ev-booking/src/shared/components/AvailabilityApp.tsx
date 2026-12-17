@@ -4,8 +4,12 @@ import {
   buildAvailabilityModelSnapshot,
   buildBookingModelSnapshot,
   buildBookingsModelSnapshot,
-  type IModelContextSnapshot
+  buildInsightsModelSnapshot,
+  type IBookingModelSnapshot,
+  type IModelContextSnapshot,
+  type IOwnBayContext
 } from '../bridge/modelSnapshot';
+import { ModelContextPublisher } from '../bridge/ModelContextPublisher';
 import type { IMyParkingBookingsCopilotComponentProperties } from '../../copilotComponents/myParkingBookings/MyParkingBookingsCopilotComponentProperties';
 import type { IParkingAvailabilityCopilotComponentProperties } from '../../copilotComponents/parkingAvailability/ParkingAvailabilityCopilotComponentProperties';
 import type { IParkingReservationCopilotComponentProperties } from '../../copilotComponents/parkingReservation/ParkingReservationCopilotComponentProperties';
@@ -38,6 +42,7 @@ import { LocationComparison } from './LocationComparison';
 import { MyBookingsView, type BookingsFocus, type IReleaseState } from './MyBookingsView';
 import ParkWiseThemeProvider from './ParkWiseThemeProvider';
 import { BookingsInline, ReservationInline } from './ReservationInline';
+import { CancelledNotice } from './CancelledNotice';
 import { STATE_LABEL } from './bayVisuals';
 
 export type ParkWiseIntent = 'availability' | 'reserve' | 'bookings';
@@ -150,7 +155,12 @@ function Content(props: IAvailabilityAppProps): React.ReactElement {
   const [bookingActive, setBookingActive] = React.useState<boolean>(session ? session.bookingActive : intent === 'reserve');
   const [bookingsFocus, setBookingsFocus] = React.useState<BookingsFocus>(seed.focus);
   const [pickNotice, setPickNotice] = React.useState<string | undefined>(undefined);
+  const [cancelNote, setCancelNote] = React.useState<boolean>(false);
   const [reminderSent, setReminderSent] = React.useState<boolean>(false);
+  // The cancelled notice is transient: any move elsewhere dismisses it.
+  React.useEffect(() => {
+    setCancelNote(false);
+  }, [tab, date, locationId, selectedBayId, filters, window?.start, window?.end]);
   const [release, setRelease] = React.useState<IReleaseState>({ busy: false });
   const [flow, dispatch] = React.useReducer(
     bookingFlowReducer,
@@ -158,7 +168,6 @@ function Content(props: IAvailabilityAppProps): React.ReactElement {
     (initial: IBookingFlowState): IBookingFlowState =>
       session ? { ...initial, bayId: session.bayId, stage: session.stage === 'receipt' && session.receipt ? 'receipt' : 'select', receipt: session.receipt } : initial
   );
-  const lastContext = React.useRef<string>('');
   const sessionRef = React.useRef<IBookingSession | undefined>(undefined);
   const wide: boolean = useMediaQuery(props.targetDocument, '(min-width: 1100px)');
   const roomy: boolean = useMediaQuery(props.targetDocument, '(min-width: 600px)');
@@ -255,37 +264,53 @@ function Content(props: IAvailabilityAppProps): React.ReactElement {
     };
   }, [bookingActive, flow.stage, flow.bayId, snapshot?.date, snapshot?.window.start, snapshot?.window.end, snapshot?.location.id]);
 
+  const publisherRef = React.useRef<ModelContextPublisher | undefined>(undefined);
+  const sendRef = React.useRef<typeof props.onUpdateModelContext>(props.onUpdateModelContext);
+  sendRef.current = props.onUpdateModelContext;
   React.useEffect(() => {
-    if (!props.onUpdateModelContext) {
+    const publisher: ModelContextPublisher = new ModelContextPublisher((model: IModelContextSnapshot) =>
+      sendRef.current ? sendRef.current(model) : Promise.resolve()
+    );
+    publisherRef.current = publisher;
+    return () => {
+      publisher.dispose();
+      publisherRef.current = undefined;
+    };
+  }, []);
+
+  React.useEffect(() => {
+    if (!props.onUpdateModelContext || !publisherRef.current) {
       return;
     }
+    const own: IOwnBayContext | undefined = data.ticket ? { bayCode: data.ticket.bayCode, startTime: data.ticket.startTime, endTime: data.ticket.endTime } : undefined;
+    const bookingBase = (stage: IBookingModelSnapshot['stage']): IModelContextSnapshot | undefined =>
+      snapshot
+        ? buildBookingModelSnapshot({
+            stage,
+            location: snapshot.location.city,
+            date: snapshot.date,
+            window: snapshot.window,
+            bayCode: stage === 'cancelled' ? undefined : chosenTile?.bay.bayCode,
+            bayType: chosenTile?.bay.bayType,
+            reference: flow.receipt?.reference
+          })
+        : undefined;
     let model: IModelContextSnapshot | undefined;
     if (intent === 'bookings' || (fullscreen && tab === 'bookings')) {
       model = tickets.status === 'ready' ? buildBookingsModelSnapshot(tickets.data) : undefined;
+    } else if (fullscreen && tab === 'insights') {
+      model = insights.data ? buildInsightsModelSnapshot(insights.data) : undefined;
+    } else if (!bookingActive && !fullscreen && (cancelNote || intent === 'reserve')) {
+      model = bookingBase('cancelled');
     } else if (snapshot && bookingActive) {
-      model = buildBookingModelSnapshot({
-        stage: flow.stage === 'review' && conflict ? 'conflict' : flow.stage,
-        location: snapshot.location.title,
-        date: snapshot.date,
-        window: snapshot.window,
-        bayCode: chosenTile?.bay.bayCode,
-        bayType: chosenTile?.bay.bayType,
-        reference: flow.receipt?.reference
-      });
+      model = bookingBase(flow.stage === 'review' && conflict ? 'conflict' : flow.stage);
     } else if (snapshot) {
-      model = buildAvailabilityModelSnapshot(snapshot, filterLabels, chosenTile?.bay.bayCode);
+      model = buildAvailabilityModelSnapshot(snapshot, filterLabels, chosenTile?.bay.bayCode, { own, cancelled: cancelNote });
     }
-    if (!model) {
-      return;
+    if (model) {
+      publisherRef.current.publish(model);
     }
-    const serialised: string = JSON.stringify(model);
-    if (serialised !== lastContext.current) {
-      lastContext.current = serialised;
-      props.onUpdateModelContext(model).catch(() => {
-        /* Context update is best effort. */
-      });
-    }
-  }, [snapshot, chosenTile?.bay.bayCode, filterLabels.join('|'), bookingActive, flow.stage, conflict, flow.receipt?.reference, tab, tickets.data, tickets.status]);
+  }, [snapshot, data.ticket, chosenTile?.bay.bayCode, filterLabels.join('|'), bookingActive, cancelNote, fullscreen, flow.stage, conflict, flow.receipt?.reference, tab, tickets.data, tickets.status, insights.data]);
 
   const changeDate = (next: string): void => {
     setDate(next);
@@ -322,13 +347,20 @@ function Content(props: IAvailabilityAppProps): React.ReactElement {
   };
   const startBooking = (bayId: string): void => {
     setBookingActive(true);
+    setCancelNote(false);
     setSelectedBayId(undefined);
     pickBay(bayId);
   };
   const cancelBooking = (): void => {
     setBookingActive(false);
+    setCancelNote(true);
     setPickNotice(undefined);
     setReminderSent(false);
+    dispatch({ type: 'restart' });
+  };
+  const startAgain = (): void => {
+    setCancelNote(false);
+    setBookingActive(true);
     dispatch({ type: 'restart' });
   };
   const changeStart = (start: string): void => {
@@ -398,6 +430,7 @@ function Content(props: IAvailabilityAppProps): React.ReactElement {
       setSelectedBayId(undefined);
       setPickNotice(undefined);
       setReminderSent(false);
+      setCancelNote(false);
       // Back to what the prompt asked for, as if the tool had just been called.
       setWindow(seed.window);
       setBookingActive(intent === 'reserve');
@@ -494,7 +527,7 @@ function Content(props: IAvailabilityAppProps): React.ReactElement {
 
   if (!fullscreen) {
     if (intent === 'reserve') {
-      return <ReservationInline snapshot={snapshot} panel={panel('inline', true)} onRequestFullscreen={props.onRequestFullscreen ? () => openFullscreen({ bookingActive: true, tab: 'availability' }) : undefined} />;
+      return <ReservationInline snapshot={snapshot} panel={panel('inline', true)} cancelled={!bookingActive} onStartAgain={startAgain} onRequestFullscreen={props.onRequestFullscreen ? () => openFullscreen({ bookingActive, tab: 'availability' }) : undefined} />;
     }
     return (
       <AvailabilityInline
@@ -526,6 +559,7 @@ function Content(props: IAvailabilityAppProps): React.ReactElement {
       emphasis={emphasis}
       tab={tab}
       onTab={setTab}
+      notice={cancelNote ? <CancelledNotice onDismiss={() => setCancelNote(false)} /> : undefined}
       bookingsView={bookingsView('regular')}
       insightsView={<InsightsView insights={insights.data} status={insights.status} onRetry={insights.reload} onCheckDay={checkDay} />}
       onResetDemo={service.resetDemo ? resetDemo : undefined}

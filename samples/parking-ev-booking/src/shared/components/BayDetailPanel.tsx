@@ -71,18 +71,31 @@ const useStyles = makeStyles({
   factText: { display: 'flex', flexDirection: 'column', minWidth: 0 },
   term: { color: tokens.colorNeutralForeground3, fontSize: tokens.fontSizeBase100, textTransform: 'uppercase', letterSpacing: '0.06em' },
   def: { margin: 0, fontSize: tokens.fontSizeBase300, fontWeight: tokens.fontWeightSemibold },
-  empty: { color: tokens.colorNeutralForeground2, fontSize: tokens.fontSizeBase300 },
+  empty: { margin: 0, color: tokens.colorNeutralForeground2, fontSize: tokens.fontSizeBase300 },
+  glanceTitle: { margin: 0, fontSize: tokens.fontSizeBase500, lineHeight: tokens.lineHeightBase500, fontWeight: tokens.fontWeightSemibold },
+  zoneList: { display: 'flex', flexDirection: 'column', rowGap: tokens.spacingVerticalXS, margin: 0, padding: 0, listStyleType: 'none' },
+  zoneItem: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    fontSize: tokens.fontSizeBase300,
+    paddingBottom: tokens.spacingVerticalXS,
+    borderBottomWidth: tokens.strokeWidthThin,
+    borderBottomStyle: 'dashed',
+    borderBottomColor: tokens.colorNeutralStroke2
+  },
+  zoneFree: { fontWeight: tokens.fontWeightSemibold, fontVariantNumeric: 'tabular-nums' },
+  next: { display: 'flex', flexDirection: 'column', alignItems: 'flex-start', rowGap: tokens.spacingVerticalXXS, padding: tokens.spacingHorizontalM, borderRadius: tokens.borderRadiusLarge, backgroundColor: tokens.colorBrandBackground2 },
   timeline: { display: 'flex', flexDirection: 'column', rowGap: tokens.spacingVerticalXS },
   timelineHeading: { margin: 0, fontSize: tokens.fontSizeBase200, fontWeight: tokens.fontWeightSemibold, color: tokens.colorNeutralForeground2 },
   track: { overflow: 'hidden', borderRadius: tokens.borderRadiusMedium, height: '16px', display: 'flex' },
   svgFill: { display: 'block', width: '100%', height: '16px' },
   segFree: { fill: tokens.colorStatusSuccessForeground1 },
-  segBusy: { fill: tokens.colorNeutralBackground5 },
+  segBusy: { fill: tokens.colorNeutralStroke1 },
   ticks: { display: 'flex', justifyContent: 'space-between', fontSize: tokens.fontSizeBase100, color: tokens.colorNeutralForeground3, fontVariantNumeric: 'tabular-nums' },
   key: { display: 'flex', columnGap: tokens.spacingHorizontalM, fontSize: tokens.fontSizeBase100, color: tokens.colorNeutralForeground2 },
   keyItem: { display: 'inline-flex', alignItems: 'center', columnGap: tokens.spacingHorizontalXXS },
   keyFree: { width: '10px', height: '10px', borderRadius: tokens.borderRadiusSmall, backgroundColor: tokens.colorStatusSuccessForeground1 },
-  keyBusy: { width: '10px', height: '10px', borderRadius: tokens.borderRadiusSmall, backgroundColor: tokens.colorNeutralBackground5 }
+  keyBusy: { width: '10px', height: '10px', borderRadius: tokens.borderRadiusSmall, backgroundColor: tokens.colorNeutralStroke1 },
 });
 
 export interface IBayDetailPanelProps {
@@ -90,6 +103,8 @@ export interface IBayDetailPanelProps {
   snapshot: IAvailabilitySnapshot;
   variant: 'persistent' | 'drawer' | 'sheet';
   onClose: () => void;
+  /** Selects a bay from the empty-state shortcut. */
+  onPick?: (bayId: string) => void;
   /** Starts the booking flow with this bay; absent when booking is unavailable. */
   onBook?: (bayId: string) => void;
 }
@@ -169,6 +184,66 @@ function DayTimeline(props: { tile: IBayTile; window: { start: string; end: stri
   );
 }
 
+/** Earliest bay that is free for the whole window, shown when no bay is selected. */
+function nextFreeBay(snapshot: IAvailabilitySnapshot): IBayTile | undefined {
+  return snapshot.zones
+    .reduce((all: IBayTile[], row) => all.concat(row.tiles), [])
+    .filter((item: IBayTile) => item.state === 'free')[0];
+}
+
+/** Placeholder-free empty state: zone counts, EV/accessible availability and a shortcut to the first free bay. */
+function GlanceDetails(props: { snapshot: IAvailabilitySnapshot; onPick?: (bayId: string) => void }): React.ReactElement {
+  const styles = useStyles();
+  const { snapshot } = props;
+  const next: IBayTile | undefined = nextFreeBay(snapshot);
+  const facts: { term: string; value: string; icon: React.ReactElement }[] = [
+    { term: 'Free all window', value: `${snapshot.counts.free} of ${snapshot.counts.total} bays`, icon: <VehicleCar16Regular aria-hidden /> },
+    { term: 'EV charging', value: `${snapshot.ev.free} of ${snapshot.ev.total} free`, icon: <Flash16Regular aria-hidden /> },
+    { term: 'Accessible', value: `${snapshot.accessible.free} of ${snapshot.accessible.total} free`, icon: <Accessibility16Regular aria-hidden /> }
+  ];
+  return (
+    <>
+      <div>
+        <h3 className={styles.glanceTitle}>At a glance</h3>
+        <span className={styles.sub}>{`${snapshot.location.title} \u00b7 ${snapshot.window.start}\u2013${snapshot.window.end}`}</span>
+      </div>
+      <dl className={styles.facts}>
+        {facts.map((fact) => (
+          <div key={fact.term} className={styles.fact}>
+            <span className={styles.factIcon}>{fact.icon}</span>
+            <span className={styles.factText}>
+              <dt className={styles.term}>{fact.term}</dt>
+              <dd className={styles.def}>{fact.value}</dd>
+            </span>
+          </div>
+        ))}
+      </dl>
+      <ul className={styles.zoneList} aria-label="Free bays by zone">
+        {snapshot.zones.map((row) => (
+          <li key={row.zone} className={styles.zoneItem}>
+            <span>{`Zone ${row.zone}`}</span>
+            <span className={styles.zoneFree}>{`${row.tiles.filter((item: IBayTile) => item.state === 'free').length} free of ${row.tiles.length}`}</span>
+          </li>
+        ))}
+      </ul>
+      {next ? (
+        <div className={styles.next}>
+          <span className={styles.term}>Next available bay</span>
+          <span className={styles.def}>{`${next.bay.bayCode} \u00b7 ${TYPE_LABEL[next.bay.bayType]}`}</span>
+          {props.onPick && (
+            <Button appearance="secondary" size="small" onClick={() => props.onPick?.(next.bay.id)}>
+              {`Show ${next.bay.bayCode}`}
+            </Button>
+          )}
+        </div>
+      ) : (
+        <p className={styles.empty}>No bay is free for the whole window. Try another day or a shorter window.</p>
+      )}
+      <p className={styles.empty}>Select a bay on the plan to see its day timeline and attributes.</p>
+    </>
+  );
+}
+
 /** Bay facts and free times; Book this bay hands over to the booking flow. */
 export function BayDetailPanel(props: IBayDetailPanelProps): React.ReactElement {
   const styles = useStyles();
@@ -178,7 +253,7 @@ export function BayDetailPanel(props: IBayDetailPanelProps): React.ReactElement 
   if (!tile) {
     return (
       <aside className={mergeClasses(styles.panel, variantClass)} aria-label="Bay details">
-        <p className={styles.empty}>Select a bay on the plan to see its details and free times.</p>
+        <GlanceDetails snapshot={props.snapshot} onPick={props.onPick} />
       </aside>
     );
   }

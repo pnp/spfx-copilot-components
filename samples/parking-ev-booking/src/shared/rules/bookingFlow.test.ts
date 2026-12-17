@@ -28,6 +28,13 @@ describe('bookingFlowReducer', () => {
     expect(bookingFlowReducer(review, { type: 'applyAlternative', bayId: 'L-C02' })).toMatchObject({ stage: 'select', bayId: 'L-C02' });
   });
 
+  it('Cancel (restart) abandons the bay, validation and error from select and from review', () => {
+    const select: IBookingFlowState = bookingFlowReducer(INITIAL_FLOW, { type: 'pickBay', bayId: 'L-C03' });
+    expect(bookingFlowReducer(select, { type: 'restart' })).toEqual(INITIAL_FLOW);
+    const review: IBookingFlowState = { ...INITIAL_FLOW, stage: 'review', bayId: 'L-C01', validation: OK, error: 'taken' };
+    expect(bookingFlowReducer(review, { type: 'restart' })).toEqual(INITIAL_FLOW);
+  });
+
   it('draftChanged keeps the receipt stage and the typed registration', () => {
     const receipt: IBookingFlowState = { ...INITIAL_FLOW, stage: 'receipt', vehicleReg: 'AB1' };
     expect(bookingFlowReducer(receipt, { type: 'draftChanged' }).stage).toBe('receipt');

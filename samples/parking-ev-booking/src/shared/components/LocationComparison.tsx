@@ -6,7 +6,7 @@ import { scaleLinear } from 'd3-scale';
 import type { ILocationComparison } from '../models/parkingModels';
 import { fadeInUp, REDUCED_MOTION } from '../utils/motion';
 import { formatShortDate } from '../utils/format';
-import { GLASS } from './AvailabilityHero';
+import { HERO_GRADIENT, HERO_SURFACE } from './AvailabilityHero';
 import { CarParkMotif } from './CarParkMotif';
 
 const useStyles = makeStyles({
@@ -21,7 +21,7 @@ const useStyles = makeStyles({
     borderRadius: tokens.borderRadiusXLarge,
     boxShadow: tokens.shadow16,
     color: tokens.colorNeutralForegroundOnBrand,
-    backgroundImage: `linear-gradient(135deg, ${tokens.colorBrandBackground} 0%, ${tokens.colorBrandBackgroundPressed} 100%)`,
+    backgroundImage: HERO_GRADIENT,
     animationName: fadeInUp,
     animationDuration: tokens.durationSlow,
     animationTimingFunction: tokens.curveDecelerateMid,
@@ -47,7 +47,7 @@ const useStyles = makeStyles({
     cursor: 'pointer',
     ':focus-visible': { outlineStyle: 'solid', outlineWidth: tokens.strokeWidthThick, outlineColor: tokens.colorStrokeFocus2, outlineOffset: '2px' }
   },
-  cardOnBrand: { backgroundColor: GLASS, color: tokens.colorNeutralForegroundOnBrand, boxShadow: tokens.shadow8 },
+  cardOnBrand: { backgroundColor: HERO_SURFACE, color: tokens.colorNeutralForegroundOnBrand, boxShadow: tokens.shadow8 },
   cardOnSurface: { backgroundColor: tokens.colorNeutralBackground1, color: tokens.colorNeutralForeground1, boxShadow: tokens.shadow4, ...shorthands.borderColor(tokens.colorNeutralStroke2) },
   winnerOnBrand: { borderTopColor: tokens.colorPaletteLightTealBorderActive, borderRightColor: tokens.colorPaletteLightTealBorderActive, borderBottomColor: tokens.colorPaletteLightTealBorderActive, borderLeftColor: tokens.colorPaletteLightTealBorderActive },
   winnerOnSurface: { borderTopColor: tokens.colorPaletteLightTealBorderActive, borderRightColor: tokens.colorPaletteLightTealBorderActive, borderBottomColor: tokens.colorPaletteLightTealBorderActive, borderLeftColor: tokens.colorPaletteLightTealBorderActive },
@@ -68,7 +68,7 @@ const useStyles = makeStyles({
     letterSpacing: '0.04em',
     textTransform: 'uppercase'
   },
-  badgeOnBrand: { backgroundColor: tokens.colorNeutralForegroundOnBrand, color: tokens.colorBrandBackgroundPressed },
+  badgeOnBrand: { backgroundColor: tokens.colorNeutralForegroundOnBrand, color: tokens.colorBrandBackground4Static },
   badgeOnSurface: { backgroundColor: tokens.colorPaletteLightTealBackground2, color: tokens.colorPaletteLightTealForeground2 },
   figure: { display: 'flex', alignItems: 'baseline', columnGap: tokens.spacingHorizontalXS },
   numeral: { fontSize: tokens.fontSizeHero800, lineHeight: 1, fontWeight: tokens.fontWeightBold, fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em' },

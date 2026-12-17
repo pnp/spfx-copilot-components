@@ -2,8 +2,41 @@ import * as React from 'react';
 import { makeStyles, mergeClasses, shorthands, tokens } from '@fluentui/react-components';
 
 import type { IBayTile, IZoneRow } from '../models/parkingModels';
-import { fadeInUp, REDUCED_MOTION } from '../utils/motion';
-import { STATE_LABEL, StateIcon, TypeIcon, TYPE_LABEL, bayAriaLabel, freeText, useStateStyles } from './bayVisuals';
+import { fadeInUp, REDUCED_MOTION, selectPop } from '../utils/motion';
+import { STATE_LABEL, STATE_SHORT, CoveredIcon, StateIcon, TypeIcon, TYPE_LABEL, bayAriaLabel, freeText, useStateStyles } from './bayVisuals';
+
+const MAX_COLUMNS: number = 24;
+const MIN_TILE: { compact: number; regular: number } = { compact: 40, regular: 60 };
+const GAP: number = 4;
+
+const columnSpec: { [key: string]: { gridTemplateColumns: string } } = {};
+for (let count: number = 1; count <= MAX_COLUMNS; count++) {
+  columnSpec[`cols${count}`] = { gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` };
+}
+const useColumnStyles = makeStyles(columnSpec);
+
+/** Width of the plan, so each zone can be split into even rows instead of leaving one orphan tile. */
+function useWidth(ref: React.RefObject<HTMLElement>): number {
+  const [width, setWidth] = React.useState<number>(0);
+  React.useEffect(() => {
+    const element: HTMLElement | null = ref.current;
+    if (!element || typeof ResizeObserver === 'undefined') {
+      return undefined;
+    }
+    const observer: ResizeObserver = new ResizeObserver((entries) => setWidth(Math.round(entries[0].contentRect.width)));
+    observer.observe(element);
+    setWidth(Math.round(element.getBoundingClientRect().width));
+    return () => observer.disconnect();
+  }, []);
+  return width;
+}
+
+/** Evenly balanced columns: as many as fit, then reduced so the last row is not left with a single tile. */
+export function balancedColumns(count: number, width: number, minTile: number): number {
+  const fit: number = width > 0 ? Math.max(1, Math.floor((width + GAP) / (minTile + GAP))) : count;
+  const rows: number = Math.ceil(count / Math.min(fit, MAX_COLUMNS));
+  return Math.max(1, Math.min(MAX_COLUMNS, Math.ceil(count / rows)));
+}
 
 const useStyles = makeStyles({
   plan: { display: 'flex', flexDirection: 'column', margin: 0, padding: 0 },
@@ -27,9 +60,8 @@ const useStyles = makeStyles({
     color: tokens.colorNeutralForeground2
   },
   zoneName: { fontWeight: tokens.fontWeightSemibold, color: tokens.colorNeutralForeground1, letterSpacing: '0.08em', textTransform: 'uppercase' },
+  zoneCovered: { display: 'inline-flex', alignItems: 'center', columnGap: tokens.spacingHorizontalXXS, color: tokens.colorNeutralForeground2 },
   tiles: { display: 'grid', gap: tokens.spacingHorizontalXS },
-  compact: { gridTemplateColumns: 'repeat(auto-fill, minmax(38px, 1fr))' },
-  regular: { gridTemplateColumns: 'repeat(auto-fill, minmax(56px, 1fr))' },
   tile: {
     position: 'relative',
     display: 'flex',
@@ -48,35 +80,49 @@ const useStyles = makeStyles({
     borderLeftStyle: 'solid',
     borderRightStyle: 'solid',
     borderRadius: tokens.borderRadiusMedium,
-    boxShadow: tokens.shadow2,
+    boxShadow: 'none',
     fontFamily: tokens.fontFamilyBase,
+    transitionProperty: 'box-shadow, transform, background-color',
+    transitionDuration: tokens.durationFast,
+    transitionTimingFunction: tokens.curveEasyEase,
     animationName: fadeInUp,
     animationDuration: tokens.durationNormal,
     animationTimingFunction: tokens.curveDecelerateMid,
-    animationFillMode: 'both',
-    [REDUCED_MOTION]: { animationName: 'none' }
+    animationFillMode: 'backwards',
+    [REDUCED_MOTION]: { animationName: 'none', transitionDuration: '0ms' }
   },
-  tileCompact: { height: '50px' },
-  tileRegular: { height: '66px' },
+  tileCompact: { height: '56px' },
+  tileRegular: { height: '78px' },
   interactive: {
     cursor: 'pointer',
-    ':hover': { boxShadow: tokens.shadow8 },
-    ':active': { boxShadow: tokens.shadow4 },
-    ':focus-visible': { outlineStyle: 'solid', outlineWidth: tokens.strokeWidthThick, outlineColor: tokens.colorStrokeFocus2, outlineOffset: '1px' }
+    ':hover': { boxShadow: tokens.shadow8, transform: 'translateY(-1px)' },
+    ':active': { boxShadow: tokens.shadow4, transform: 'translateY(0)' },
+    ':focus-visible': { outlineStyle: 'solid', outlineWidth: tokens.strokeWidthThick, outlineColor: tokens.colorStrokeFocus2, outlineOffset: '2px' }
   },
   selected: {
     outlineStyle: 'solid',
-    outlineWidth: tokens.strokeWidthThick,
+    outlineWidth: tokens.strokeWidthThicker,
     outlineColor: tokens.colorBrandStroke1,
-    boxShadow: tokens.shadow8
+    outlineOffset: '1px',
+    boxShadow: tokens.shadow16,
+    animationName: selectPop,
+    animationDuration: tokens.durationNormal,
+    animationDelay: '0ms',
+    animationIterationCount: 1,
+    [REDUCED_MOTION]: { animationName: 'none' }
   },
-  code: { fontFamily: tokens.fontFamilyMonospace, fontSize: tokens.fontSizeBase200, fontWeight: tokens.fontWeightSemibold, lineHeight: tokens.lineHeightBase200 },
+  code: { fontFamily: tokens.fontFamilyMonospace, fontSize: tokens.fontSizeBase300, fontWeight: tokens.fontWeightBold, lineHeight: tokens.lineHeightBase300 },
   kw: { fontSize: tokens.fontSizeBase100, lineHeight: tokens.lineHeightBase100 },
-  glyphRow: { display: 'flex', alignItems: 'center', justifyContent: 'center', height: '16px' },
+  glyphRow: { display: 'flex', alignItems: 'center', justifyContent: 'center', columnGap: '2px', height: '16px' },
+  stateWord: { fontSize: tokens.fontSizeBase100, lineHeight: tokens.lineHeightBase100, fontWeight: tokens.fontWeightSemibold },
   delay0: { animationDelay: '0ms' },
-  delay1: { animationDelay: '60ms' },
-  delay2: { animationDelay: '120ms' },
-  delay3: { animationDelay: '180ms' },
+  delay1: { animationDelay: '45ms' },
+  delay2: { animationDelay: '90ms' },
+  delay3: { animationDelay: '135ms' },
+  delay4: { animationDelay: '180ms' },
+  delay5: { animationDelay: '225ms' },
+  delay6: { animationDelay: '270ms' },
+  delay7: { animationDelay: '315ms' },
   table: { width: '100%', borderCollapse: 'collapse', fontSize: tokens.fontSizeBase300 },
   th: {
     textAlign: 'left',
@@ -134,6 +180,10 @@ function zoneSummary(row: IZoneRow): string {
 export function BayGrid(props: IBayGridProps): React.ReactElement {
   const styles = useStyles();
   const stateStyles = useStateStyles();
+  const colStyles = useColumnStyles();
+  const planRef = React.useRef<HTMLDivElement>(null);
+  const planWidth: number = useWidth(planRef);
+  const regular: boolean = props.density === 'regular';
   const refs = React.useRef<{ [bayId: string]: HTMLButtonElement | undefined }>({});
   const interactive: boolean = !!props.onSelect;
   const firstId: string | undefined = props.zones[0]?.tiles[0]?.bay.id;
@@ -166,19 +216,29 @@ export function BayGrid(props: IBayGridProps): React.ReactElement {
   };
 
   return (
-    <div className={styles.plan} role="group" aria-label="Car park plan">
-      {props.zones.map((row: IZoneRow, zoneIndex: number) => (
+    <div className={styles.plan} role="group" aria-label="Car park plan" ref={planRef}>
+      {props.zones.map((row: IZoneRow, zoneIndex: number) => {
+        // When every bay in a zone is covered the heading says so once instead of repeating a roof on each tile.
+        const zoneCovered: boolean = row.tiles.every((tile: IBayTile) => tile.bay.covered);
+        return (
         <div key={row.zone} className={styles.zone} role="group" aria-label={`Zone ${row.zone}`}>
           <div className={styles.zoneHeading}>
             <span className={styles.zoneName}>Zone {row.zone}</span>
             <span>{zoneSummary(row)}</span>
+            {zoneCovered && (
+              <span className={styles.zoneCovered}>
+                <CoveredIcon />
+                Covered
+              </span>
+            )}
           </div>
-          <div className={mergeClasses(styles.tiles, props.density === 'compact' ? styles.compact : styles.regular)}>
+          <div className={mergeClasses(styles.tiles, colStyles[`cols${balancedColumns(row.tiles.length, planWidth, regular ? MIN_TILE.regular : MIN_TILE.compact)}`])}>
             {row.tiles.map((tile: IBayTile, tileIndex: number) => {
-              const delay: string = [styles.delay0, styles.delay1, styles.delay2, styles.delay3][(zoneIndex + tileIndex) % 4];
+              const delays: string[] = [styles.delay0, styles.delay1, styles.delay2, styles.delay3, styles.delay4, styles.delay5, styles.delay6, styles.delay7];
+              const delay: string = delays[Math.min(7, zoneIndex * 2 + (tileIndex % 2))];
               const className: string = mergeClasses(
                 styles.tile,
-                props.density === 'compact' ? styles.tileCompact : styles.tileRegular,
+                regular ? styles.tileRegular : styles.tileCompact,
                 stateStyles[tile.state],
                 delay,
                 interactive && styles.interactive,
@@ -187,12 +247,13 @@ export function BayGrid(props: IBayGridProps): React.ReactElement {
               const content: React.ReactNode = (
                 <>
                   <span className={styles.glyphRow}>
-                    <TypeIcon bay={tile.bay} />
+                    <TypeIcon bay={tile.bay} hideCovered={zoneCovered} />
                   </span>
                   <span className={styles.code}>{tile.bay.bayCode.slice(2)}</span>
-                  {props.density === 'regular' && tile.bay.chargerKw ? <span className={styles.kw}>{tile.bay.chargerKw} kW</span> : null}
+                  {regular && tile.bay.chargerKw ? <span className={styles.kw}>{tile.bay.chargerKw} kW</span> : null}
                   <span className={styles.glyphRow}>
                     <StateIcon state={tile.state} />
+                    {regular && <span className={styles.stateWord}>{STATE_SHORT[tile.state]}</span>}
                   </span>
                 </>
               );
@@ -227,7 +288,8 @@ export function BayGrid(props: IBayGridProps): React.ReactElement {
             })}
           </div>
         </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

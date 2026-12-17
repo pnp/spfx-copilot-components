@@ -15,11 +15,6 @@ All data is deterministic, date-relative mock data behind an `IParkingDataServic
 ![Fullscreen Availability](assets/screenshot-fullscreen.png)
 ![Dark mode](assets/screenshot-dark.png)
 ![Booking review](assets/screenshot-booking-review.png)
-![Conflict with alternatives](assets/screenshot-conflict.png)
-![Receipt](assets/screenshot-receipt.png)
-![My bookings](assets/screenshot-bookings.png)
-![Insights](assets/screenshot-insights.png)
-![Inline at 340 px, dark](assets/screenshot-inline-narrow.png)
 
 ## Compatibility
 
@@ -83,6 +78,10 @@ npm run capture:flows
 ```
 
 These build a tenant-free harness, drive it with Playwright at 340, 760 and 1440 px in light and dark, assert zero page errors, no horizontal overflow and no unlabelled controls, and write PNG evidence to `ux-review/evidence/`.
+
+## Cowork and standard chat plug-in
+
+Besides the embedded ParkWise agent, the sample includes a hand-authored plug-in package in [parkwise-plugin](parkwise-plugin/README.md) so the same three tools can be reached from Cowork and standard Copilot chat through intent detection. No SPFx or Agents Toolkit build generates that ZIP; an administrator builds it with a helper script after the `.sppkg` is deployed. See the [plug-in README](parkwise-plugin/README.md).
 
 ## Features
 

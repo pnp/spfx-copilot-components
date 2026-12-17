@@ -14,6 +14,23 @@ export const ringSweep = {
   to: { opacity: 1, transform: 'rotate(0deg) scale(1)' }
 } as const;
 
+export const slideIn = {
+  from: { opacity: 0, transform: 'translateX(16px)' },
+  to: { opacity: 1, transform: 'translateX(0)' }
+} as const;
+
+/** One-shot emphasis for a newly selected bay. */
+export const selectPop = {
+  '0%': { transform: 'scale(1)' },
+  '40%': { transform: 'scale(1.08)' },
+  '100%': { transform: 'scale(1)' }
+} as const;
+
+export const drawCheck = {
+  from: { strokeDashoffset: 32 },
+  to: { strokeDashoffset: 0 }
+} as const;
+
 export const pulse = {
   '0%': { opacity: 0.55 },
   '50%': { opacity: 1 },
