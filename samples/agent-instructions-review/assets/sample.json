@@ -1,0 +1,89 @@
+[
+  {
+    "name": "pnp-spfx-copilot-apps-agent-instructions-review",
+    "source": "pnp",
+    "title": "Agent Instructions Review",
+    "shortDescription": "Checks the instructions of a declarative agent or a Copilot Studio agent against the Microsoft Learn guidance and shows a checklist card with a link to the guidance behind each check.",
+    "url": "https://github.com/pnp/spfx-copilot-components/tree/main/samples/agent-instructions-review",
+    "downloadUrl": "https://pnp.github.io/download-partial/?url=https://github.com/pnp/spfx-copilot-components/tree/main/samples/agent-instructions-review",
+    "longDescription": [
+      "Agent Instructions Review turns \"check my agent instructions\" into a repeatable checklist inside Copilot chat. The user pastes the instructions of a declarative agent or a Copilot Studio agent, and the component checks them against the Microsoft Learn guidance for agent instructions: the 8,000 character limit, a stated purpose, Markdown sections, tone, length and output format, a fallback for requests the agent cannot handle, tools and knowledge named in backticks, positive rather than prohibitive phrasing, examples for complex tasks, and instructions kept out of knowledge documents.",
+      "Inline, the card shows a score and the checks to fix first. Fullscreen lists every check with what was found and a link to the Learn guidance behind it, adds text statistics, and includes an editor so the maker can fix the text and review it again without another round trip to Copilot.",
+      "The checks are plain TypeScript with unit tests and no dependency on SPFx or React. The component calls no API and requests no permission."
+    ],
+    "creationDateTime": "2026-12-17",
+    "updateDateTime": "2026-12-17",
+    "products": [
+      "SharePoint",
+      "Microsoft Copilot"
+    ],
+    "metadata": [
+      {
+        "key": "SAMPLE-TYPE",
+        "value": "SPFx-CopilotComponent"
+      },
+      {
+        "key": "CLIENT-SIDE-DEV",
+        "value": "React"
+      },
+      {
+        "key": "SPFX-VERSION",
+        "value": "1.24.0-beta.2"
+      }
+    ],
+    "thumbnails": [
+      {
+        "type": "image",
+        "order": 100,
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/agent-instructions-review/assets/preview.png",
+        "alt": "Agent Instructions Review in fullscreen, showing 3 of 9 checks passing for a weak set of instructions"
+      },
+      {
+        "type": "image",
+        "order": 200,
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/agent-instructions-review/assets/inline-card.png",
+        "alt": "The inline card in the Copilot Component Workbench"
+      },
+      {
+        "type": "image",
+        "order": 300,
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/agent-instructions-review/assets/review-after-edit.png",
+        "alt": "The same review after editing the instructions, with all 9 checks passing"
+      }
+    ],
+    "authors": [
+      {
+        "gitHubAccount": "OwnOptic",
+        "pictureUrl": "https://github.com/OwnOptic.png",
+        "name": "Elliot Margot"
+      }
+    ],
+    "references": [
+      {
+        "name": "Write effective instructions for declarative agents",
+        "description": "The Microsoft Learn guidance the checks are based on.",
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-instructions"
+      },
+      {
+        "name": "Best practices for building declarative agents",
+        "description": "Limits and best practices for each component of a declarative agent, including the 8,000 character instructions limit.",
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-best-practices"
+      },
+      {
+        "name": "Write effective instructions for declarative agents with API plugins",
+        "description": "Guidance on positive instructions, examples and multi-turn tool use.",
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/instructions-api-plugins"
+      },
+      {
+        "name": "Build agents for Microsoft Copilot",
+        "description": "Extend Microsoft Copilot with declarative agents, plugins, and connectors to tailor Copilot to your organization's needs.",
+        "url": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/"
+      },
+      {
+        "name": "Overview of the SharePoint Framework",
+        "description": "The SharePoint Framework (SPFx) is a page and web part model that provides full support for client-side SharePoint development.",
+        "url": "https://learn.microsoft.com/sharepoint/dev/spfx/sharepoint-framework-overview"
+      }
+    ]
+  }
+]

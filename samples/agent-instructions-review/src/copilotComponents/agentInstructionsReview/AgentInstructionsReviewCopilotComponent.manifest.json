@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "db4a95ae-0d99-491b-9606-632ec082afa4",
+  "alias": "AgentInstructionsReviewCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+
+  "capabilities": {
+    "availableDisplayModes": ["inline", "fullscreen"]
+  },
+
+  "tools": [
+    {
+      "name": "ReviewAgentInstructionsTool",
+      "description": {
+        "default": "Reviews the instructions of a declarative agent or a Copilot Studio agent against the Microsoft Learn guidance for agent instructions, and shows a checklist card: the 8,000 character limit, a stated purpose, Markdown sections, tone, length and output format, what to do when the agent cannot help, tools and knowledge named in backticks, positive rather than prohibitive phrasing, examples for complex tasks, and instructions kept in the manifest rather than in a document. Each check links to the Learn guidance behind it, and the user can edit the text and review it again in the card. Use this tool whenever the user pastes agent instructions, a system prompt or an instruction.txt file and asks to review, check, audit, lint, score or improve it. Pass the instructions verbatim. Do not use it to write new instructions from scratch or to publish an agent."
+      },
+      "propertiesSchema": {
+        "id": "$../../../lib/copilotComponents/agentInstructionsReview/AgentInstructionsReviewCopilotComponentProperties.js:default;"
+      }
+    }
+  ]
+}
