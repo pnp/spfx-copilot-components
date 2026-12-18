@@ -12,7 +12,7 @@
       "The package requests three delegated Microsoft Graph scopes: People.Read, User.Read.All, and Calendars.ReadBasic. The map is visual only and writes nothing. Profile content is not sent back to the Copilot model. Personal OneDrive and my-site links are omitted from Websites. A Microsoft 365 Copilot license is required for the Copilot host."
     ],
     "creationDateTime": "2026-12-05",
-    "updateDateTime": "2026-12-05",
+    "updateDateTime": "2026-12-18",
     "products": [
       "SharePoint",
       "Microsoft Copilot"
@@ -35,30 +35,44 @@
       {
         "type": "image",
         "order": 100,
-        "name": "people-network-skills-hover.png",
-        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/people-network/assets/people-network-skills-hover.png",
-        "alt": "Hover card for a fictional colleague in London, showing local time, three skill chips, and a Show all button"
+        "name": "people-network-world.png",
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/people-network/assets/people-network-world.png",
+        "alt": "World view in the Midnight glass look, with fictional colleagues grouped by city across the map and the city list on the right"
       },
       {
         "type": "image",
         "order": 101,
-        "name": "people-network-skills-pinned.png",
-        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/people-network/assets/people-network-skills-pinned.png",
-        "alt": "Pinned card for a fictional colleague, showing skills, Portfolio and GitHub links, languages, projects, About me, and manager"
+        "name": "people-network-skills-hover.png",
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/people-network/assets/people-network-skills-hover.png",
+        "alt": "Hover card for the fictional colleague Maya Ellison in London, showing local time, three skill chips, and a Show all button"
       },
       {
         "type": "image",
         "order": 102,
-        "name": "people-network-skills-filter.png",
-        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/people-network/assets/people-network-skills-filter.png",
-        "alt": "World map filtered by the skill query design, with three matching colleagues and highlighted skill chips on the hover card"
+        "name": "people-network-skills-pinned.png",
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/people-network/assets/people-network-skills-pinned.png",
+        "alt": "Pinned card for the fictional colleague Maya Ellison, placed beside her pin with a short leader line to the pin edge, showing all skills and the start of the profile"
       },
       {
         "type": "image",
         "order": 103,
+        "name": "people-network-card-close-line.png",
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/people-network/assets/people-network-card-close-line.png",
+        "alt": "Pinned fictional profile card with its Close button and the leader line ending on the outer edge of the selected pin"
+      },
+      {
+        "type": "image",
+        "order": 104,
+        "name": "people-network-skills-filter.png",
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/people-network/assets/people-network-skills-filter.png",
+        "alt": "World map filtered by the skill query design, with three matching fictional colleagues in three cities and highlighted skill chips on the hover card"
+      },
+      {
+        "type": "image",
+        "order": 105,
         "name": "people-network-profile-overflow.png",
         "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/people-network/assets/people-network-profile-overflow.png",
-        "alt": "Pinned card with a long fictional profile in a short Copilot-like panel, flipped up inside the map with a visible scrollbar"
+        "alt": "Pinned fictional profile card in a short Copilot-like panel, kept inside the map with one scrollbar in the card body"
       }
     ],
     "authors": [

@@ -126,23 +126,31 @@ They do not call a tenant.
 
 ## Screenshots
 
-These screenshots use a local fictional fixture. They are not from a customer tenant. Screenshots of the web part on a real SharePoint site page, and of the property pane, still need to be captured after the 1.0.0.10 package is uploaded to an app catalog.
+These screenshots use the built-in fictional sample people. They are not from a customer tenant.
+
+The world view in the Midnight glass look, with fictional colleagues grouped by city and the city list on the right.
+
+![World view with fictional colleagues grouped by city and the city list on the right](assets/people-network-world.png)
 
 The compact hover card, with job title, department, three skill chips, and a **Show all** button.
 
 ![Hover card for a fictional colleague in London, showing local time, three skill chips, and a Show all button](assets/people-network-skills-hover.png)
 
-The pinned card, with every skill plus websites, languages, projects, About me, and the manager name.
+The pinned card, placed beside its pin, with every skill and the profile details below. The card body scrolls under the header.
 
-![Pinned card for a fictional colleague, showing skills, Portfolio and GitHub links, languages, projects, About me, and manager](assets/people-network-skills-pinned.png)
+![Pinned card for a fictional colleague, placed beside her pin with a short leader line to the pin edge, showing all skills and the start of the profile](assets/people-network-skills-pinned.png)
+
+The pinned card with its Close button. The leader line ends on the outer edge of the selected pin.
+
+![Pinned fictional profile card with its Close button and the leader line ending on the outer edge of the selected pin](assets/people-network-card-close-line.png)
 
 The skill filter, narrowed to colleagues whose skills contain "design". Matching skill chips are highlighted, and the subtitle shows the filtered colleague and city counts.
 
-![World map filtered by the skill query design, with three matching colleagues and highlighted skill chips on the hover card](assets/people-network-skills-filter.png)
+![World map filtered by the skill query design, with three matching fictional colleagues in three cities and highlighted skill chips on the hover card](assets/people-network-skills-filter.png)
 
-A long fictional profile pinned near the bottom of a short Copilot-like map. The card flips up, stays above the time strip, and the body scrolls under the header.
+A long fictional profile pinned in a short Copilot-like panel. The card stays inside the map, and the body scrolls under the header with one scrollbar.
 
-![Pinned card with a long fictional profile in a short Copilot-like panel, flipped up inside the map with a visible scrollbar](assets/people-network-profile-overflow.png)
+![Pinned fictional profile card in a short Copilot-like panel, kept inside the map with one scrollbar in the card body](assets/people-network-profile-overflow.png)
 
 ## Help
 
