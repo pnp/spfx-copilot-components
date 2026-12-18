@@ -73,6 +73,20 @@
         "name": "people-network-profile-overflow.png",
         "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/people-network/assets/people-network-profile-overflow.png",
         "alt": "Pinned fictional profile card in a short Copilot-like panel, kept inside the map with one scrollbar in the card body"
+      },
+      {
+        "type": "image",
+        "order": 106,
+        "name": "people-network-sharepoint-page.png",
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/people-network/assets/people-network-sharepoint-page.png",
+        "alt": "People Network web part on a SharePoint site page, showing the world map in the Midnight glass look with colleague pins, signals, and the city list"
+      },
+      {
+        "type": "image",
+        "order": 107,
+        "name": "people-network-property-pane.png",
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/people-network/assets/people-network-property-pane.png",
+        "alt": "People Network property pane on a SharePoint site page in edit mode, with People to show, Starting look, and the mobile and email view toggle"
       }
     ],
     "authors": [

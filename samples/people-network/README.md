@@ -152,6 +152,14 @@ A long fictional profile pinned in a short Copilot-like panel. The card stays in
 
 ![Pinned fictional profile card in a short Copilot-like panel, kept inside the map with one scrollbar in the card body](assets/people-network-profile-overflow.png)
 
+The web part on a SharePoint site page, in the Midnight glass look, with the colleague pins on the world map, the signals, and the city list. Account and colleague initials are masked.
+
+![People Network web part on a SharePoint site page, showing the world map in the Midnight glass look with colleague pins, signals, and the city list](assets/people-network-sharepoint-page.png)
+
+The property pane on a SharePoint site page in edit mode, with People to show, Starting look, and the option to show the web part in mobile and email view.
+
+![People Network property pane on a SharePoint site page in edit mode, with People to show, Starting look, and the mobile and email view toggle](assets/people-network-property-pane.png)
+
 ## Help
 
 We do not support samples, but this community is always willing to help, and we want to improve these samples. We use GitHub to track issues, which makes it easy for community members to volunteer their time and help resolve issues.
