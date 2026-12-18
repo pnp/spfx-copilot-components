@@ -1,0 +1,61 @@
+declare interface IAgentInstructionsReviewCopilotComponentStrings {
+  ComponentTitle: string;
+  ScoreLabel: string;
+  AllPassMessage: string;
+  SeeAllChecksLabel: string;
+  ExpandButtonLabel: string;
+  CollapseButtonLabel: string;
+  ExpandToFullscreenTitle: string;
+  CollapseToInlineTitle: string;
+  LearnMoreLabel: string;
+  StatusPass: string;
+  StatusWarn: string;
+  StatusFail: string;
+  StatsCharacters: string;
+  StatsWords: string;
+  StatsHeadings: string;
+  StatsBullets: string;
+  StatsSteps: string;
+  EditSectionTitle: string;
+  EditPlaceholder: string;
+  ReviewButtonLabel: string;
+  EmptyMessage: string;
+  TrySampleLabel: string;
+  LocalOnlyNote: string;
+  OutputPartTone: string;
+  OutputPartFormat: string;
+  OutputPartVerbosity: string;
+  LengthTitle: string;
+  LengthPass: string;
+  LengthWarn: string;
+  LengthFail: string;
+  PurposeTitle: string;
+  PurposePass: string;
+  PurposeWarn: string;
+  StructureTitle: string;
+  StructurePass: string;
+  StructureWarn: string;
+  OutputContractTitle: string;
+  OutputContractPass: string;
+  OutputContractWarn: string;
+  FallbackTitle: string;
+  FallbackPass: string;
+  FallbackWarn: string;
+  NamedToolsTitle: string;
+  NamedToolsPass: string;
+  NamedToolsWarn: string;
+  PositiveFramingTitle: string;
+  PositiveFramingPass: string;
+  PositiveFramingWarn: string;
+  ExamplesTitle: string;
+  ExamplesPass: string;
+  ExamplesWarn: string;
+  InstructionsInKnowledgeTitle: string;
+  InstructionsInKnowledgePass: string;
+  InstructionsInKnowledgeFail: string;
+}
+
+declare module 'AgentInstructionsReviewCopilotComponentStrings' {
+  const strings: IAgentInstructionsReviewCopilotComponentStrings;
+  export = strings;
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "agent-instructions-review",
+    "id": "20d62703-422e-4602-8c2c-acd4e5c8d702",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "Elliot Margot",
+      "websiteUrl": "https://e-margot.ch",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": ""
+    },
+    "iconPath": "assets/96x96.png",
+    "metadata": {
+      "shortDescription": {
+        "default": "Review agent instructions against the Microsoft Learn guidance, inside Copilot chat."
+      },
+      "longDescription": {
+        "default": "Agent Instructions Review checks the instructions of a declarative agent or a Copilot Studio agent against the Microsoft Learn guidance for agent instructions and renders the result as a checklist card: the 8,000 character limit, a stated purpose, Markdown sections, tone, length and output format, a fallback for requests it cannot handle, tools and knowledge named in backticks, positive phrasing, examples for complex tasks, and instructions kept out of knowledge documents. Each check links to the guidance behind it, and the instructions can be edited and reviewed again in the card. The review runs in the browser and calls no service."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "agent-instructions-review Feature",
+        "description": "The feature that activates elements of the agent-instructions-review solution.",
+        "id": "dc82cd15-309d-42ee-9ae6-6d10d2d9da5d",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/agent-instructions-review.sppkg"
+  }
+}

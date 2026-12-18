@@ -1,0 +1,16 @@
+{
+  "$schema": "../node_modules/@microsoft/spfx-heft-plugins/lib-commonjs/plugins/copilotAgentPlugin/copilot-agent.schema.json",
+  "agents": [
+    {
+      "name": {
+        "default": "Agent Instructions Review"
+      },
+      "description": {
+        "default": "Reviews the instructions of a declarative agent or a Copilot Studio agent against the Microsoft Learn guidance and shows what to fix, with a link to the guidance behind each check."
+      },
+      "components": [
+        "db4a95ae-0d99-491b-9606-632ec082afa4"
+      ]
+    }
+  ]
+}

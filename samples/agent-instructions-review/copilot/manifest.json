@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.29",
+  "version": "1.0.0",
+  "id": "bc477f43-0c88-46e7-967a-622608cac2a2",
+  "developer": {
+    "name": "Elliot Margot",
+    "websiteUrl": "https://e-margot.ch",
+    "privacyUrl": "https://e-margot.ch",
+    "termsOfUseUrl": "https://e-margot.ch"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Agent Instructions Review",
+    "full": "Agent Instructions Review"
+  },
+  "description": {
+    "short": "Review agent instructions against the Learn guidance, in Copilot chat.",
+    "full": "Agent Instructions Review checks the instructions of a declarative agent or a Copilot Studio agent against the Microsoft Learn guidance for agent instructions and shows a checklist card: the 8,000 character limit, a stated purpose, Markdown sections, tone, length and output format, a fallback for requests it cannot handle, tools and knowledge named in backticks, positive phrasing, examples for complex tasks, and instructions kept out of knowledge documents. Each check links to the guidance behind it. Edit the text in the card and review it again without leaving the chat."
+  },
+  "accentColor": "#FFFFFF",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "agentInstructionsReviewAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "permissions": [
+    "identity"
+  ],
+  "validDomains": []
+}

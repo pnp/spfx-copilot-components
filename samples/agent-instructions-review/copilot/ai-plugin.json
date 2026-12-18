@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "namespace": "agentInstructionsReview",
+  "name_for_human": "Agent Instructions Review",
+  "description_for_human": "Paste the instructions of an agent and get a checklist of what to fix, based on the Microsoft Learn guidance.",
+  "description_for_model": "Plugin for reviewing the instructions of a declarative agent or a Copilot Studio agent. Checks them against the Microsoft Learn guidance for agent instructions (the 8,000 character limit, a stated purpose, Markdown sections, tone, length and output format, a fallback for requests the agent cannot handle, tools and knowledge named in backticks, positive phrasing, examples for complex tasks, and instructions kept out of knowledge documents) and renders a checklist card with a link to the guidance behind each check. Use this plugin whenever the user pastes agent instructions, a system prompt or an instruction.txt file and asks to review, check, audit, lint, score or improve it. Pass the instructions verbatim. This plugin only reviews; it does not write, change or publish an agent."
+}
