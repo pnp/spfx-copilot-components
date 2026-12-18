@@ -13,12 +13,13 @@ import {
   type ThemeName
 } from "../model";
 import { emptyProfileExtras, type IProfileExtras } from "../logic/profile";
-import { isPeopleNetworkCardEvent, placeHoverCard } from "../logic/cardPlacement";
+import { isPeopleNetworkCardEvent, placeCardClearOfPin, placeHoverCard } from "../logic/cardPlacement";
 import {
   CARD_FADE_MS,
   CLOSE_LABEL,
   findAnchorForPerson,
   focusPersonAnchor,
+  eventTouchesCardOrPin,
   isMapBackgroundRelease,
   isMapBackgroundTarget,
   layoutPinnedCard,
@@ -36,6 +37,9 @@ import { createMap, type IMapController, type IMapFocus, type IMapPerson } from 
 import styles from "./peopleNetwork.module.scss";
 import { SkillFilter } from "./SkillFilter";
 import { TimeStrip } from "./TimeStrip";
+
+/** Grace period, in ms, for the pointer to cross from a pin to its hover card. */
+export const HOVER_CLOSE_DELAY_MS = 320;
 
 export interface IDemoView {
   theme?: ThemeName;
@@ -141,6 +145,7 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
   const cardSlotRef = React.useRef<HTMLDivElement | null>(null);
   const cardRectRef = React.useRef<ICardRect | undefined>(undefined);
   const leaderRef = React.useRef<ILeaderLine | undefined>(undefined);
+  const mapFrameRef = React.useRef<IMapFrame | undefined>(undefined);
   // True while React itself is calling map.update from an effect. A synchronous
   // flush is only for d3 gestures (drag, zoom, idle spin), never from inside React's commit.
   const insideReactRef = React.useRef(false);
@@ -152,9 +157,28 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
     setLeader(next);
   };
   const setFrameIfChanged = (frame: IMapFrame): void => {
+    mapFrameRef.current = frame;
     setMapFrame((current) => current && sameMapFrame(current, frame) ? current : frame);
   };
   const onTransformRef = React.useRef<(frame: IMapFrame) => void>(() => undefined);
+  // Pin position and radius captured when a card opens, so the card stays put while the map moves.
+  const hoverCloseTimer = React.useRef<ReturnType<typeof window.setTimeout> | undefined>(undefined);
+  const cancelHoverClose = (): void => {
+    if (hoverCloseTimer.current !== undefined) {
+      window.clearTimeout(hoverCloseTimer.current);
+      hoverCloseTimer.current = undefined;
+    }
+  };
+  // The card sits beside its pin with a gap, so the pointer crosses empty map on the way
+  // to the card. Give it a moment to arrive before a hover card closes.
+  const scheduleHoverClose = (): void => {
+    cancelHoverClose();
+    hoverCloseTimer.current = window.setTimeout(() => {
+      hoverCloseTimer.current = undefined;
+      setHover((current) => current && current.pinned ? current : undefined);
+    }, HOVER_CLOSE_DELAY_MS);
+  };
+  const [cardPin, setCardPin] = React.useState<{ id: string; x: number; y: number; radius?: number } | undefined>(undefined);
 
   const closeCard = React.useCallback((opts?: { fade?: boolean }) => {
     const current = hoverRef.current;
@@ -368,10 +392,19 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
       onPerson: (id, point) => setHover({ id, x: point.x, y: point.y, pinned: true }),
       onHover: (id, point) => {
         if (!id || !point) {
-          setHover((current) => current && current.pinned ? current : undefined);
+          const current = hoverRef.current;
+          if (!current || current.pinned) {
+            return;
+          }
+          scheduleHoverClose();
           return;
         }
-        setHover({ id, x: point.x, y: point.y, pinned: false });
+        cancelHoverClose();
+        // A redraw recreates the pin under a resting pointer and fires mouseenter again.
+        // That must not turn a pinned card for the same person back into a hover card.
+        setHover((current) => current && current.pinned && current.id === id
+          ? current
+          : { id, x: point.x, y: point.y, pinned: false });
       },
       onZoom: (level) => setZoomLevel(level),
       onTransform: (frame) => onTransformRef.current(frame)
@@ -501,7 +534,7 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
     }
     let press: { x: number; y: number; id: number } | undefined;
     const onDown = (event: PointerEvent): void => {
-      if (isPeopleNetworkCardEvent(event)) {
+      if (isPeopleNetworkCardEvent(event) || eventTouchesCardOrPin(event)) {
         return;
       }
       if (!isMapBackgroundTarget(event.target || undefined)) {
@@ -515,7 +548,7 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
       }
       const start = press;
       press = undefined;
-      if (!isMapBackgroundTarget(event.target || undefined)) {
+      if (eventTouchesCardOrPin(event) || !isMapBackgroundTarget(event.target || undefined)) {
         return;
       }
       if (!isMapBackgroundRelease(start, { x: event.clientX, y: event.clientY })) {
@@ -577,10 +610,31 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
     };
   }, [hover, network, profiles]);
 
-  const cardPlacement = placeHoverCard(
-    { x: hover ? hover.x : 24, y: hover ? hover.y : 24 },
-    mapViewport
-  );
+  // Prefer the pin's own position, captured when the card opened, so the card sits beside the pin.
+  const placementPin = hover && cardPin && cardPin.id === hover.id ? cardPin : undefined;
+  const cardPlacement = placementPin
+    ? placeCardClearOfPin({ x: placementPin.x, y: placementPin.y }, mapViewport, placementPin.radius)
+    : placeHoverCard(
+      { x: hover ? hover.x : 24, y: hover ? hover.y : 24 },
+      mapViewport
+    );
+
+  React.useLayoutEffect(() => {
+    if (!hover) {
+      if (cardPin) {
+        setCardPin(undefined);
+      }
+      return;
+    }
+    if (cardPin && cardPin.id === hover.id) {
+      return;
+    }
+    const frame = mapFrameRef.current;
+    const anchor = frame ? findAnchorForPerson(frame.anchors, hover.id) : undefined;
+    if (anchor) {
+      setCardPin({ id: hover.id, x: anchor.x, y: anchor.y, radius: anchor.radius });
+    }
+  }, [hover, mapFrame, cardPin]);
 
   React.useLayoutEffect(() => {
     if (!hover || !hover.pinned) {
@@ -619,7 +673,7 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
   });
   const activeCity = selectedCity && cityNames.indexOf(selectedCity) >= 0 ? selectedCity : "";
   const subtitle = network
-    ? `${placed.length} colleagues across ${cityNames.length} ${cityNames.length === 1 ? "city" : "cities"}${unknown.length ? `. ${unknown.length} location unknown` : ""}`
+    ? networkCountLabel(placed.length, cityNames.length, unknown.length)
     : "Loading your network";
 
   const hovered = hover ? findPerson(network, hover.id) : undefined;
@@ -725,6 +779,19 @@ export function PeopleNetwork(props: IPeopleNetworkProps): React.ReactElement {
                   ref={cardSlotRef}
                   className="pn-card-slot"
                   style={{ left: cardPlacement.left, top: cardPlacement.top, width: cardPlacement.width }}
+                  onMouseEnter={() => cancelHoverClose()}
+                  onMouseLeave={(event) => {
+                    const current = hoverRef.current;
+                    if (!current || current.pinned) {
+                      return;
+                    }
+                    const next = event.relatedTarget;
+                    if (next instanceof Element && next.closest(".cluster, .you")) {
+                      // Back onto a pin: that pin's own hover decides what the card shows.
+                      return;
+                    }
+                    scheduleHoverClose();
+                  }}
                 >
                   <HoverCard
                     person={hovered}
@@ -1016,6 +1083,13 @@ function wrapPoint(event: { clientX: number; clientY: number }, wrap?: HTMLEleme
   return { x: event.clientX - box.left, y: event.clientY - box.top };
 }
 
+/** Header count with correct singular and plural: "1 colleague across 1 city". */
+export function networkCountLabel(colleagues: number, cities: number, unknown: number): string {
+  const people = `${colleagues} ${colleagues === 1 ? "colleague" : "colleagues"}`;
+  const places = `${cities} ${cities === 1 ? "city" : "cities"}`;
+  return `${people} across ${places}${unknown ? `. ${unknown} location unknown` : ""}`;
+}
+
 function BrandMark(): React.ReactElement {
   return (
     <svg className="logo-mark" viewBox="0 0 24 24" focusable="false">
@@ -1043,9 +1117,9 @@ function BrandMark(): React.ReactElement {
 function ZoomGlyph(props: { kind: "in" | "out" }): React.ReactElement {
   return (
     <svg viewBox="0 0 16 16" width="16" height="16" focusable="false" aria-hidden="true">
-      <path d="M3.25 8h9.5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+      <path d="M3.25 8h9.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       {props.kind === "in"
-        ? <path d="M8 3.25v9.5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+        ? <path d="M8 3.25v9.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         : null}
     </svg>
   );

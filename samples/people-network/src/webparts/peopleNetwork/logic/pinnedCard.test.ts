@@ -1,10 +1,12 @@
 import {
   closestPointOnCard,
+  DEFAULT_PIN_RADIUS,
   findAnchorForPerson,
   focusPersonAnchor,
   isMapBackgroundRelease,
   isMapBackgroundTarget,
   layoutPinnedCard,
+  LEADER_PIN_GAP,
   placeLeaderLine,
   sameLeaderLine,
   sameMapFrame,
@@ -15,24 +17,41 @@ import {
 const card = { left: 40, top: 40, width: 316, height: 280 };
 
 describe("pinned card leader line", () => {
-  it("runs from the nearest card edge or corner to the pin, and follows a later transform", () => {
+  it("runs from the nearest card edge or corner to the outer edge of the pin, and follows a later transform", () => {
+    // Default outer radius 20 plus a 2 px gap: the line stops 22 px from the pin center.
     const first = placeLeaderLine(card, { x: 400, y: 120 });
     expect(first.x1).toBe(356);
     expect(first.y1).toBe(120);
-    expect(first.x2).toBe(400);
+    expect(first.x2).toBe(378);
     expect(first.y2).toBe(120);
 
     const corner = placeLeaderLine(card, { x: 10, y: 10 });
     expect(corner.x1).toBe(40);
     expect(corner.y1).toBe(40);
-    expect(corner.x2).toBe(10);
-    expect(corner.y2).toBe(10);
+    const diagonal = 22 / Math.sqrt(2);
+    expect(corner.x2).toBeCloseTo(10 + diagonal, 6);
+    expect(corner.y2).toBeCloseTo(10 + diagonal, 6);
 
     const moved = placeLeaderLine(card, { x: 500, y: 200 });
-    expect(moved.x2).toBe(500);
-    expect(moved.y2).toBe(200);
     expect(moved.x1).toBe(356);
+    expect(moved.x2).toBeLessThan(500);
+    expect(Math.hypot(moved.x2 - 500, moved.y2 - 200)).toBeCloseTo(22, 6);
   });
+
+  it("ends on the outer ring of the pin, never over the initials, and uses the drawn pin radius", () => {
+    const pin = { x: 520, y: 260, radius: 19 };
+    const line = placeLeaderLine(card, pin);
+    const fromCenter = Math.hypot(line.x2 - pin.x, line.y2 - pin.y);
+    expect(fromCenter).toBeCloseTo(21, 6);
+    expect(fromCenter).toBeGreaterThan(pin.radius);
+    // The end lies on the straight line from the card edge point to the pin center.
+    const cross = (line.x2 - line.x1) * (pin.y - line.y1) - (line.y2 - line.y1) * (pin.x - line.x1);
+    expect(Math.abs(cross)).toBeLessThan(1e-6);
+
+    const you = placeLeaderLine(card, { x: 520, y: 260, radius: 21 });
+    expect(Math.hypot(you.x2 - 520, you.y2 - 260)).toBeCloseTo(23, 6);
+  });
+
 
   it("keeps line endpoints matched to the same card rect and pin after a transform", () => {
     const viewport = { width: 800, height: 480 };
@@ -43,7 +62,7 @@ describe("pinned card leader line", () => {
     const start = closestPointOnCard(card, pin);
     expect(first.leader && first.leader.x1).toBe(start.x);
     expect(first.leader && first.leader.y1).toBe(start.y);
-    expect(first.leader && first.leader.x2).toBe(pin.x);
+    expect(first.leader && first.leader.x2).toBe(pin.x - DEFAULT_PIN_RADIUS - LEADER_PIN_GAP);
     expect(first.leader && first.leader.y2).toBe(pin.y);
 
     const moved: IMapAnchor = { id: "chang", x: 520, y: 260, kind: "person" };
@@ -54,8 +73,7 @@ describe("pinned card leader line", () => {
     const nextStart = closestPointOnCard(card, moved);
     expect(second.leader && second.leader.x1).toBe(nextStart.x);
     expect(second.leader && second.leader.y1).toBe(nextStart.y);
-    expect(second.leader && second.leader.x2).toBe(520);
-    expect(second.leader && second.leader.y2).toBe(260);
+    expect(second.leader && Math.hypot((second.leader.x2) - 520, (second.leader.y2) - 260)).toBeCloseTo(DEFAULT_PIN_RADIUS + LEADER_PIN_GAP, 6);
     expect(card.left).toBe(40);
     expect(card.top).toBe(40);
   });

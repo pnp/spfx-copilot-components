@@ -140,6 +140,10 @@ export function HoverCard(props: IHoverCardProps): React.ReactElement {
                     type="button"
                     className="chip skill-more skill-show-all"
                     aria-label={`Show all ${chips.shown.length + chips.more} skills for ${person.self ? "you" : person.name}`}
+                    onPointerDown={keepInsideCard}
+                    onPointerUp={keepInsideCard}
+                    onMouseDown={keepInsideCard}
+                    onMouseUp={keepInsideCard}
                     onClick={(event) => {
                       event.preventDefault();
                       event.stopPropagation();
@@ -162,10 +166,15 @@ export function HoverCard(props: IHoverCardProps): React.ReactElement {
   );
 }
 
+/** True when a title only repeats the "You" heading on your own card. */
+function isRepeatedYou(person: IColleague, text: string | undefined): boolean {
+  return !!person.self && !!text && text.trim().toLowerCase() === "you";
+}
+
 function orgLines(person: IColleague, pinned: boolean): Array<{ id: string; className: string; text: string }> {
   if (pinned) {
     const parts: string[] = [];
-    if (person.title) {
+    if (person.title && !isRepeatedYou(person, person.title)) {
       parts.push(person.title);
     }
     if (person.department) {
@@ -177,7 +186,7 @@ function orgLines(person: IColleague, pinned: boolean): Array<{ id: string; clas
     return parts.length > 0 ? [{ id: "org", className: "role", text: parts.join(" · ") }] : [];
   }
   const lines: Array<{ id: string; className: string; text: string }> = [];
-  if (person.title) {
+  if (person.title && !isRepeatedYou(person, person.title)) {
     lines.push({ id: "title", className: "role", text: person.title });
   }
   if (person.department) {
@@ -297,10 +306,15 @@ function RingClock(props: { hour: number; minute: number }): React.ReactElement 
   );
 }
 
+/** Keeps a click on a card control from reaching map or page listeners. */
+function keepInsideCard(event: React.SyntheticEvent): void {
+  event.stopPropagation();
+}
+
 function CloseGlyph(): React.ReactElement {
   return (
-    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-      <path d="M2.2 2.2l7.6 7.6M9.8 2.2l-7.6 7.6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

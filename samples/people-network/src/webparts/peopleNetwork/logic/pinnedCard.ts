@@ -14,6 +14,8 @@ export interface IMapAnchor {
   x: number;
   y: number;
   kind: "person" | "cluster";
+  /** Outer radius of the drawn pin or cluster, in CSS pixels. Optional for older frames. */
+  radius?: number;
 }
 
 export interface IMapFrame {
@@ -41,6 +43,9 @@ export function sameMapFrame(a: IMapFrame, b: IMapFrame): boolean {
     const left = a.anchors[index];
     const right = b.anchors[index];
     if (left.id !== right.id || left.kind !== right.kind || left.x !== right.x || left.y !== right.y) {
+      return false;
+    }
+    if (left.radius !== right.radius) {
       return false;
     }
   }
@@ -148,13 +153,41 @@ export function closestPointOnCard(card: ICardRect, pin: { x: number; y: number 
   };
 }
 
+/** Outer radius used when a frame does not report the drawn pin radius. */
+export const DEFAULT_PIN_RADIUS = 20;
+
+/** Small gap between the leader line end and the pin's outer edge. */
+export const LEADER_PIN_GAP = 2;
+
 /**
- * A line from the nearest card edge or corner to the person's current pin
- * (or the cluster that currently holds them).
+ * Where the leader line meets the pin: on the pin's outer edge, a small gap
+ * outside it, along the line from the pin center toward the card. When the card
+ * edge is closer than that, the end stops at the card edge instead.
  */
-export function placeLeaderLine(card: ICardRect, pin: { x: number; y: number }): ILeaderLine {
+export function leaderPinEnd(
+  pin: { x: number; y: number },
+  toward: { x: number; y: number },
+  radius: number = DEFAULT_PIN_RADIUS
+): { x: number; y: number } {
+  const dx = toward.x - pin.x;
+  const dy = toward.y - pin.y;
+  const length = Math.sqrt(dx * dx + dy * dy);
+  if (!(length > 0)) {
+    return { x: pin.x, y: pin.y };
+  }
+  const offset = Math.min(Math.max(0, radius) + LEADER_PIN_GAP, length);
+  return { x: pin.x + (dx / length) * offset, y: pin.y + (dy / length) * offset };
+}
+
+/**
+ * A line from the nearest card edge or corner to the outer edge of the person's
+ * current pin (or the cluster that currently holds them), so it never draws
+ * over the initials in the middle of the pin.
+ */
+export function placeLeaderLine(card: ICardRect, pin: { x: number; y: number; radius?: number }): ILeaderLine {
   const start = closestPointOnCard(card, pin);
-  return { x1: start.x, y1: start.y, x2: pin.x, y2: pin.y };
+  const end = leaderPinEnd(pin, start, pin.radius === undefined ? DEFAULT_PIN_RADIUS : pin.radius);
+  return { x1: start.x, y1: start.y, x2: end.x, y2: end.y };
 }
 
 export interface IPinnedCardLayout {
@@ -181,12 +214,49 @@ export function layoutPinnedCard(
   return { close: false, leader: placeLeaderLine(card, { x: anchor.x, y: anchor.y }) };
 }
 
+const CARD_OR_PIN_SELECTOR = ".cluster, .you, [data-pn-card]";
+
 /** True when the event target is empty map surface, not a pin, cluster, or the card. */
 export function isMapBackgroundTarget(target: EventTarget | undefined): boolean {
   if (!(target instanceof Element)) {
     return false;
   }
-  return !target.closest(".cluster, .you, [data-pn-card]");
+  return !target.closest(CARD_OR_PIN_SELECTOR);
+}
+
+/**
+ * True when a pointer event started on, or passed through, the card, a pin, or a cluster.
+ * Uses the composed path as well as the target, so a control that removes itself
+ * during the click (such as Show all) is still recognized as part of the card.
+ */
+export function eventTouchesCardOrPin(event: Event): boolean {
+  const target = event.target;
+  if (target instanceof Element && target.closest(CARD_OR_PIN_SELECTOR)) {
+    return true;
+  }
+  const path = typeof event.composedPath === "function" ? event.composedPath() : [];
+  for (let index = 0; index < path.length; index += 1) {
+    const node = path[index];
+    if (node instanceof Element && (node.matches(CARD_OR_PIN_SELECTOR) || !!node.closest(CARD_OR_PIN_SELECTOR))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * True when the pointer is over the people card, for example when a pin is
+ * redrawn under a resting pointer and fires mouseleave while the pointer is on the card.
+ */
+export function pointerIsOverCard(event: { clientX?: number; clientY?: number } | undefined): boolean {
+  if (!event || typeof document === "undefined" || typeof document.elementFromPoint !== "function") {
+    return false;
+  }
+  if (typeof event.clientX !== "number" || typeof event.clientY !== "number") {
+    return false;
+  }
+  const under = document.elementFromPoint(event.clientX, event.clientY);
+  return !!(under && under.closest("[data-pn-card]"));
 }
 
 function escapeAttributeSelector(value: string): string {

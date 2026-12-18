@@ -19,7 +19,7 @@ import countries110Json from "../geo/countries-110m.json";
 import countries50Json from "../geo/countries-50m.json";
 import land110Json from "../geo/land-110m.json";
 import { buildClusters, clusterLevel, spreadSamePlace, type ICluster } from "../logic/clustering";
-import { type IMapAnchor, type IMapFrame } from "../logic/pinnedCard";
+import { pointerIsOverCard, type IMapAnchor, type IMapFrame } from "../logic/pinnedCard";
 import { type ThemeName } from "../model";
 
 type WorldTopology = Topology<{ countries?: GeometryCollection; land?: GeometryCollection }>;
@@ -593,7 +593,7 @@ export function createMap(svgNode: SVGSVGElement, hooks: IMapHooks): IMapControl
       const screen = { x: entry.screen.x + entry.offset.x, y: entry.screen.y + entry.offset.y };
       const local = localFromScreen(screen);
       if (entry.you && youMarker) {
-        anchors.push({ id: youMarker.id, x: screen.x, y: screen.y, kind: "person" });
+        anchors.push({ id: youMarker.id, x: screen.x, y: screen.y, kind: "person", radius: 21 });
         const y = markers.append("g").attr("class", "you")
           .attr("transform", `translate(${local.x},${local.y}) scale(${inv})`)
           .attr("tabindex", 0)
@@ -607,7 +607,11 @@ export function createMap(svgNode: SVGSVGElement, hooks: IMapHooks): IMapControl
           addLabel(y, `You, ${youMarker.city}`, "city-label", 11, true, 20, screen);
         }
         y.on("mouseenter", (event: MouseEvent) => hooks.onHover(youMarker.id, pointFor(event)));
-        y.on("mouseleave", () => hooks.onHover(undefined));
+        y.on("mouseleave", (event: MouseEvent) => {
+          if (!pointerIsOverCard(event)) {
+            hooks.onHover(undefined);
+          }
+        });
         y.on("click", (event: MouseEvent) => {
           event.stopPropagation();
           event.preventDefault();
@@ -632,7 +636,7 @@ export function createMap(svgNode: SVGSVGElement, hooks: IMapHooks): IMapControl
         ? [cluster.personId]
         : cluster.people.map((item) => item.id);
       memberIds.forEach((id) => {
-        anchors.push({ id, x: screen.x, y: screen.y, kind });
+        anchors.push({ id, x: screen.x, y: screen.y, kind, radius: kind === "person" ? 19 : (cluster.level === "region" ? 25 : 23) });
       });
       const g = markers.append("g").attr("class", "cluster")
         .attr("transform", `translate(${local.x},${local.y}) scale(${inv})`)
@@ -659,7 +663,11 @@ export function createMap(svgNode: SVGSVGElement, hooks: IMapHooks): IMapControl
           hooks.onHover(person.id, pointFor(event));
         }
       });
-      g.on("mouseleave", () => hooks.onHover(undefined));
+      g.on("mouseleave", (event: MouseEvent) => {
+        if (!pointerIsOverCard(event)) {
+          hooks.onHover(undefined);
+        }
+      });
       g.on("click", (event: MouseEvent) => {
         event.stopPropagation();
         event.preventDefault();

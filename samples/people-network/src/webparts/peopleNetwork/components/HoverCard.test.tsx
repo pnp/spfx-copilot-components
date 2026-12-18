@@ -302,3 +302,31 @@ describe("hover card scrolling", () => {
     expect(pinned).not.toContain("hover-card-close");
   });
 });
+
+describe("You card header", () => {
+  function renderYou(title: string, pinned: boolean): string {
+    const sample = buildSampleNetwork();
+    const you = sample.you;
+    if (!you) {
+      throw new Error("sample has no You");
+    }
+    return renderToStaticMarkup(
+      <HoverCard person={{ ...you, title }} when={new Date("2026-12-18T05:00:00Z")} pinned={pinned} onClose={() => undefined} />
+    );
+  }
+
+  it("does not repeat You as a subtitle when the title is You", () => {
+    const pinned = renderYou("You", true);
+    const hover = renderYou("You", false);
+    [pinned, hover].forEach((html) => {
+      expect(html).toContain("<h3>You</h3>");
+      expect(html).not.toContain('class="role"');
+      expect((html.match(/>You</g) || []).length).toBe(1);
+    });
+  });
+
+  it("still shows a real job title on the You card", () => {
+    const html = renderYou("Specialist", true);
+    expect(html).toContain("Specialist");
+  });
+});
