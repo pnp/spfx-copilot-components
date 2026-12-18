@@ -1,0 +1,17 @@
+{
+  "$schema": "../node_modules/@microsoft/spfx-heft-plugins/lib-commonjs/plugins/copilotAgentPlugin/copilot-agent.schema.json",
+  "agents": [
+    {
+      "name": {
+        "default": "People Network"
+      },
+      "description": {
+        "default": "Shows the people you work with on a world map with local time. Read-only."
+      },
+      "components": [
+        "19212d8f-ec0f-49cd-97c4-07e2b213a912"
+      ],
+      "toolDiscovery": "static"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "people-network-copilot-component": {
+      "components": [
+        {
+          "entrypoint": "./lib/copilotComponents/peopleNetwork/PeopleNetworkCopilotComponent.js",
+          "manifest": "./src/copilotComponents/peopleNetwork/PeopleNetworkCopilotComponent.manifest.json"
+        }
+      ]
+    },
+    "people-network-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/peopleNetwork/PeopleNetworkWebPart.js",
+          "manifest": "./src/webparts/peopleNetwork/PeopleNetworkWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "PeopleNetworkWebPartStrings": "lib/webparts/peopleNetwork/loc/{locale}.js"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "extends": "@rushstack/heft-jest-plugin/includes/jest-shared.config.json",
+  "roots": ["<rootDir>/lib-commonjs"],
+  "testMatch": ["<rootDir>/lib-commonjs/**/*.test.js"],
+  "verbose": true,
+  "collectCoverageFrom": [
+    "lib-commonjs/**/*.js",
+    "!lib-commonjs/**/*.d.ts",
+    "!lib-commonjs/**/*.test.js",
+    "!lib-commonjs/**/test/**",
+    "!lib-commonjs/**/__tests__/**",
+    "!lib-commonjs/**/__fixtures__/**",
+    "!lib-commonjs/**/__mocks__/**"
+  ],
+  "transformIgnorePatterns": ["[\\/]lib-commonjs[\\/](.*)\\.js$"],
+  "testEnvironment": "jest-environment-jsdom",
+  "testEnvironmentOptions": {
+    "customExportConditions": ["require", "node", "umd"]
+  },
+  "moduleFileExtensions": ["cjs", "js", "json", "node", "css"],
+  "moduleNameMapper": {
+    "^@msinternal/.+$": "<rootDir>/config/msinternal-stub.cjs",
+    "^@ms/.+$": "<rootDir>/config/msinternal-stub.cjs",
+    "^@microsoft/sp-webpart-base$": "<rootDir>/config/sp-webpart-base-shim.cjs",
+    "^PeopleNetworkWebPartStrings$": "<rootDir>/config/webpart-strings.cjs",
+    "\\.(scss|css)$": "<rootDir>/config/style-stub.cjs"
+  },
+  "collectCoverage": true,
+  "coverageDirectory": "<rootDir>/jest-output/coverage",
+  "coverageReporters": [
+    [
+      "cobertura",
+      {
+        "file": "cobertura/cobertura-coverage.xml"
+      }
+    ],
+    "html",
+    "json-summary"
+  ],
+  "coverageProvider": "v8",
+  "reporters": [
+    "default",
+    "<rootDir>/config/jest-print-reporter.cjs",
+    [
+      "jest-junit",
+      {
+        "outputDirectory": "<rootDir>/jest-output",
+        "outputName": "JUnit.xml",
+        "classNameTemplate": "{classname} > ",
+        "titleTemplate": "{title} ({filepath})"
+      }
+    ]
+  ]
+}
