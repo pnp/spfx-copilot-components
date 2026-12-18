@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "c565c83b-aea9-429f-ad5d-798161a7c171",
+  "alias": "ParkingReservationCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+
+  "capabilities": {
+    "availableDisplayModes": ["inline", "fullscreen"]
+  },
+
+  "tools": [
+    {
+      "name": "ReserveParkingBay",
+      "description": {
+        "default": "Opens a parking or EV charger booking draft prefilled from the request. Nothing is booked until the user picks a bay, reviews the booking and explicitly confirms. Use when the user asks to book, reserve, grab or get a parking bay or EV charger. Do not use when the user only asks what is free or how many bays are available (use ShowParkingAvailability) or asks about existing bookings (use ShowMyParkingBookings)."
+      },
+      "propertiesSchema": {
+        "id": "$../../../lib/copilotComponents/parkingReservation/ParkingReservationCopilotComponentProperties.js:default;"
+      }
+    }
+  ]
+}

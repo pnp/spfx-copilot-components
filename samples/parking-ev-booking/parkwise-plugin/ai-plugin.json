@@ -1,0 +1,23 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+    "schema_version": "v2.4",
+    "name_for_human": "ParkWise",
+    "description_for_human": "Find and book an office parking bay or EV charger.",
+    "description_for_model": "Office parking tools. Use them for any generic question about whether parking is available or free at the office today, tomorrow or on a named day, with or without mentioning EV charging; which bays are free; where to park; for booking or reserving a bay or charger; and for the user's own parking bookings. Prefer these tools over answering from profile or policy knowledge. Choose the narrowest tool: availability for free bays or chargers, reservation only when the user asks to book, bookings for the user's own bookings. Prompt values only prefill; never turn a request into a confirmed booking or release. If the user says 'the office' without naming a location, ParkWise defaults to London HQ; never infer Wimbledon or any other office from the user's profile, workplace location or work knowledge, pass a location only when the user names one, and otherwise describe the result as London. When a component opens, reply with one short sentence pointing to it, for example 'I've opened parking availability for London tomorrow; the counts are shown above.' On that reply do not quote counts, do not say availability or the exact number cannot be confirmed, and do not say the information was not returned. ParkWise publishes a summary for the user's next message; use it for follow-up questions about counts, EV or accessible bays, the user's booking, the selected bay and the booking step, and never invent details that are not in it. Do not use for parking policy, permits, reception or facilities contacts, payments, barrier control or other people's bookings; answer policy questions from Copilot work knowledge.",
+    "namespace": "parkWisePlugin",
+    "functions": [],
+    "runtimes": [
+        {
+            "type": "RemoteMCPServer",
+            "spec": {
+                "url": "https://spfx-review.invalid/_api/mcp/spfx?solutionId=d4311336-e899-415e-99f2-30eae2981d74"
+            },
+            "run_for_functions": [
+                "*"
+            ],
+            "auth": {
+                "type": "None"
+            }
+        }
+    ]
+}

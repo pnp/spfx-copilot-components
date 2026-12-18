@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.8/schema.json",
+  "version": "v1.8",
+  "name": "ParkWise",
+  "description": "Find and book a parking bay or EV charger at the office, without leaving Copilot.",
+  "instructions": "$[file('instruction.txt')]",
+  "conversation_starters": [
+    {
+      "title": "Parking tomorrow",
+      "text": "Is there parking available at the office tomorrow?"
+    },
+    {
+      "title": "Book an EV bay",
+      "text": "Book me an EV charging bay for tomorrow morning."
+    },
+    {
+      "title": "My bookings",
+      "text": "Show my parking bookings."
+    },
+    {
+      "title": "Best office Friday",
+      "text": "Which office has the most free bays on Friday?"
+    }
+  ],
+  "actions": [
+    {
+      "id": "parkWiseAction",
+      "file": "ai-plugin.json"
+    }
+  ]
+}

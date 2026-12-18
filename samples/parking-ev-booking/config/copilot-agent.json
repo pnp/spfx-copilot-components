@@ -1,0 +1,18 @@
+{
+  "$schema": "../node_modules/@microsoft/spfx-heft-plugins/lib-commonjs/plugins/copilotAgentPlugin/copilot-agent.schema.json",
+  "agents": [
+    {
+      "name": {
+        "default": "ParkWise"
+      },
+      "description": {
+        "default": "Find and book a parking bay or EV charger at the office, without leaving Copilot."
+      },
+      "components": [
+        "12c9bdc3-6ff7-40cb-88f4-73eb525a523c",
+        "c565c83b-aea9-429f-ad5d-798161a7c171",
+        "f6a4c27f-b1c2-4029-abd0-085535804090"
+      ]
+    }
+  ]
+}

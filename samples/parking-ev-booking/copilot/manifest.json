@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.29",
+  "version": "1.0.0",
+  "id": "d41cb7d4-e4e5-4a78-954a-b9fa2e6785c7",
+  "developer": {
+    "name": "PnP Community",
+    "websiteUrl": "https://aka.ms/community/home",
+    "privacyUrl": "https://aka.ms/community/home",
+    "termsOfUseUrl": "https://aka.ms/community/home"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "ParkWise",
+    "full": "ParkWise"
+  },
+  "description": {
+    "short": "Find and book an office parking bay or EV charger.",
+    "full": "Check which parking bays and EV chargers are free, prefill a booking from a prompt, then review, confirm and release it in an interactive Copilot experience. This sample uses demo data."
+  },
+  "accentColor": "#075FCE",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "parkWiseAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "permissions": ["identity"],
+  "validDomains": []
+}

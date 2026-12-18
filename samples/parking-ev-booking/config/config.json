@@ -1,0 +1,28 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "parking-ev-booking-copilot-components": {
+      "components": [
+        {
+          "entrypoint": "./lib/copilotComponents/parkingAvailability/ParkingAvailabilityCopilotComponent.js",
+          "manifest": "./src/copilotComponents/parkingAvailability/ParkingAvailabilityCopilotComponent.manifest.json"
+        },
+        {
+          "entrypoint": "./lib/copilotComponents/parkingReservation/ParkingReservationCopilotComponent.js",
+          "manifest": "./src/copilotComponents/parkingReservation/ParkingReservationCopilotComponent.manifest.json"
+        },
+        {
+          "entrypoint": "./lib/copilotComponents/myParkingBookings/MyParkingBookingsCopilotComponent.js",
+          "manifest": "./src/copilotComponents/myParkingBookings/MyParkingBookingsCopilotComponent.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "ParkingAvailabilityCopilotComponentStrings": "lib/copilotComponents/parkingAvailability/loc/{locale}.js",
+    "ParkingReservationCopilotComponentStrings": "lib/copilotComponents/parkingReservation/loc/{locale}.js",
+    "MyParkingBookingsCopilotComponentStrings": "lib/copilotComponents/myParkingBookings/loc/{locale}.js"
+  }
+}
