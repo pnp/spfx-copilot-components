@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "335dedf2-177a-4990-af11-7d18e4d3d587",
+  "alias": "LogVolunteeringHoursCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+
+  "capabilities": {
+    "availableDisplayModes": ["inline", "fullscreen"]
+  },
+
+  "tools": [
+    {
+      "name": "LogVolunteeringHours",
+      "description": {
+        "default": "Opens GiveTime's hours-logging card with a draft the user must review and confirm. Use when the user wants to record volunteering hours they have already done, for example \"log 3 hours for Saturday's food bank\". Arguments only prefill the draft; nothing is submitted until the user confirms in the card, and submitted hours stay pending until verified. Do not use for future activities (use FindVolunteeringOpportunities), for reviewing logged hours (use ShowMyVolunteering), for leave booking, leave or manager approval, hours verification, background checks, payroll giving, donations or expenses."
+      },
+      "propertiesSchema": {
+        "id": "$../../../lib/copilotComponents/logVolunteeringHours/LogVolunteeringHoursCopilotComponentProperties.js:default;"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.29",
+  "version": "1.0.0",
+  "id": "d087d765-f2a0-439c-a287-60b6ff73a13b",
+  "developer": {
+    "name": "PnP Community",
+    "websiteUrl": "https://pnp.github.io/",
+    "privacyUrl": "https://pnp.github.io/privacy/",
+    "termsOfUseUrl": "https://pnp.github.io/"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "GiveTime",
+    "full": "GiveTime - Volunteering & Charity Hours"
+  },
+  "description": {
+    "short": "Find volunteering, sign up and log charity hours.",
+    "full": "GiveTime adds three Copilot UX components - volunteering discovery, my volunteering and charity-hours logging - to a declarative agent for Microsoft 365 Copilot. Fictional demo data only."
+  },
+  "accentColor": "#5B21B6",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "giveTimeAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "permissions": ["identity"],
+  "validDomains": []
+}

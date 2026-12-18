@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "namespace": "giveTime",
+  "name_for_human": "GiveTime",
+  "description_for_human": "Find volunteering, track your sign-ups and log charity hours.",
+  "description_for_model": "GiveTime helps the signed-in employee find volunteering opportunities, review their own sign-ups, waitlists, hours and impact, and prepare a charity-hours log, using interactive cards. Call FindVolunteeringOpportunities to browse or filter volunteering activities to join; ShowMyVolunteering to show the user's own sign-ups, waitlists, logged hours (verified and pending) and impact; LogVolunteeringHours to open a draft for hours the user already volunteered. Arguments only filter or prefill what the card shows; sign-up, waitlist, cancellation and hours submission happen only when the user reviews and confirms inside the card. Never claim an action succeeded. Never fill a location from the user's profile, office or timezone: for \"near me\" or \"near the office\" call without a location and let the user pick one on the card. Keep text before the card to one short sentence with no counts, totals, eligibility or success claims. After the card publishes its summary, answer follow-ups only from that summary and say when something is not shown. Do not use GiveTime for volunteering or leave policy, entitlements, payroll giving, donations, tax relief, leave booking or approval, manager approval, coordinator or admin tasks, background-check processing, expenses, charity research or advice, or other people's volunteering. Never ask for health, safeguarding, background-check or accessibility details."
+}

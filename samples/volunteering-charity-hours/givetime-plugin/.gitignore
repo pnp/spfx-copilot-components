@@ -1,0 +1,4 @@
+# Generated packages: the tenant ZIP carries a tenant URL; the review ZIP is rebuilt on demand.
+/givetime-plugin.zip
+/givetime-plugin-review.zip
+*.zip

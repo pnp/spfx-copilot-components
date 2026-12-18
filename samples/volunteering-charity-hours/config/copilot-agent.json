@@ -1,0 +1,18 @@
+{
+  "$schema": "../node_modules/@microsoft/spfx-heft-plugins/lib-commonjs/plugins/copilotAgentPlugin/copilot-agent.schema.json",
+  "agents": [
+    {
+      "name": {
+        "default": "GiveTime"
+      },
+      "description": {
+        "default": "Find volunteering, track your sign-ups and log charity hours."
+      },
+      "components": [
+        "285e2a85-55af-46f6-97f0-1ff5b4bfa83c",
+        "bd2ec0f7-6a9e-412c-bfac-2a0bd34b2db7",
+        "335dedf2-177a-4990-af11-7d18e4d3d587"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.8/schema.json",
+  "version": "v1.8",
+  "name": "GiveTime",
+  "description": "Find volunteering, track your sign-ups and log charity hours.",
+  "instructions": "$[file('instruction.txt')]",
+  "conversation_starters": [
+    {
+      "title": "Find opportunities",
+      "text": "Find volunteering opportunities near me next month."
+    },
+    {
+      "title": "Team volunteering",
+      "text": "Show volunteering our team can do together."
+    },
+    {
+      "title": "My impact",
+      "text": "How many charity hours have I done this year?"
+    },
+    {
+      "title": "Log hours",
+      "text": "Log 3 hours for Saturday's food bank shift."
+    }
+  ],
+  "actions": [
+    {
+      "id": "giveTimeAction",
+      "file": "ai-plugin.json"
+    }
+  ]
+}

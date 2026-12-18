@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "givetime-volunteering-charity-hours-client-side-solution",
+    "id": "1a293406-b315-417c-a1f4-5a97f4b8582d",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "developer": {
+      "name": "PnP Community",
+      "websiteUrl": "https://pnp.github.io/",
+      "privacyUrl": "https://pnp.github.io/privacy/",
+      "termsOfUseUrl": "https://pnp.github.io/",
+      "mpnId": "Undefined-1.24.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "GiveTime: find volunteering, track sign-ups and log charity hours."
+      },
+      "longDescription": {
+        "default": "GiveTime adds three Copilot UX components - volunteering discovery, my volunteering and charity-hours logging - to a Microsoft 365 Copilot declarative agent. Fictional demo data only."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "GiveTime Feature",
+        "description": "The feature that activates the GiveTime Copilot components.",
+        "id": "e8c0b337-4ea5-4c7f-b34b-45d5211ab27f",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/givetime-volunteering-charity-hours.sppkg"
+  }
+}
