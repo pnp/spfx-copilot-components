@@ -51,6 +51,21 @@ The packaged solution version in `config/package-solution.json` is `1.0.0.10`.
 - A SharePoint Online tenant and permission to deploy to the **tenant App Catalog**. Deploy the package with **Make this solution available to all sites in the organization**, then select **Add to Teams** (or **Sync to Teams**) so the Copilot host can find the component.
 - A SharePoint administrator must approve the three delegated Microsoft Graph scopes listed under [Permissions](#permissions) on the tenant API access page.
 - For the Copilot experience, a **Microsoft 365 Copilot license** for each person who uses the agent. The page web part does not need that license.
+- **Microsoft 365 People Skills.** This sample reads Microsoft 365 People Skills from the beta profile endpoint. People Skills must be set up in the tenant for the skill chips, **Show all**, and **Filter by skill** to show skills. Without it, the map, colleague pins, and local times still work, and the skills row stays hidden.
+
+### Enabling Microsoft 365 People Skills
+
+An AI administrator or Knowledge administrator can set up People Skills for the organization:
+
+1. Sign in to the Microsoft 365 admin center.
+2. From the left navigation, select **Show all**, and then select **Copilot** to expand it.
+3. Under **Copilot**, select **Settings**, and then select the **View all** tab.
+4. In the list of Copilot settings, select **People Skills in Microsoft Copilot**.
+5. In the **People Skills in Microsoft Copilot** pane, select **Go to People Skills to set up and manage**. You can also reach it through **Show all**, then **Settings** > **Viva** > **Data Management** > **People Skills**.
+6. On the **Set up People Skills for your organization** page, select **Get started**, then select **Begin Quick setup** to use the out of the box skills library, or use custom setup to import your own skills.
+7. Select **Confirm** and then **Done** to finish. Initial AI inferences start showing within 48 hours and can take up to five days for all users.
+
+See [Set up People Skills](https://learn.microsoft.com/en-us/copilot/manage/people-skills-setup) on Microsoft Learn.
 
 ## Minimal path to awesome
 
