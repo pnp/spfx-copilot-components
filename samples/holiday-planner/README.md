@@ -20,8 +20,8 @@ Expanding a card opens the shared **Holiday Planner dashboard** with a hero summ
 
 ## Compatibility
 
-![SPFx 1.24.1](https://img.shields.io/badge/SPFx-1.24.1-green.svg)
-![Node.js v22](https://img.shields.io/badge/Node.js-v22-green.svg)
+![SPFx 1.24.2](https://img.shields.io/badge/SPFx-1.24.2-green.svg)
+![Node.js 22.14+ | 24.x | 26.x](https://img.shields.io/badge/Node.js-22.14%2B%20%7C%2024.x%20%7C%2026.x-green.svg)
 ![Compatible with SharePoint Online](https://img.shields.io/badge/SharePoint%20Online-Compatible-green.svg)
 ![Compatible with Microsoft Copilot](https://img.shields.io/badge/Microsoft%20Copilot-Compatible-green.svg)
 ![Teams N/A](https://img.shields.io/badge/Teams-N%2FA-lightgrey.svg)
@@ -45,11 +45,12 @@ Expanding a card opens the shared **Holiday Planner dashboard** with a hero summ
 | Version | Date | Comments |
 | ------- | ---- | -------- |
 | 1.0.0 | 2026-09-30 | Initial release |
-|1.0.1 | 2026-11-03| SPFx version upgrade
+| 1.0.1 | 2026-11-03 | SPFx version upgrade |
+| 1.0.2 | 2026-12-19 | Bug fixes & SPFx version upgrade |
 
 ## Prerequisites
 
-- Node.js `>=22.14.0 <27.0.0`
+- Node.js `>=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0`
 - SharePoint Online and Microsoft 365 Copilot enabled in the tenant
 - Permission to deploy to the SharePoint App Catalog and approve API permissions
 - [PnP.PowerShell](https://pnp.github.io/powershell/) for list provisioning
