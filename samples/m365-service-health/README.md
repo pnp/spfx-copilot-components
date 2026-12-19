@@ -19,8 +19,8 @@ From the rendered UI, the signed-in user can:
 
 ## Compatibility
 
-![SPFx 1.24.1](https://img.shields.io/badge/SPFx-1.24.1.svg)
-![Node.js v24](https://img.shields.io/badge/Node.js-v24-green.svg)
+![SPFx 1.24.2](https://img.shields.io/badge/SPFx-1.24.2.svg)
+![Node.js 22.14+ | 24.x | 26.x](https://img.shields.io/badge/Node.js-22.14%2B%20%7C%2024.x%20%7C%2026.x-green.svg)
 ![Compatible with SharePoint Online](https://img.shields.io/badge/SharePoint%20Online-Compatible-green.svg)
 ![Compatible with Microsoft Copilot](https://img.shields.io/badge/Microsoft%20Copilot-Compatible-green.svg)
 
@@ -42,6 +42,7 @@ From the rendered UI, the signed-in user can:
 | ------- | ----------------- | --------------- |
 | 1.0.0.1 | 2026-07-31 | Initial release |
 | 1.1.0.0 | 2026-11-14 | SPFx version upgrade |
+| 1.2.0.0 | 2026-12-19 | SPFx version upgrade |
 
 ## Prerequisites
 
