@@ -1,6 +1,9 @@
 const spfxProfile = require('@microsoft/eslint-config-spfx/lib/flat-profiles/react');
 
 module.exports = [
+  {
+    ignores: ['lib/**', 'dist/**', 'temp/**', 'jest-output/**', 'sharepoint/solution/**']
+  },
   ...spfxProfile,
   {
     files: ['**/*.ts', '**/*.tsx'],

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "9e76abfd-f438-4ef1-b245-6f90acdf1009",
+  "alias": "GetTodaysSpecialsCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+  "capabilities": { "availableDisplayModes": ["inline", "fullscreen"] },
+  "tools": [{
+    "name": "getTodaysSpecials",
+    "description": { "default": "Show today's available chef's specials from every cafeteria in one list." },
+    "propertiesSchema": { "id": "$../../../lib/copilotComponents/getTodaysSpecials/GetTodaysSpecialsCopilotComponentProperties.js:default;" }
+  }]
+}

@@ -1,0 +1,19 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "useGulp": false,
+    "plusBeta": true,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.18.0",
+    "sdksVersions": {},
+    "version": "1.24.0-beta.2",
+    "libraryName": "agent-instructions-review",
+    "libraryId": "20d62703-422e-4602-8c2c-acd4e5c8d702",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "AgentInstructionsReview",
+    "solutionShortDescription": "AgentInstructionsReview description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "copilotComponent"
+  }
+}

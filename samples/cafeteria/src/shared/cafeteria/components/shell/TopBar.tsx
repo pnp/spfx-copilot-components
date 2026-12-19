@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Title2, Caption1, Avatar, makeStyles, tokens } from "@fluentui/react-components"
-import { Food24Filled } from "@fluentui/react-icons"
+import { FaUtensils } from "react-icons/fa6"
 
 import type { ICafeteriaStrings } from "../ICafeteriaProps"
 import IconChip from "../common/IconChip"
@@ -43,7 +43,7 @@ export default function TopBar(props: ITopBarProps): React.ReactElement {
     <div className={styles.root}>
       <div className={styles.identity}>
         <IconChip hue="brand" size={40}>
-          <Food24Filled />
+          <FaUtensils />
         </IconChip>
         <div className={styles.text}>
           <Title2>

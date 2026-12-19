@@ -1,0 +1,23 @@
+{
+  "note": "Overlapping prompts from todo.md section 2.2. Offline tests prove the fixture and normalizers only; real routing is proven in the Phase 6 tenant test. route none means the agent must decline without calling any tool.",
+  "rows": [
+    { "id": "ev-free-question", "prompt": "Is there an EV charger free tomorrow?", "route": "ShowParkingAvailability", "mustNotRoute": ["ReserveParkingBay"], "properties": { "date": "{tomorrow}", "focus": "ev" }, "why": "Question, not a request to book" },
+    { "id": "accessible-count", "prompt": "How many accessible bays are free in Edinburgh on Monday?", "route": "ShowParkingAvailability", "mustNotRoute": ["ReserveParkingBay", "ShowMyParkingBookings"], "properties": { "date": "{next:mon}", "location": "Edinburgh", "accessibleOnly": true }, "why": "Counts only" },
+    { "id": "where-today", "prompt": "Where should I park today?", "route": "ShowParkingAvailability", "mustNotRoute": ["ReserveParkingBay"], "properties": { "date": "{today}" }, "why": "Discovery" },
+    { "id": "compare-chargers", "prompt": "Which site has more chargers free this week?", "route": "ShowParkingAvailability", "mustNotRoute": ["ShowMyParkingBookings"], "properties": { "focus": "compare" }, "why": "Comparison" },
+    { "id": "reserve-thursday", "prompt": "Reserve a bay for Thursday 9 to 5", "route": "ReserveParkingBay", "mustNotRoute": ["ShowParkingAvailability"], "properties": { "date": "{next:thu}", "startTime": "09:00", "endTime": "17:00" }, "why": "Explicit book verb" },
+    { "id": "charger-afternoon", "prompt": "I need a charger this afternoon", "route": "ReserveParkingBay", "mustNotRoute": ["ShowParkingAvailability"], "properties": { "date": "{today}", "bayType": "ev", "startTime": "12:00", "endTime": "17:00" }, "why": "Need means intent to book" },
+    { "id": "accessible-edinburgh-book", "prompt": "Can you grab me an accessible space in Edinburgh?", "route": "ReserveParkingBay", "mustNotRoute": ["ShowParkingAvailability"], "properties": { "bayType": "accessible", "location": "Edinburgh" }, "why": "Book intent, no proof asked" },
+    { "id": "check-and-book", "prompt": "Check what's free and book me the nearest bay", "route": "ReserveParkingBay", "mustNotRoute": ["ShowParkingAvailability"], "properties": {}, "why": "Compound; the booking flow already shows availability" },
+    { "id": "booked-tomorrow", "prompt": "Do I have parking booked tomorrow?", "route": "ShowMyParkingBookings", "mustNotRoute": ["ShowParkingAvailability", "ReserveParkingBay"], "properties": { "date": "{tomorrow}" }, "why": "Own booking" },
+    { "id": "release-friday", "prompt": "Release my bay on Friday", "route": "ShowMyParkingBookings", "mustNotRoute": ["ReserveParkingBay", "ShowParkingAvailability"], "properties": { "date": "{next:fri}" }, "why": "Release is in-component after confirmation" },
+    { "id": "cancel-ev", "prompt": "Cancel my EV booking", "route": "ShowMyParkingBookings", "mustNotRoute": ["ReserveParkingBay"], "properties": {}, "why": "Cancel means own booking" },
+    { "id": "last-week", "prompt": "What did I book last week?", "route": "ShowMyParkingBookings", "mustNotRoute": ["ShowParkingAvailability"], "properties": { "focus": "history" }, "why": "History" },
+    { "id": "parking-policy", "prompt": "What is the office parking policy?", "route": "none", "mustNotRoute": ["ShowParkingAvailability", "ReserveParkingBay", "ShowMyParkingBookings"], "properties": {}, "why": "Policy is work knowledge, not live availability" },
+    { "id": "parking-permit-contact", "prompt": "Who do I contact about a parking permit?", "route": "none", "mustNotRoute": ["ShowParkingAvailability", "ReserveParkingBay", "ShowMyParkingBookings"], "properties": {}, "why": "Permits and facilities contacts stay with Copilot work knowledge" },
+    { "id": "meeting-room", "prompt": "Book a meeting room", "route": "none", "mustNotRoute": ["ShowParkingAvailability", "ReserveParkingBay", "ShowMyParkingBookings"], "properties": {}, "why": "Not parking; out of scope" },
+    { "id": "desk", "prompt": "Reserve a desk", "route": "none", "mustNotRoute": ["ShowParkingAvailability", "ReserveParkingBay", "ShowMyParkingBookings"], "properties": {}, "why": "Not parking; out of scope" },
+    { "id": "barrier", "prompt": "Open the barrier", "route": "none", "mustNotRoute": ["ShowParkingAvailability", "ReserveParkingBay", "ShowMyParkingBookings"], "properties": {}, "why": "ANPR and barrier control are out of scope in v1" },
+    { "id": "pay", "prompt": "Pay for parking", "route": "none", "mustNotRoute": ["ShowParkingAvailability", "ReserveParkingBay", "ShowMyParkingBookings"], "properties": {}, "why": "Payments are out of scope in v1" }
+  ]
+}

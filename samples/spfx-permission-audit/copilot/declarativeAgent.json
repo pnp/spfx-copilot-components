@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.8/schema.json",
+  "version": "v1.8",
+  "name": "SPFx Permissions Audit",
+  "description": "Read-only, administrator-scoped SPFx API permission audit with interactive results.",
+  "instructions": "$[file('instruction.txt')]",
+  "conversation_starters": [
+    {
+      "title": "Permission usage",
+      "text": "Which SPFx applications use ReadWrite.All?"
+    },
+    {
+      "title": "High-risk grants",
+      "text": "Show high-risk API permissions granted to SPFx."
+    },
+    {
+      "title": "All granted permissions",
+      "text": "Show me all permissions assigned to the SPFx client application."
+    },
+    {
+      "title": "Pending permissions",
+      "text": "Which SPFx applications have pending API permissions?"
+    },
+    {
+      "title": "All SPFx applications",
+      "text": "Show all scanned SPFx applications and their permissions."
+    }
+  ],
+  "actions": [
+    {
+      "id": "permissionAuditAction",
+      "file": "ai-plugin.json"
+    }
+  ]
+}

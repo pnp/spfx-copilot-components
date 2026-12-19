@@ -1,0 +1,24 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "19212d8f-ec0f-49cd-97c4-07e2b213a912",
+  "alias": "PeopleNetworkCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+  "capabilities": {
+    "availableDisplayModes": ["inline", "fullscreen"],
+    "defaultDisplayMode": "fullscreen"
+  },
+  "tools": [
+    {
+      "name": "ShowPeopleNetwork",
+      "description": {
+        "default": "Opens the People Network map for the signed-in user. All parameters are optional. Call this immediately when the user wants to see their network or where colleagues are. Do not ask a clarifying question first."
+      },
+      "propertiesSchema": {
+        "id": "$../../../lib/copilotComponents/peopleNetwork/PeopleNetworkCopilotComponentProperties.js:default;"
+      }
+    }
+  ]
+}

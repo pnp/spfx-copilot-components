@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "8d65faec-e327-4df0-a134-5f8f9cbf1008",
+  "alias": "FindNearestCafeteriaCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+  "capabilities": { "availableDisplayModes": ["inline", "fullscreen"] },
+  "tools": [{
+    "name": "findNearestCafeteria",
+    "description": { "default": "List cafeterias in order of estimated walking time from the user's office building and show whether each is open." },
+    "propertiesSchema": { "id": "$../../../lib/copilotComponents/findNearestCafeteria/FindNearestCafeteriaCopilotComponentProperties.js:default;" }
+  }]
+}

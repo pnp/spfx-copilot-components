@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.29",
+  "version": "1.0.1",
+  "id": "0b18525d-0abf-4bf9-a53d-02c0a28d9c6f",
+  "developer": {
+    "name": "Anand Vijayaragavan",
+    "websiteUrl": "https://www.contoso.com",
+    "privacyUrl": "https://www.contoso.com",
+    "termsOfUseUrl": "https://www.contoso.com"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "People Network",
+    "full": "People Network"
+  },
+  "description": {
+    "short": "See the people you work with on a world map.",
+    "full": "Places colleagues from Microsoft Graph on a bundled world map and shows local time. It reads people, profile locations, photos, and working hours. It writes nothing."
+  },
+  "accentColor": "#0E7C6B",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "peopleNetwork",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "permissions": ["identity"],
+  "validDomains": []
+}

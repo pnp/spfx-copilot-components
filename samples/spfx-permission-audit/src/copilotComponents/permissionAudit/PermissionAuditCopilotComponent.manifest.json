@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "06c2e289-d8e1-4466-830c-10c346026e31",
+  "alias": "PermissionAuditCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+
+  "capabilities": {
+    "availableDisplayModes": ["inline", "fullscreen"]
+  },
+
+  "tools": [
+    {
+      "name": "PermissionAuditTool",
+      "description": {
+        "default": "SPFx Permission Audit Copilot component"
+      },
+      "propertiesSchema": {
+        "id": "$../../../lib/copilotComponents/permissionAudit/PermissionAuditCopilotComponentProperties.js:default;"
+      }
+    }
+  ]
+}

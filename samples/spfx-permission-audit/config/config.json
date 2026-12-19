@@ -1,0 +1,19 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "permission-audit-copilot-component": {
+      "components": [
+        {
+          "entrypoint": "./lib/copilotComponents/permissionAudit/PermissionAuditCopilotComponent.js",
+          "manifest": "./src/copilotComponents/permissionAudit/PermissionAuditCopilotComponent.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "PermissionAuditCopilotComponentStrings": "lib/copilotComponents/permissionAudit/loc/{locale}.js",
+    "AuditUiStrings": "lib/lib/audit-ui/loc/{locale}.js"
+  }
+}

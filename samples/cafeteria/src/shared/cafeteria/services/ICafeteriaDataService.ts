@@ -1,10 +1,21 @@
 import type {
   ICafeteria,
+  IDishRating,
+  IFindNearestCafeteriaArgs,
   IGetCafeteriaDetailsArgs,
+  IGetDishDetailsArgs,
   IGetMenuArgs,
+  IGetTodaysSpecialsArgs,
+  IGetWeeklyMenuArgs,
   IListCafeteriasFilter,
   IMenuItem,
+  INearbyCafeteria,
+  ILunchSuggestion,
+  IRateDishArgs,
   ISearchMenuItemsFilter,
+  ISpecialMenuItem,
+  ISuggestLunchArgs,
+  IWeeklyMenuDay,
 } from "../models"
 
 /**
@@ -20,4 +31,10 @@ export interface ICafeteriaDataService {
   searchMenuItems(
     filter: ISearchMenuItemsFilter,
   ): Promise<Array<{ cafeteria: ICafeteria; items: IMenuItem[]; menuPublished: boolean }>>
+  getWeeklyMenu(args: IGetWeeklyMenuArgs): Promise<IWeeklyMenuDay[]>
+  suggestLunch(args: ISuggestLunchArgs): Promise<ILunchSuggestion | undefined>
+  getDishDetails(args: IGetDishDetailsArgs): Promise<IMenuItem[]>
+  findNearestCafeteria(args: IFindNearestCafeteriaArgs): Promise<INearbyCafeteria[]>
+  getTodaysSpecials(args: IGetTodaysSpecialsArgs): Promise<ISpecialMenuItem[]>
+  rateDish(args: IRateDishArgs): Promise<IDishRating>
 }

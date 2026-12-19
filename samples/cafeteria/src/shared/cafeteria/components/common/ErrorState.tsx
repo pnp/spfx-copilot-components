@@ -1,6 +1,6 @@
 import * as React from "react"
 import { MessageBar, MessageBarBody, MessageBarTitle, Button } from "@fluentui/react-components"
-import { ErrorCircle24Regular } from "@fluentui/react-icons"
+import { FaCircleExclamation } from "react-icons/fa6"
 
 export interface IErrorStateProps {
   title?: string
@@ -10,7 +10,7 @@ export interface IErrorStateProps {
 
 export default function ErrorState(props: IErrorStateProps): React.ReactElement {
   return (
-    <MessageBar intent="error" icon={<ErrorCircle24Regular />}>
+    <MessageBar intent="error" icon={<FaCircleExclamation />}>
       <MessageBarBody>
         <MessageBarTitle>{props.title ?? "Something went wrong"}</MessageBarTitle>
         {props.message}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "zava-it-concierge-client-side-solution",
+    "id": "cb56a27e-4ee0-474c-8d87-a44f86e860c5",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.24.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "zava-it-concierge description"
+      },
+      "longDescription": {
+        "default": "zava-it-concierge description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "zava-it-concierge Feature",
+        "description": "The feature that activates elements of the zava-it-concierge solution.",
+        "id": "4ca06704-7cd6-45b4-8c30-e943f45e5fb4",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/zava-it-concierge.sppkg"
+  }
+}

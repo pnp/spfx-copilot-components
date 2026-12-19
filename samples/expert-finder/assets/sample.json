@@ -1,0 +1,68 @@
+[
+  {
+    "name": "pnp-spfx-copilot-components-expert-finder",
+    "source": "pnp",
+    "title": "Expert Finder",
+    "shortDescription": "Find colleagues by skill, check availability, book Teams meetings and review Copilot-generated agendas before saving them to the existing invitation.",
+    "url": "https://github.com/pnp/spfx-copilot-components/tree/main/samples/expert-finder",
+    "downloadUrl": "https://pnp.github.io/download-partial/?url=https://github.com/pnp/spfx-copilot-components/tree/main/samples/expert-finder",
+    "longDescription": [
+      "An SPFx 1.24.1 Copilot UX component that renders an expert directory inline and in fullscreen using React, Fluent UI v9 and a SharePoint Experts list.",
+      "Explore local filters, delegated Graph photos and free/busy availability for today or the next working day, confirmed Teams meetings, introduction drafts and editable Copilot-generated agendas saved to the existing invitation.",
+      "Learn component-to-Copilot context publishing: Introduce me awaits updateModelContextAsync with a minimal selected-profile snapshot, then uses sendFollowUpMessageAsync to request a draft in the existing conversation.",
+      "A missing Experts list selects bundled fictional profiles with local portraits. Mock profiles make no Graph calls. Meeting creation and agenda saving require explicit user actions; agenda generation alone does not update the calendar."
+    ],
+    "creationDateTime": "2026-11-07",
+    "updateDateTime": "2026-11-16",
+    "products": [
+      "SharePoint",
+      "Microsoft Copilot"
+    ],
+    "metadata": [
+      {
+        "key": "SAMPLE-TYPE",
+        "value": "SPFx-CopilotComponent"
+      },
+      {
+        "key": "CLIENT-SIDE-DEV",
+        "value": "React"
+      },
+      {
+        "key": "SPFX-VERSION",
+        "value": "1.24.1"
+      }
+    ],
+    "thumbnails": [
+      {
+        "type": "image",
+        "order": 100,
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/expert-finder/assets/overview.svg",
+        "alt": "Expert Finder architecture: Copilot invokes a typed SPFx tool that renders a React directory using SharePoint or fictional profiles, with optional Graph actions and introduction drafting."
+      }
+    ],
+    "authors": [
+      {
+        "gitHubAccount": "luismanez",
+        "pictureUrl": "https://github.com/luismanez.png",
+        "name": "Luis Mañez"
+      }
+    ],
+    "references": [
+      {
+        "name": "Copilot UX components",
+        "description": "Build interactive experiences in Microsoft 365 Copilot with the SharePoint Framework.",
+        "url": "https://learn.microsoft.com/en-us/sharepoint/dev/spfx/copilot/overview-copilot-apps"
+      },
+      {
+        "name": "Develop and deploy Copilot UX components",
+        "description": "Understand component deployment, baseline agent synchronization and updates.",
+        "url": "https://learn.microsoft.com/en-us/sharepoint/dev/spfx/copilot/development-and-deployment"
+      },
+      {
+        "name": "Provide Copilot with context from your component",
+        "description": "Publish selected component state and request user-triggered conversational follow-ups through the Copilot Bridge.",
+        "url": "https://learn.microsoft.com/en-us/sharepoint/dev/spfx/copilot/provide-context-to-copilot"
+      }
+    ]
+  }
+]

@@ -3,15 +3,15 @@
     "name": "pnp-spfx-copilot-components-cafeteria",
     "source": "pnp",
     "title": "Cafeteria - Browse Cafeterias and Menus in Copilot",
-    "shortDescription": "Browse cafeteria hours, menus, and dish options from Microsoft Copilot.",
+    "shortDescription": "Discover cafeterias, menus, dish recommendations, dietary details, specials, and ratings in Microsoft Copilot.",
     "url": "https://github.com/pnp/spfx-copilot-components/tree/main/samples/cafeteria",
     "downloadUrl": "https://pnp.github.io/download-partial/?url=https://github.com/pnp/spfx-copilot-components/tree/main/samples/cafeteria",
     "longDescription": [
-      "Cafeteria brings cafeteria listings, daily menus, dish search, and cafeteria details into Microsoft Copilot through four SPFx Copilot Component tools. Users can find cafeterias by building or open status, view a menu by cafeteria and date, search dishes by name or dietary and price criteria, and check hours, contact, and payment information.",
+      "Cafeteria brings cafeteria discovery, daily and weekly menus, lunch recommendations, dish and allergen details, walking-time estimates, chef's specials, and ratings into Microsoft Copilot through ten SPFx Copilot Component tools. Users can find cafeterias by building or open status, browse and search menus, view cafeteria details, receive recommendations, and rate dishes.",
       "The sample uses bundled synthetic data, supports inline and full-screen display modes, and requires no live SharePoint or Microsoft Graph connection."
     ],
     "creationDateTime": "2026-10-19",
-    "updateDateTime": "2026-10-22",
+    "updateDateTime": "2026-12-13",
     "products": [
       "SharePoint",
       "Microsoft Copilot"
@@ -27,7 +27,7 @@
       },
       {
         "key": "SPFX-VERSION",
-        "value": "1.24.0-beta.5"
+        "value": "1.24.2"
       }
     ],
     "thumbnails": [

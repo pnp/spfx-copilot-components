@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.8/schema.json",
+  "version": "v1.8",
+  "name": "Policy Conflict Board",
+  "description": "Review contradictions between policies, SOPs, and handbooks found by the Policy Conflict Finder skill. Compare both statements side by side, record which document is correct, and create fix tasks for document owners.",
+  "instructions": "$[file('instruction.txt')]",
+  "conversation_starters": [
+    {
+      "title": "Review conflicts",
+      "text": "Show the policy conflicts that still need a decision"
+    },
+    {
+      "title": "High severity only",
+      "text": "Show only high severity policy conflicts"
+    },
+    {
+      "title": "One document",
+      "text": "Which conflicts involve the Employee Handbook?"
+    },
+    {
+      "title": "Live report",
+      "text": "Load the live policy conflict report from SharePoint (useMock=false)"
+    }
+  ],
+  "actions": [
+    {
+      "id": "policyConflictBoardAction",
+      "file": "ai-plugin.json"
+    }
+  ]
+}

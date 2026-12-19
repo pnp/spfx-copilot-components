@@ -1,0 +1,19 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "useGulp": false,
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.14.0",
+    "sdksVersions": {},
+    "version": "1.24.1",
+    "libraryName": "policy-conflict-board",
+    "libraryId": "704679a1-0386-474e-8e34-3cec364fdac4",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "policy-conflict-board",
+    "solutionShortDescription": "Policy Conflict Board",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "copilotComponent"
+  }
+}

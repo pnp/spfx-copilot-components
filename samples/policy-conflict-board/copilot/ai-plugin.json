@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "namespace": "policyConflictBoard",
+  "name_for_human": "Policy Conflict Board",
+  "description_for_human": "Review contradictions between policy documents and record which one is correct.",
+  "description_for_model": "Always invoke PolicyConflictBoardTool when the user asks to review, resolve, triage, or act on policy conflicts, contradictions between policies, SOPs, or handbooks, or the Policy Conflict Finder report. Pass severity when the user names a severity, topic for a subject such as expenses or approvals, and document when the user names a document. Pass useMock=false to load the real report from SharePoint, with siteUrl, libraryPath, or reportPath when the user gives them. The component is the answer: do not restate the conflicts in text, never decide which document is correct, and do not give legal or HR advice. Add one or two short lines saying the board shows each conflict side by side and that choosing which statement is correct creates a fix task.",
+  "contact_email": "publisher@contoso.com"
+}

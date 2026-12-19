@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "a7aa38c5-40b1-48a6-a74c-2bd5e965bdf6",
+  "alias": "RequestFormCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+
+  "capabilities": {
+    "availableDisplayModes": ["inline", "fullscreen"]
+  },
+
+  "tools": [
+    {
+      "name": "RequestFormTool",
+      "description": {
+        "default": "RequestForm description"
+      },
+      "propertiesSchema": {
+        "id": "$../../../lib/copilotComponents/requestForm/RequestFormCopilotComponentProperties.js:default;"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "extends": "./node_modules/@microsoft/spfx-web-build-rig/profiles/default/tsconfig-base.json",
+  "compilerOptions": {
+    "ignoreDeprecations": "5.0",
+    "lib": ["dom", "es2020", "es2021.intl"],
+
+    "paths": {
+      "@spteck/spfx-react-controls/spfx": [
+        "./node_modules/@spteck/spfx-react-controls/dist/spfx"
+      ]
+    }
+  },
+  "watchOptions": {
+    // Prevent the TypeScript watch program from re-triggering incremental builds
+    // when the copilot-agent task regenerates its outputs (temp/copilot staging
+    // and the teams/<agent>.zip package) on every build, which otherwise causes
+    // an infinite build loop during `heft start` / `heft build-watch`.
+    "excludeDirectories": ["**/teams", "**/temp/copilot"]
+  }
+}

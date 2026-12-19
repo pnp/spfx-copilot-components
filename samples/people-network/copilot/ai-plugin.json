@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "namespace": "peopleNetwork",
+  "name_for_human": "People Network",
+  "description_for_human": "Shows the people you work with on a world map.",
+  "description_for_model": "Use ShowPeopleNetwork as soon as the user wants to see their network, colleagues, or where people they work with are. Every parameter is optional. Do not ask a question before calling it. The component reads Microsoft Graph. It does not write data.",
+  "contact_email": "publisher@contoso.com"
+}

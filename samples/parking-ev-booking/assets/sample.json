@@ -1,0 +1,89 @@
+[
+  {
+    "name": "pnp-spfx-copilot-components-parking-ev-booking",
+    "source": "pnp",
+    "title": "ParkWise - Parking & EV Charger Booking",
+    "shortDescription": "SPFx Copilot Components that show live-looking parking and EV charger availability, guide a bay booking through review, explicit confirmation and a receipt, and let employees release bookings, all inside the Microsoft Copilot canvas.",
+    "url": "https://github.com/pnp/spfx-copilot-components/tree/main/samples/parking-ev-booking",
+    "downloadUrl": "https://pnp.github.io/download-partial/?url=https://github.com/pnp/spfx-copilot-components/tree/main/samples/parking-ev-booking",
+    "longDescription": [
+      "ParkWise is a set of three SPFx 1.24 Copilot Components that share one workspace shell: ParkingAvailability (read-only occupancy), ParkingReservation (bay booking) and MyParkingBookings (upcoming and past bookings with release). Each renders as a compact inline card in the Copilot canvas and expands to a fullscreen workspace with Availability, My bookings and Insights tabs.",
+      "The Availability tab combines a date strip with free-bay bars, a zone-by-zone bay plan and a detail panel with a day timeline. Booking is a visible flow: the prompt only prefills the draft, the user picks a bay, reviews it, confirms explicitly and receives a receipt. Conflicts offer alternatives, EV sessions over four hours warn, accessible bays carry a note and a second bay on the same day warns without blocking. Releasing a booking asks for confirmation and ends in a receipt.",
+      "Data is deterministic, date-relative mock data behind an IParkingDataService interface, so no tenant resources are required to run the sample. The README maps the interface to SharePoint lists and Microsoft Graph for a live implementation. Built with Heft, React 18, Fluent UI v9 tokens and host-driven light and dark themes."
+    ],
+    "creationDateTime": "2026-12-14",
+    "updateDateTime": "2026-12-17",
+    "products": [
+      "SharePoint",
+      "Copilot"
+    ],
+    "metadata": [
+      {
+        "key": "SAMPLE-TYPE",
+        "value": "SPFx-CopilotComponent"
+      },
+      {
+        "key": "CLIENT-SIDE-DEV",
+        "value": "React"
+      },
+      {
+        "key": "SPFX-VERSION",
+        "value": "1.24.2"
+      }
+    ],
+    "thumbnails": [
+      {
+        "name": "screenshot-inline.png",
+        "type": "image",
+        "order": 100,
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/parking-ev-booking/assets/screenshot-inline.png",
+        "alt": "Inline ParkWise card with 24 bays free, the day's free percentage ring, EV and accessible chips and the user's own bay"
+      },
+      {
+        "name": "screenshot-fullscreen.png",
+        "type": "image",
+        "order": 101,
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/parking-ev-booking/assets/screenshot-fullscreen.png",
+        "alt": "Fullscreen ParkWise Availability tab with a date strip, a zoned bay plan and a bay detail panel showing a free and booked timeline"
+      },
+      {
+        "name": "screenshot-dark.png",
+        "type": "image",
+        "order": 102,
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/parking-ev-booking/assets/screenshot-dark.png",
+        "alt": "ParkWise fullscreen Availability tab in dark mode with tinted free and partly free bay tiles"
+      },
+      {
+        "name": "screenshot-booking-review.png",
+        "type": "image",
+        "order": 103,
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/parking-ev-booking/assets/screenshot-booking-review.png",
+        "alt": "Booking review panel summarising the chosen EV bay, date and time with an explicit Confirm booking button"
+      }
+    ],
+    "authors": [
+      {
+        "gitHubAccount": "anoopt",
+        "pictureUrl": "https://github.com/anoopt.png",
+        "name": "Anoop Tatti"
+      }
+    ],
+    "references": [
+      {
+        "name": "Overview of the SharePoint Framework",
+        "description": "The SharePoint Framework (SPFx) is a page and web part model that provides full support for client-side SharePoint development.",
+        "url": "https://learn.microsoft.com/sharepoint/dev/spfx/sharepoint-framework-overview"
+      },
+      {
+        "name": "Microsoft 365 Copilot extensibility",
+        "description": "Extend Microsoft 365 Copilot with agents, plugins and connectors.",
+        "url": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/"
+      },
+      {
+        "name": "Use Microsoft Graph in your solution",
+        "description": "Microsoft Graph is the gateway to data and intelligence in Microsoft 365.",
+        "url": "https://learn.microsoft.com/sharepoint/dev/spfx/web-parts/get-started/using-microsoft-graph-apis"
+      }
+    ]
+  }
+]

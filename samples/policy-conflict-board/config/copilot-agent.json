@@ -1,0 +1,16 @@
+{
+  "$schema": "../node_modules/@microsoft/spfx-heft-plugins/lib-commonjs/plugins/copilotAgentPlugin/copilot-agent.schema.json",
+  "agents": [
+    {
+      "name": {
+        "default": "Policy Conflict Board"
+      },
+      "description": {
+        "default": "Review contradictions between policies, SOPs, and handbooks, decide which document is correct, and create fix tasks for document owners."
+      },
+      "components": [
+        "91a7cb87-e289-470e-8bf6-a9d0af03f5ff"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "scope": "Offline synthetic release candidate; no authenticated host, real model, publisher verification or deployment. Asset rights are recorded in src/shared/media/sources.json.",
+  "version": "1.0.0.9",
+  "solutionId": "b847948b-8a9b-4483-b335-a6343eeb1760",
+  "agentVersion": "1.0.1",
+  "packages": [
+    {
+      "file": "sharepoint/solution/ms-employee-hub.sppkg",
+      "bytes": 3256803,
+      "sha256": "b0facd6236b239dc8cfcf93fa032609607616f9b68759e98bd5a088557acfa3d"
+    },
+    {
+      "file": "teams/employee-hub.zip",
+      "bytes": 10781,
+      "sha256": "278f8fb28a719ce481d59f6037d8a0a76dec169604fd7ae3792d44c897980183"
+    },
+    {
+      "file": "release/teams/employee-hub-hub.zip",
+      "bytes": 4258,
+      "sha256": "8752ad4e300a50b464522b36ce7baefd2a47f66dbf2591d419531f4b7e3f07f7"
+    },
+    {
+      "file": "release/teams/employee-hub-company.zip",
+      "bytes": 5881,
+      "sha256": "abfe6bf5986f233bf972d8e9f691ac639eae339337d3732db7e23cf9e82e1111"
+    },
+    {
+      "file": "release/teams/employee-hub-hr.zip",
+      "bytes": 7341,
+      "sha256": "a9ec31b0a11474078bd143ff1c1c98fa9d42b70e3a32ab893cbd0d810517ffdb"
+    },
+    {
+      "file": "release/teams/employee-hub-tech.zip",
+      "bytes": 6162,
+      "sha256": "1f83a914bf7db8cf8b5f6426b1dfea5633fd88334d236dc7e3988825d1c16f2f"
+    },
+    {
+      "file": "release/teams/employee-hub-business.zip",
+      "bytes": 5032,
+      "sha256": "cb42e2c1036d881f41089b9002c678968552f427eb8de7426451d573c131b2e7"
+    },
+    {
+      "file": "release/cowork/employee-hub-local-review.zip",
+      "bytes": 8642,
+      "sha256": "1c7d6f2ff5e5094444bb8bee116f862ef5d62530a1fbc25d7ad56dba33678054"
+    }
+  ],
+  "toolCount": 30,
+  "webPartCount": 34,
+  "configuredBundles": [
+    {
+      "name": "employee-hub-copilot",
+      "exports": 30
+    },
+    {
+      "name": "employee-hub-webparts",
+      "exports": 34
+    }
+  ],
+  "largestRawJavaScript": {
+    "name": "ClientSideAssets/chunk.hub-hr_c7760a61adcf0dc3baf4.js",
+    "bytes": 122794
+  },
+  "media": [
+    {
+      "file": "ClientSideAssets/business-1280.png",
+      "sha256": "d1c134797125e5c823ae3c1e52ba36a40d2e021b8d359a7238b97e182b25bcfd"
+    },
+    {
+      "file": "ClientSideAssets/campaign-ring_bc6ed51774acbb5e1a1f.png",
+      "sha256": "3a8c0312eff7e520f7d9aa19771e5a5ed15ec8a6edafd75c1028258459def84c"
+    },
+    {
+      "file": "ClientSideAssets/company-1280.png",
+      "sha256": "80c920a7dbc5b762c40cb53e8beaaeacf3f146264ac4475f0e3fc14a51010793"
+    },
+    {
+      "file": "ClientSideAssets/company-edition_bbf0fd623c326e8274e9.jpg",
+      "sha256": "ca74462ad314557eb931f10e939e751e7eb58cd0704fb04ec5197d05ed9427ff"
+    },
+    {
+      "file": "ClientSideAssets/company-cover_a88adb6f159a1b386c56.jpg",
+      "sha256": "e7b5a4e06908a01b0396a68a7e666298dbfef9c65fc52b7d221a6de035ff1a0a"
+    },
+    {
+      "file": "ClientSideAssets/company-inset_4f743a05b70ea8dc9718.jpg",
+      "sha256": "dc6aeb656a368a50a52a476abbc839962dd80acf4905199f8f2d40d59cce7711"
+    },
+    {
+      "file": "ClientSideAssets/company-perspective_4e6c12bab32016e73a52.jpg",
+      "sha256": "ec35d5d01c94433003e12b455aada43cd92fb19516909cf3c59ba195ff19bfd8"
+    },
+    {
+      "file": "ClientSideAssets/device-headphones_c781c3423f9fdc685e30.png",
+      "sha256": "e7c26d433340b1706f20c733558da412cbf70b1a95048d51a80eb0ed2c0a02c9"
+    },
+    {
+      "file": "ClientSideAssets/device-laptop_34bee2297e450542c898.png",
+      "sha256": "aac7c77a8ca0ab0cf7843a05f7bf03d5183e54e90a479486d18cb551b9617550"
+    },
+    {
+      "file": "ClientSideAssets/device-workplace_3f164f4b5e611b4dfeaf.jpg",
+      "sha256": "5a60d8cfb618e162d951bce5db74eaf99a5fb185bd916e67c1268ac055e84e7d"
+    },
+    {
+      "file": "ClientSideAssets/hr-cover_0a95a3e2db2aa4af0372.jpg",
+      "sha256": "6a440164bbf6e8cb637a81be5637d0a9f57092edf80db620f4c59de7de76fa34"
+    },
+    {
+      "file": "ClientSideAssets/hr-1280.png",
+      "sha256": "42c818625e4bd8bdfa75b21cfb9390bd04100b731b41569d056a90b1beee3241"
+    },
+    {
+      "file": "ClientSideAssets/hr-inset_04207a44410b7b814566.jpg",
+      "sha256": "2781f77487b800575b69e61ce8105722993c4965b2921d991fecf2748f43c9c8"
+    },
+    {
+      "file": "ClientSideAssets/hr-flourish_923141833f86f034b157.png",
+      "sha256": "0de5cbe418cbb91421bb2f4ef876d395896416ff0abfa36095f6767f83ed5df7"
+    },
+    {
+      "file": "ClientSideAssets/hr-profiles_b8409bc3ea5463744b0f.jpg",
+      "sha256": "53b55dd9ffe65b786ce0e8c113361947a5917984ca9d02ef99840dcd576ddc79"
+    },
+    {
+      "file": "ClientSideAssets/hr-learning_75ca2623d55937cdeb19.jpg",
+      "sha256": "29d97c6a9ad913137cf76cc948da5cffef4c7c1a86889efdfcca055b741b6b7d"
+    },
+    {
+      "file": "ClientSideAssets/microsoft-logo_d70eba48fbdd36139fef.png",
+      "sha256": "2cec6bfcd6069fc6c56abbeac72389dd29d92294248dddc2a3259682e3254f6a"
+    },
+    {
+      "file": "ClientSideAssets/microsoft-logo-dark_a7eb9bdd44de856ddc48.png",
+      "sha256": "7fd3bda370899990b6caceddfef6da7124275b42968c0c4f1968b51d65f6a450"
+    },
+    {
+      "file": "ClientSideAssets/task-09-inline-760.png",
+      "sha256": "4a91030598412cc96f98f5546093f57211961c9bfd31f734a811c2b2af945421"
+    },
+    {
+      "file": "ClientSideAssets/prism_3314a4204150d3bebd4b.png",
+      "sha256": "aab9b9de2982872601e424a481dc9eaaeccea631f0da7dd28da32ea12ba99c29"
+    },
+    {
+      "file": "ClientSideAssets/tech-1280.png",
+      "sha256": "572157c7d1dfac18efceb654e4980cbc46464a04d3aef6c0d63b146373c54a89"
+    },
+    {
+      "file": "ClientSideAssets/tech-cover_1ec71cebb0b9d28eedc1.jpg",
+      "sha256": "47b1dce211144b02c4c76cdc64906c1ae6942f4efd65d7faaf5f4a176957ebfe"
+    },
+    {
+      "file": "ClientSideAssets/tech-craft_7d351f5b9196aebfcca9.jpg",
+      "sha256": "e98bbd14740c707ae578541456eefc5a6df4e45d53d60591c5b7735e45546b93"
+    },
+    {
+      "file": "ClientSideAssets/tech-profiles_1694604bf78d3f9d72d6.jpg",
+      "sha256": "9ef5e3e2cbbf0dc793d9d46225aaad762a27479b4a9f60c6c854f8c76647e026"
+    }
+  ],
+  "duplicateMediaCount": 0,
+  "starterCount": 12,
+  "scopedPrompts": 30,
+  "uniqueBidirectionalPairs": 30,
+  "noCallCases": 6,
+  "compiledActivations": 130,
+  "unknownRecordCases": 22,
+  "visual": {
+    "fixtureClock": "2026-11-27T09:00:00Z",
+    "renders": 640,
+    "zoomChecks": 64,
+    "images": 81,
+    "inlineHeightExceptions": []
+  },
+  "evidenceHashes": {
+    "review/evidence/candidate.json": "472fe5e1e5626df8719e1e7f58cf00c556b4742e5f82a87824797a1a5c52b48e",
+    "review/evidence/compiled-host.json": "f8bd9457f3237c22c7005e44511d5a5abec886a2b11b5f4efdd84463c3e63629",
+    "review/evidence/visual-matrix.json": "ed9aa3b3ab74025b846548e1fd720293174161d33d18c57fc50edba7f3ee30ab",
+    "release/host-package-audit.json": "6ab3e4ffd446602eb0fe8f88b68e558847b6f10dd5110597cc06aa279470e7f0",
+    "Employee-Hub-Demo-Prompts.md": "b20efea63ec8b092685ce2f83d2bc8c69d3caa0c0821d39510d872f6736c61a5"
+  }
+}

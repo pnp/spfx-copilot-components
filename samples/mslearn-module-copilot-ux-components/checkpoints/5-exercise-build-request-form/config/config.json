@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "request-form-copilot-component": {
+      "components": [
+        {
+          "entrypoint": "./lib/copilotComponents/requestForm/RequestFormCopilotComponent.js",
+          "manifest": "./src/copilotComponents/requestForm/RequestFormCopilotComponent.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {}
+}

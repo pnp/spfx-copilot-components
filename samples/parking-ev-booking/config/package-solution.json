@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "parking-ev-booking-client-side-solution",
+    "id": "d4311336-e899-415e-99f2-30eae2981d74",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "developer": {
+      "name": "Microsoft 365 & Power Platform Community",
+      "websiteUrl": "https://aka.ms/community/home",
+      "privacyUrl": "https://aka.ms/community/home",
+      "termsOfUseUrl": "https://aka.ms/community/home",
+      "mpnId": "M365PNP"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Find and book an office parking bay or EV charger from Copilot."
+      },
+      "longDescription": {
+        "default": "ParkWise shows live-style bay availability, prefills a booking from your request, and lets you review, confirm and release bookings. It runs on demo data in this sample."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "ParkWise Feature",
+        "description": "Activates the ParkWise Copilot components.",
+        "id": "ac8e6ee7-37d8-453c-9e50-ce2ac8a7fb7f",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/parking-ev-booking.sppkg"
+  }
+}

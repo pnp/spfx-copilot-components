@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "91a7cb87-e289-470e-8bf6-a9d0af03f5ff",
+  "alias": "PolicyConflictBoardCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+
+  "capabilities": {
+    "availableDisplayModes": ["inline", "fullscreen"]
+  },
+
+  "tools": [
+    {
+      "name": "PolicyConflictBoardTool",
+      "description": {
+        "default": "Shows contradictions between policies, SOPs, and handbooks as an interactive board: both statements quoted side by side, severity, the newer document, and the practical effect. Owners can record which document is correct, and each decision becomes a fix task in the Policy Conflict Actions list. Use for every request to review, resolve, triage, or act on policy conflicts. The component carries the data and is the answer: do not restate the conflicts in text."
+      },
+      "propertiesSchema": {
+        "id": "$../../../lib/copilotComponents/policyConflictBoard/PolicyConflictBoardCopilotComponentProperties.js:default;"
+      }
+    }
+  ]
+}

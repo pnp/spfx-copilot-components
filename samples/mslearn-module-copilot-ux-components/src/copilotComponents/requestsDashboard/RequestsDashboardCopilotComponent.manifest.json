@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "1800ed45-a006-486b-8cb1-eaf0e7e3df4b",
+  "alias": "RequestsDashboardCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+
+  "capabilities": {
+    "availableDisplayModes": ["inline", "fullscreen"]
+  },
+
+  "tools": [
+    {
+      "name": "show_requests_dashboard",
+      "description": {
+        "default": "Shows a dashboard of IT requests: KPI tiles and a stacked bar chart grouped by status, category, or priority for a time period. Use it for charts, dashboards, breakdowns, \"how many\" questions, or \"by X\" questions."
+      },
+      "propertiesSchema": {
+        "id": "$../../../lib/copilotComponents/requestsDashboard/RequestsDashboardCopilotComponentProperties.js:default;"
+      }
+    }
+  ]
+}

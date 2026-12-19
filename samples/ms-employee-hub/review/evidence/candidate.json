@@ -1,0 +1,691 @@
+{
+  "scope": "Local synthetic review evidence. Source and package evidence are not authenticated host or tenant acceptance.",
+  "generated": "2026-12-01T15:24:30.309Z",
+  "catalog": 30,
+  "webParts": 34,
+  "largestRawJs": {
+    "name": "ClientSideAssets/chunk.hub-hr_c7760a61adcf0dc3baf4.js",
+    "bytes": 122794
+  },
+  "offlineStudioSha256": "6ccf8281e73130b4074f525be41ce5c8dc755fc958b3a7849f8f260689dbf776",
+  "negativeRoutingPairs": 30,
+  "parameterizedExamples": 30,
+  "zoomChecks": 64,
+  "renderCount": 640,
+  "journeys": [
+    "Commercial rehearsal 1: 8/60 → 12/40 → original selected flow → explicit #06 receipt.",
+    "Commercial rehearsal 2: 8/60 → 12/40 → original selected flow → explicit #06 receipt.",
+    "Ticket validation, re-edit, expansion, one explicit submission, exact local tracking and fresh-instance isolation.",
+    "Equipment portraits match through queue, detail, expansion, receipt and history; returning discards the draft, restores focus, and leaves pending status unchanged until confirmation.",
+    "Latest news lists three published stories; keyboard expansion, bookmarking and the full reader retain the chosen story.",
+    "Location-based room search, explicit selection and confirmation, retained full-screen criteria and same-slot conflict on a second search.",
+    "Mandatory learning timeline and recorded section, isolated benefits planning windows, and explicitly revealed, re-masked pay split.",
+    "Personal request history → dated request → confirmation and pending row; manager decision with a retained portrait and updated row. Both return actions sit clear of the content and restore keyboard focus without clearing the assigned queue search.",
+    "Device passport switches both the selected asset and its local campaign/product artwork; laptop on a narrow dark canvas, headset at inline width.",
+    "Explorer lists all 28 components with unique, copyable example prompts; search and preview do not invoke a task.",
+    "Company newsroom saves, scoped search, geographic office-to-room handoff, corporate objectives and 21 inspectable public closing prices.",
+    "Contextual expansion and four primary tabs, logo-to-Home and cross-tab draft protection, four fixed homes, denied Business access and redacted discussion."
+  ],
+  "inlineHeightExceptions": [],
+  "assets": [
+    {
+      "source": "src/shared/media/sources.json",
+      "provenance": "Contributor-confirmed rights on 2026-11-28 to use and redistribute the supplied assets with this sample, including source, packages, screenshots and recordings. No assertion about depicted identities. Publisher verification and tenant deployment approval remain separate.",
+      "sha256": "8a15dad50ec0fad42f2e5ae82db38034511c362cb0958d628511180aaa515bfa"
+    },
+    {
+      "source": "src/shared/business/worldLand.json",
+      "provenance": "Natural Earth public-domain map geometry; see source metadata",
+      "sha256": "be3c5829e558a17f41552280e78a89b96416e804819cf196bd385fd64f5de34e"
+    },
+    {
+      "source": "employee-hub-plugin/artwork.svg",
+      "provenance": "Employee Hub identity family; Fluent UI System Icons, MIT",
+      "sha256": "f9da118d15c094a9f0008721ed3925177b123bd805b5bffb320a600a884b414e"
+    },
+    {
+      "source": "src/shared/media/device-workplace.jpg",
+      "provenance": "microsoft/Humans/CLO25-SCI-Lifestyle-006.jpg (sample asset)",
+      "sha256": "5a60d8cfb618e162d951bce5db74eaf99a5fb185bd916e67c1268ac055e84e7d",
+      "packageMember": "ClientSideAssets/device-workplace_3f164f4b5e611b4dfeaf.jpg"
+    },
+    {
+      "source": "src/shared/media/device-laptop.png",
+      "provenance": "zava-it-concierge/src/shared/assets/products/surface-laptop.png (sample asset)",
+      "sha256": "aac7c77a8ca0ab0cf7843a05f7bf03d5183e54e90a479486d18cb551b9617550",
+      "packageMember": "ClientSideAssets/device-laptop_34bee2297e450542c898.png"
+    },
+    {
+      "source": "src/shared/media/device-headphones.png",
+      "provenance": "microsoft/fluentui-emoji/assets/Headphone/3D/headphone_3d.png (sample asset)",
+      "sha256": "e7c26d433340b1706f20c733558da412cbf70b1a95048d51a80eb0ed2c0a02c9",
+      "packageMember": "ClientSideAssets/device-headphones_c781c3423f9fdc685e30.png"
+    },
+    {
+      "source": "src/shared/media/hr-profiles.jpg",
+      "provenance": "zava-one-hub/assets/media/faces#Johanna-Lorenz, Diego-Siciliani, Joni-Sherman, Lee-Gu, Megan-Bowen, Grady-Archie (sample asset)",
+      "sha256": "53b55dd9ffe65b786ce0e8c113361947a5917984ca9d02ef99840dcd576ddc79",
+      "packageMember": "ClientSideAssets/hr-profiles_b8409bc3ea5463744b0f.jpg"
+    },
+    {
+      "source": "src/shared/media/tech-profiles.jpg",
+      "provenance": "zava-one-hub/assets/media/faces#Nestor-Wilke, Pradeep-Gupta, Isaiah-Langer, Miriam-Graham (sample asset)",
+      "sha256": "9ef5e3e2cbbf0dc793d9d46225aaad762a27479b4a9f60c6c854f8c76647e026",
+      "packageMember": "ClientSideAssets/tech-profiles_1694604bf78d3f9d72d6.jpg"
+    },
+    {
+      "source": "src/shared/media/company-cover.jpg",
+      "provenance": "microsoft/Humans/CLO24-Portraits-008.jpg (sample asset)",
+      "sha256": "e7b5a4e06908a01b0396a68a7e666298dbfef9c65fc52b7d221a6de035ff1a0a",
+      "packageMember": "ClientSideAssets/company-cover_a88adb6f159a1b386c56.jpg"
+    },
+    {
+      "source": "src/shared/media/company-inset.jpg",
+      "provenance": "microsoft/Humans/CLO24-Portraits-088.jpg (sample asset)",
+      "sha256": "dc6aeb656a368a50a52a476abbc839962dd80acf4905199f8f2d40d59cce7711",
+      "packageMember": "ClientSideAssets/company-inset_4f743a05b70ea8dc9718.jpg"
+    },
+    {
+      "source": "src/shared/media/company-edition.jpg",
+      "provenance": "microsoft/Humans/CLO24-Portraits-089.jpg (sample asset)",
+      "sha256": "ca74462ad314557eb931f10e939e751e7eb58cd0704fb04ec5197d05ed9427ff",
+      "packageMember": "ClientSideAssets/company-edition_bbf0fd623c326e8274e9.jpg"
+    },
+    {
+      "source": "src/shared/media/company-perspective.jpg",
+      "provenance": "microsoft/Humans/CLO24-Portraits-086.jpg (sample asset)",
+      "sha256": "ec35d5d01c94433003e12b455aada43cd92fb19516909cf3c59ba195ff19bfd8",
+      "packageMember": "ClientSideAssets/company-perspective_4e6c12bab32016e73a52.jpg"
+    },
+    {
+      "source": "src/shared/media/hr-cover.jpg",
+      "provenance": "microsoft/Humans/CLO24-Portraits-046.jpg (sample asset)",
+      "sha256": "6a440164bbf6e8cb637a81be5637d0a9f57092edf80db620f4c59de7de76fa34",
+      "packageMember": "ClientSideAssets/hr-cover_0a95a3e2db2aa4af0372.jpg"
+    },
+    {
+      "source": "src/shared/media/hr-inset.jpg",
+      "provenance": "microsoft/Humans/CLO24-Portraits-001.jpg (sample asset)",
+      "sha256": "2781f77487b800575b69e61ce8105722993c4965b2921d991fecf2748f43c9c8",
+      "packageMember": "ClientSideAssets/hr-inset_04207a44410b7b814566.jpg"
+    },
+    {
+      "source": "src/shared/media/hr-learning.jpg",
+      "provenance": "microsoft/Humans/CLO24-Portraits-075.jpg (sample asset)",
+      "sha256": "29d97c6a9ad913137cf76cc948da5cffef4c7c1a86889efdfcca055b741b6b7d",
+      "packageMember": "ClientSideAssets/hr-learning_75ca2623d55937cdeb19.jpg"
+    },
+    {
+      "source": "src/shared/media/tech-cover.jpg",
+      "provenance": "microsoft/Humans/CLO25-SCI-Lifestyle-057.jpg (sample asset)",
+      "sha256": "47b1dce211144b02c4c76cdc64906c1ae6942f4efd65d7faaf5f4a176957ebfe",
+      "packageMember": "ClientSideAssets/tech-cover_1ec71cebb0b9d28eedc1.jpg"
+    },
+    {
+      "source": "src/shared/media/tech-craft.jpg",
+      "provenance": "microsoft/Humans/CLO25-SCI-Lifestyle-019.jpg (sample asset)",
+      "sha256": "e98bbd14740c707ae578541456eefc5a6df4e45d53d60591c5b7735e45546b93",
+      "packageMember": "ClientSideAssets/tech-craft_7d351f5b9196aebfcca9.jpg"
+    },
+    {
+      "source": "src/shared/media/hr-flourish.png",
+      "provenance": "microsoft/Flourish_Customized.png (sample asset)",
+      "sha256": "0de5cbe418cbb91421bb2f4ef876d395896416ff0abfa36095f6767f83ed5df7",
+      "packageMember": "ClientSideAssets/hr-flourish_923141833f86f034b157.png"
+    },
+    {
+      "source": "src/shared/media/prism.png",
+      "provenance": "microsoft/Prism_Customized.png (sample asset)",
+      "sha256": "aab9b9de2982872601e424a481dc9eaaeccea631f0da7dd28da32ea12ba99c29",
+      "packageMember": "ClientSideAssets/prism_3314a4204150d3bebd4b.png"
+    },
+    {
+      "source": "src/shared/media/campaign-ring.png",
+      "provenance": "microsoft/FY26 EVP Social Templates/FY26 EVP_ Employee Testimonial Template.pptx#ppt/media/image8.png (sample asset)",
+      "sha256": "3a8c0312eff7e520f7d9aa19771e5a5ed15ec8a6edafd75c1028258459def84c",
+      "packageMember": "ClientSideAssets/campaign-ring_bc6ed51774acbb5e1a1f.png"
+    },
+    {
+      "source": "src/shared/media/microsoft-logo.png",
+      "provenance": "Logos - Microsoft/MSFT_logo_rgb_C-Gray.png (sample asset)",
+      "sha256": "2cec6bfcd6069fc6c56abbeac72389dd29d92294248dddc2a3259682e3254f6a",
+      "packageMember": "ClientSideAssets/microsoft-logo_d70eba48fbdd36139fef.png"
+    },
+    {
+      "source": "src/shared/media/microsoft-logo-dark.png",
+      "provenance": "Logos - Microsoft/MSFT_logo_rgb_C-Wht.png (sample asset)",
+      "sha256": "7fd3bda370899990b6caceddfef6da7124275b42968c0c4f1968b51d65f6a450",
+      "packageMember": "ClientSideAssets/microsoft-logo-dark_a7eb9bdd44de856ddc48.png"
+    }
+  ],
+  "packages": [
+    {
+      "file": "sharepoint/solution/ms-employee-hub.sppkg",
+      "bytes": 3256803,
+      "sha256": "b0facd6236b239dc8cfcf93fa032609607616f9b68759e98bd5a088557acfa3d"
+    },
+    {
+      "file": "teams/employee-hub.zip",
+      "bytes": 10781,
+      "sha256": "278f8fb28a719ce481d59f6037d8a0a76dec169604fd7ae3792d44c897980183"
+    },
+    {
+      "file": "release/teams/employee-hub-hub.zip",
+      "bytes": 4258,
+      "sha256": "8752ad4e300a50b464522b36ce7baefd2a47f66dbf2591d419531f4b7e3f07f7"
+    },
+    {
+      "file": "release/teams/employee-hub-company.zip",
+      "bytes": 5881,
+      "sha256": "abfe6bf5986f233bf972d8e9f691ac639eae339337d3732db7e23cf9e82e1111"
+    },
+    {
+      "file": "release/teams/employee-hub-hr.zip",
+      "bytes": 7341,
+      "sha256": "a9ec31b0a11474078bd143ff1c1c98fa9d42b70e3a32ab893cbd0d810517ffdb"
+    },
+    {
+      "file": "release/teams/employee-hub-tech.zip",
+      "bytes": 6162,
+      "sha256": "1f83a914bf7db8cf8b5f6426b1dfea5633fd88334d236dc7e3988825d1c16f2f"
+    },
+    {
+      "file": "release/teams/employee-hub-business.zip",
+      "bytes": 5032,
+      "sha256": "cb42e2c1036d881f41089b9002c678968552f427eb8de7426451d573c131b2e7"
+    },
+    {
+      "file": "release/cowork/employee-hub-local-review.zip",
+      "bytes": 8642,
+      "sha256": "1c7d6f2ff5e5094444bb8bee116f862ef5d62530a1fbc25d7ad56dba33678054"
+    }
+  ],
+  "screenshots": [
+    {
+      "image": "identity-sheet.png",
+      "width": 1380,
+      "height": 910,
+      "sha256": "25505853f8bb9cc7e006aaeca92315e1be2d416b015aca815e4be62c21ea5296"
+    },
+    {
+      "image": "proof-contact.png",
+      "width": 1440,
+      "height": 1124,
+      "sha256": "2dab7a6b02c076482bdc25ce5fb45ac97c5d6df78012ee4e2382ea7984798495"
+    },
+    {
+      "image": "screens/benefits-checklist.png",
+      "width": 745,
+      "height": 808,
+      "sha256": "6fae43daa0719a822cb6abfcb60271dbff129cb3f4535d1444c99476b241ddf6"
+    },
+    {
+      "image": "screens/business-1280-dark.png",
+      "width": 1280,
+      "height": 840,
+      "sha256": "9be320999635f7fd5609369b36eb7bff69d0aa7496b28bf06fac2ef2a1badb82"
+    },
+    {
+      "image": "screens/business-1280.png",
+      "width": 1280,
+      "height": 840,
+      "sha256": "d1c134797125e5c823ae3c1e52ba36a40d2e021b8d359a7238b97e182b25bcfd"
+    },
+    {
+      "image": "screens/business-390-dark.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "7fb0f688dfab0d207ecfbbe00b5005199fcb177b8ef988f6e3c3ec20d1f1a0a6"
+    },
+    {
+      "image": "screens/business-390.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "f7b68d9ce3b4bb5f6866c8be4fcf0ed3913a38fc614fcedf2044b86427116f4c"
+    },
+    {
+      "image": "screens/company-1280-dark.png",
+      "width": 1280,
+      "height": 840,
+      "sha256": "9bef6efb3554a37c75fae9bc7cc9464b19d7bbdbb8c27d2be669cb989deaafd9"
+    },
+    {
+      "image": "screens/company-1280.png",
+      "width": 1280,
+      "height": 840,
+      "sha256": "80c920a7dbc5b762c40cb53e8beaaeacf3f146264ac4475f0e3fc14a51010793"
+    },
+    {
+      "image": "screens/company-390-dark.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "0694d8926853cf9be7ae87ad838e8f482ca207788058c7753687065e10e3704d"
+    },
+    {
+      "image": "screens/company-390.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "b1b7aae6335b07e47252263eefa5b990385de84c26732aca26d3b7cdcb57795e"
+    },
+    {
+      "image": "screens/device-headset.png",
+      "width": 745,
+      "height": 526,
+      "sha256": "c81d840b3e7719b7f8bb9e65ed82f2e5b198c7c5f276f77189a63d8472ee79df"
+    },
+    {
+      "image": "screens/device-passport-phone.png",
+      "width": 375,
+      "height": 708,
+      "sha256": "ffb9e46636c0c38079b60a862ef8467e8232be21722e1e164ddc604c5c156080"
+    },
+    {
+      "image": "screens/equipment-decision-detail.png",
+      "width": 745,
+      "height": 675,
+      "sha256": "c8e5088402f79ce7e86f8a251bca8d9d334e26bd9224e00b92b215012283a735"
+    },
+    {
+      "image": "screens/hr-1280-dark.png",
+      "width": 1280,
+      "height": 840,
+      "sha256": "26d6c30a75a5a9fa5064c2d73bf11b8209a5ce052790a19cc36ba3124d5a1f69"
+    },
+    {
+      "image": "screens/hr-1280.png",
+      "width": 1280,
+      "height": 840,
+      "sha256": "42c818625e4bd8bdfa75b21cfb9390bd04100b731b41569d056a90b1beee3241"
+    },
+    {
+      "image": "screens/hr-390-dark.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "595f548483b39dc14477d304bd04496d572b94e075b0592d95675c772527f0cc"
+    },
+    {
+      "image": "screens/hr-390.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "dccee2eb8bcd4ae41504034caca665252528b43649b8770898c14adfd43b0057"
+    },
+    {
+      "image": "screens/keynote-receipt.png",
+      "width": 1280,
+      "height": 840,
+      "sha256": "ec943099e2bf0b02ea560631ec8481369014a328e0f296f07b7ddf212d802014"
+    },
+    {
+      "image": "screens/learning-in-progress.png",
+      "width": 745,
+      "height": 788,
+      "sha256": "a1d1a720449ecaa8d4e673b5281197c6c39346646e7b4ebcdddbaa64e75a4077"
+    },
+    {
+      "image": "screens/leave-decision-detail.png",
+      "width": 745,
+      "height": 700,
+      "sha256": "83ba67053e526b70b9fdc15acbf7c8734886c3fa02710ded31ec95219ea6937d"
+    },
+    {
+      "image": "screens/leave-decision-updated.png",
+      "width": 745,
+      "height": 840,
+      "sha256": "e09935b26e7eb330ec7f7584206e709a43090fdf2c5996bec9287f1033437fe4"
+    },
+    {
+      "image": "screens/news-story-open.png",
+      "width": 745,
+      "height": 729,
+      "sha256": "16d4b4af95b97891478f76f307660cbadcc10cacebf2c0875b84da1062fd9c64"
+    },
+    {
+      "image": "screens/pay-split-revealed.png",
+      "width": 745,
+      "height": 825,
+      "sha256": "df4cd57392a7800bee303987125de2540149c0a972fc0bc0870558cdf0e003be"
+    },
+    {
+      "image": "screens/room-receipt.png",
+      "width": 745,
+      "height": 647,
+      "sha256": "81b8f1115d63098013ef209d6be5c154e85d4fbf5ec3ff18b4cbe505049fac65"
+    },
+    {
+      "image": "screens/room-review.png",
+      "width": 745,
+      "height": 681,
+      "sha256": "4976e71bd6c2e49a2b7bd7229ecadc4127bc6ad81ee6d659806359c1245bccc1"
+    },
+    {
+      "image": "screens/room-search-results.png",
+      "width": 745,
+      "height": 483,
+      "sha256": "5877f77a20e033e37f38be9d8e13d40740e1bfc64734f58c9820a6ae1b9767f4"
+    },
+    {
+      "image": "screens/task-01-full-1280.png",
+      "width": 1280,
+      "height": 840,
+      "sha256": "4c6497b62cd290f06e41191108dcf948a32ca8b6365f21ece2160a8dfd319a13"
+    },
+    {
+      "image": "screens/task-01-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "0eaac845b60069b17a358e71d9007f98ad6ddf2bb373d83e6255f35d22db5a97"
+    },
+    {
+      "image": "screens/task-02-full-1280.png",
+      "width": 1280,
+      "height": 840,
+      "sha256": "d4a56615e636c3ef538bb51ca9042f5665fda1cc728f06c03dc02091ef23ad27"
+    },
+    {
+      "image": "screens/task-02-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "557734b7791ca92f19c3ce7ab41952a10299907067d56a79552f3fb7f10fab2a"
+    },
+    {
+      "image": "screens/task-03-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "a70e1901fca2e4818475198a40416111e6cc6ce4afe3578b246a5c2584420f3c"
+    },
+    {
+      "image": "screens/task-04-full-1280.png",
+      "width": 1280,
+      "height": 840,
+      "sha256": "c8c06ada8106df4c7ac4c404449fe002a4060598194e55c2a1904108567bbdd6"
+    },
+    {
+      "image": "screens/task-04-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "224639a33773f7ea05957b3dc27f9f954812cfdb8dcb52852dfae30e622d6da5"
+    },
+    {
+      "image": "screens/task-05-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "83e8485df1a573e51ed8289ed6f53283a84a8e681c4d6eafee6039affb6cfcbf"
+    },
+    {
+      "image": "screens/task-06-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "e2a3975da2e026197572a11a45b4e604be17159ea5e7d479b19097a135a23fb4"
+    },
+    {
+      "image": "screens/task-07-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "bac754956b98a2a12f60b318b793fccfe83a4b4197dc26b78f8aa2fe61a22d57"
+    },
+    {
+      "image": "screens/task-08-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "975cb30288992a0a18fbf138db9784e56f5e4a696e8fa4c65106c43a76c44d78"
+    },
+    {
+      "image": "screens/task-09-full-1280.png",
+      "width": 1280,
+      "height": 840,
+      "sha256": "cdd783191bb7b2150f10270e3db3c30c92a3f22199f87ba7d7edb437be853f5b"
+    },
+    {
+      "image": "screens/task-09-full-390.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "6145cc0c4280c209e008de090d7436df918ea98aa4b0d43b6d0a46dfa2753935"
+    },
+    {
+      "image": "screens/task-09-inline-1280.png",
+      "width": 1280,
+      "height": 840,
+      "sha256": "0ca9bb810dc7d0b7fcef89b40d48689c23373ec35101d6ccc4034487b7e5da85"
+    },
+    {
+      "image": "screens/task-09-inline-390.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "f62bdbc0fcd5c78a7e396e274291bf8163a16e9a3850579b8814ec396e260449"
+    },
+    {
+      "image": "screens/task-09-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "4a91030598412cc96f98f5546093f57211961c9bfd31f734a811c2b2af945421"
+    },
+    {
+      "image": "screens/task-10-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "b39488ecd3b3181416fe14ae8cccb9f825144dfaa588756e6a09c0beb6f84e40"
+    },
+    {
+      "image": "screens/task-11-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "194c2764650b1752bb6e55a8c3d8254513f70f70860f28b0d022f00ffd239d7d"
+    },
+    {
+      "image": "screens/task-12-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "97d78baf71a1ce9960f78dc231c02ea39abb7fc756ef8e7b9cdfabf1ad74ad8f"
+    },
+    {
+      "image": "screens/task-13-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "3d0b302851bdc139370d4a89ac8ad2fb34bf31bfaec06aaa1758f4a4614cb157"
+    },
+    {
+      "image": "screens/task-14-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "16aef8ea8bf7828b1cef250ab3daee63ca98dc679ed06de2d9e5ca5fdf2f7337"
+    },
+    {
+      "image": "screens/task-15-full-1280.png",
+      "width": 1280,
+      "height": 840,
+      "sha256": "2356525e2867b9e9b56b7276b4317954c32c168b81f68570d8158d056da25505"
+    },
+    {
+      "image": "screens/task-15-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "7d00e5147158b433610b7c90aa448c8b2b52d62af81ca0226b38ca298961a05a"
+    },
+    {
+      "image": "screens/task-16-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "675f57d925f7e1cc1c98069f722d19b53b0cd5c73f8b4c927440ccf2ea21de51"
+    },
+    {
+      "image": "screens/task-17-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "32120c793337d44a43f5bf98dd98a10d25acd5aa87029569ece61cb5f144c920"
+    },
+    {
+      "image": "screens/task-18-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "1743da0fb2cb3e17d832746be3eccf7eb689bd781e26280aa4ec870c12483059"
+    },
+    {
+      "image": "screens/task-19-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "da51178ba8afee9657754f60a91582115203a282dd43f8d6979083d4aca0ba11"
+    },
+    {
+      "image": "screens/task-20-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "bda859e78c633fc3371600f1384ba8ff9f9f144f5429771dd2ed8f0fc001c370"
+    },
+    {
+      "image": "screens/task-21-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "c2f8c18b2d381a72268fa6d7b7ebd32352ecc00c90e9175b3cb65cb00c08e58b"
+    },
+    {
+      "image": "screens/task-22-full-1280.png",
+      "width": 1280,
+      "height": 840,
+      "sha256": "c55f1f4470c6d21ad03cd58211e413967039857d90bc015df7cf3aafef3435be"
+    },
+    {
+      "image": "screens/task-22-full-390.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "cf0b0b844c0d1e0e20a51016021ce5753d1b68587569657c565eb582f5742ac1"
+    },
+    {
+      "image": "screens/task-22-inline-1280.png",
+      "width": 1280,
+      "height": 840,
+      "sha256": "c107f5e0adb787d5e7eb9ef706c0110cc2f728c6b6b7b2ad74ed8ccf2f985984"
+    },
+    {
+      "image": "screens/task-22-inline-390.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "fd9b5d85a639a5766e40290975f264f4d9288da07df226bd3bb1e5577f685ba4"
+    },
+    {
+      "image": "screens/task-22-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "6f6d0819eba1d7f9526c36f58752c1e904a095c6e780204acb03d8d778ef5ed2"
+    },
+    {
+      "image": "screens/task-23-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "3bf5b0f679bdb886fd7834a826a6f0ff7b0bcee07ec13af0cf17098186dbc0f2"
+    },
+    {
+      "image": "screens/task-24-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "2e1af22eed976bd89b60844e059b6ff449e5b301fbd704f760e0dddf036ad961"
+    },
+    {
+      "image": "screens/task-25-full-1280.png",
+      "width": 1280,
+      "height": 840,
+      "sha256": "ded1087d71588e09c2a61435f1ec6e80d0c5d312e840c3d472d5e6ffcd3c02fc"
+    },
+    {
+      "image": "screens/task-25-full-390.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "8019b35a5c5474f2399965ac2d1592cc9092f670674bcb7b5c424eb618a527cb"
+    },
+    {
+      "image": "screens/task-25-inline-1280.png",
+      "width": 1280,
+      "height": 840,
+      "sha256": "e028332dc774643669de2ceee68fb66fac9f0e3fadbb7775f6ba5f86edf3b782"
+    },
+    {
+      "image": "screens/task-25-inline-390.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "f12776c9445cb0aceb832ceb78a5d159c50c23d08040c9a9edba5e843b81335a"
+    },
+    {
+      "image": "screens/task-25-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "cb328691b850a747757ee6252f57a1cf78386294329fc8e26906c5864b15f531"
+    },
+    {
+      "image": "screens/task-26-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "b99c23ec16944f7c9e1a96efd39fcdbaa24ef32f5719829684ce4eeb6f7a380a"
+    },
+    {
+      "image": "screens/task-27-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "40ccb39e562b6ad8db2771b9dde8e44bdf2eb81924a831f2a1a6c7f0e15ad12a"
+    },
+    {
+      "image": "screens/task-28-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "2df2a8e9c4d75f5c0a57d26f56db050cd3b6c1aafa4e315746346eb575e3eda4"
+    },
+    {
+      "image": "screens/task-29-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "610a1a08b825354d7f362f954ad0b1bc9d49e6f293f3f77754c8fce7aedbfe80"
+    },
+    {
+      "image": "screens/task-30-inline-760.png",
+      "width": 760,
+      "height": 840,
+      "sha256": "840d25842e58bff5313adab520fd45def34ca516bc2c55756cfeb0ade8119574"
+    },
+    {
+      "image": "screens/tech-1280-dark.png",
+      "width": 1280,
+      "height": 840,
+      "sha256": "8c5f9bedb0026cc411bfe61377a0da9742dc1b4774f8aaecb8c17285b5797c34"
+    },
+    {
+      "image": "screens/tech-1280.png",
+      "width": 1280,
+      "height": 840,
+      "sha256": "572157c7d1dfac18efceb654e4980cbc46464a04d3aef6c0d63b146373c54a89"
+    },
+    {
+      "image": "screens/tech-390-dark.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "05e797a70f55b4599aedebd3bc1d2fefe3c7aef97d0b97cbff7fa8fd1891bc34"
+    },
+    {
+      "image": "screens/tech-390.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "83ba10879c1dc10759e86af9713699176e011d289f71f853bc4fb92a3f471194"
+    },
+    {
+      "image": "screens/time-off-review.png",
+      "width": 745,
+      "height": 594,
+      "sha256": "318bce043a7602fb9ca22d026f3718e67c1a4ba1c11ae5dc78c94340702981d7"
+    },
+    {
+      "image": "screens/time-off-submitted.png",
+      "width": 745,
+      "height": 565,
+      "sha256": "9031697802e70c578426d1548681f6879d204d95e248c3321a6767ec4608d233"
+    },
+    {
+      "image": "workspace-contact.png",
+      "width": 1440,
+      "height": 1124,
+      "sha256": "98a0f56f56e75f4a1e65443223f3e99e6ccc152bed3c6ac99700823678e861f2"
+    },
+    {
+      "image": "workspace-phone.png",
+      "width": 1440,
+      "height": 950,
+      "sha256": "a64051296280bc2af7d423530b57cebde2093541e59d94de3e0de607fadc6360"
+    }
+  ]
+}
