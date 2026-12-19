@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import zodToJsonSchema from 'zod-to-json-schema';
 
 const propertiesSchema = z.object({
   date: z.string().optional().describe('Optional date to check in ISO format (yyyy-mm-dd).'),
@@ -10,4 +9,4 @@ const propertiesSchema = z.object({
 });
 
 export type IHolidayDetailsProperties = z.infer<typeof propertiesSchema>;
-export default zodToJsonSchema(propertiesSchema);
+export default z.toJSONSchema(propertiesSchema, { target: 'draft-7' });

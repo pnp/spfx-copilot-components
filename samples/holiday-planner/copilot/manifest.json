@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
   "manifestVersion": "1.29",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "id": "b833da2d-ea55-4165-9d0b-0e31d620fb5b",
   "developer": {
     "name": "Harminder Singh",
