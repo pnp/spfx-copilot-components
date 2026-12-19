@@ -38,3 +38,7 @@ obj
 *.scss.ts
 
 *.test.ts
+
+*.sppkg
+
+*.zip

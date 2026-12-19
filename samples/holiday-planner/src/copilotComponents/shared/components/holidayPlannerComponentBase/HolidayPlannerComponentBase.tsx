@@ -6,6 +6,7 @@ import {
 } from '@microsoft/sp-copilot-component';
 
 import { createHolidayDataService } from '../../data/holidayDataService/holidayDataService';
+import { normalizeCountryProperties } from '../../domain/countryName/countryName';
 import { PlannerShell } from '../plannerShell/PlannerShell';
 import type { IHolidaySurfaceProps } from './HolidayPlannerComponentBase.types';
 import type { IHolidayDataService } from '../../data/holidayDataService/holidayDataService.types';
@@ -16,6 +17,8 @@ export abstract class HolidayPlannerComponentBase<TProperties> extends BaseCopil
   private _dataService!: IHolidayDataService;
   private _root?: Root;
   private _propertiesVersion: number = 0;
+  private _rawProperties?: TProperties;
+  private _normalizedProperties?: TProperties;
 
   protected async onInit(): Promise<void> {
     this._dataService = await createHolidayDataService(this.context);
@@ -30,7 +33,7 @@ export abstract class HolidayPlannerComponentBase<TProperties> extends BaseCopil
     const surface = this.renderSurface({
       dataService: this._dataService,
       hostContext: this.hostContext,
-      properties: this.properties as TProperties,
+      properties: this._getNormalizedProperties(),
       propertiesVersion: this._propertiesVersion,
       targetDocument,
       onExpand: async () => {
@@ -50,6 +53,16 @@ export abstract class HolidayPlannerComponentBase<TProperties> extends BaseCopil
   }
 
   protected abstract renderSurface(props: IHolidaySurfaceProps<TProperties>): React.ReactElement;
+
+  // Copilot may say "USA" while the list says "United States of America"; align them to one name.
+  private _getNormalizedProperties(): TProperties {
+    const raw = this.properties as TProperties;
+    if (raw !== this._rawProperties || !this._normalizedProperties) {
+      this._rawProperties = raw;
+      this._normalizedProperties = normalizeCountryProperties(raw);
+    }
+    return this._normalizedProperties;
+  }
 
   protected onHostContextChanged(_diff: Partial<ICopilotComponentHostContext>): void {
     // The base class re-renders when the host theme or display mode changes.

@@ -3,6 +3,7 @@ import type { IHoliday } from '../../shared/domain/holidayTypes';
 export interface IHolidayDetailsState {
   date: string;
   holidayName: string;
+  year?: number;
   country: string;
   region: string;
 }

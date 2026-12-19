@@ -15,6 +15,7 @@ export default class HolidayDetailsCopilotComponent extends HolidayPlannerCompon
         country={props.properties.country}
         region={props.properties.region}
         date={props.properties.date}
+        year={props.properties.year}
         holidayName={props.properties.holidayName}
       />;
     }
