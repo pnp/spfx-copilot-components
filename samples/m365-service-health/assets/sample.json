@@ -27,10 +27,17 @@
       },
       {
         "key": "SPFX-VERSION",
-        "value": "1.24.1"
+        "value": "1.24.2"
       }
     ],
     "thumbnails": [
+      {
+        "name": "copilot_component_rendering.png",
+        "type": "image",
+        "order": 101,
+        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/m365-service-health/assets/copilot_component_rendering.png",
+        "alt": "M365 Service Health component rendered in a Copilot conversation"
+      },
       {
         "name": "full page view.png",
         "type": "image",
@@ -44,14 +51,7 @@
         "order": 100,
         "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/m365-service-health/assets/main%20page.png",
         "alt": "M365 Service Health overview showing current Microsoft 365 service status"
-      },
-      {
-        "name": "copilot_component_rendering.png",
-        "type": "image",
-        "order": 101,
-        "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/m365-service-health/assets/copilot_component_rendering.png",
-        "alt": "M365 Service Health component rendered in a Copilot conversation"
-      }      
+      }  
     ],
     "authors": [
       {
