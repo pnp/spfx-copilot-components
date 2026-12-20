@@ -46,7 +46,7 @@ Expanding a card opens the shared **Holiday Planner dashboard** with a hero summ
 | ------- | ---- | -------- |
 | 1.0.0 | 2026-09-30 | Initial release |
 | 1.0.1 | 2026-11-03 | SPFx version upgrade |
-| 1.0.2 | 2026-12-19 | Bug fixes & SPFx version upgrade |
+| 1.1.9 | 2026-12-20 | Bug fixes & SPFx version upgrade; clear the previous query's year when a new named-holiday query omits it. |
 
 ## Prerequisites
 

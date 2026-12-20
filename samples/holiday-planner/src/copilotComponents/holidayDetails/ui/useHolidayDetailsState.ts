@@ -14,7 +14,7 @@ type HolidayDetailsStateAction =
   | { type: 'countryChanged'; value: string }
   | { type: 'regionChanged'; value: string };
 
-function holidayDetailsStateReducer(
+export function holidayDetailsStateReducer(
   state: IHolidayDetailsState,
   action: HolidayDetailsStateAction
 ): IHolidayDetailsState {
@@ -23,7 +23,7 @@ function holidayDetailsStateReducer(
       return {
         date: action.properties.date || state.date,
         holidayName: action.properties.holidayName || state.holidayName,
-        year: action.properties.year || state.year,
+        year: action.properties.year,
         country: action.properties.country || state.country,
         region: action.properties.region || state.region
       };
