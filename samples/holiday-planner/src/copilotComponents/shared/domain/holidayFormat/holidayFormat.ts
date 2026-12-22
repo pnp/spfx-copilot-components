@@ -1,4 +1,5 @@
 import type { HolidayType, IHoliday } from '../holidayTypes';
+import { isSameCountry } from '../countryName/countryName';
 
 export const HOLIDAY_COUNTRIES = ['India', 'United Kingdom'];
 
@@ -18,7 +19,7 @@ export function holidayCountryValues(holiday: IHoliday): string[] {
 export function holidayMatchesCountry(holiday: IHoliday, country?: string): boolean {
   if (!country) return true;
   const countries = holidayCountryValues(holiday);
-  return countries.some((item) => item === 'Global' || item === country);
+  return countries.some((item) => item === 'Global' || isSameCountry(item, country));
 }
 
 export function holidayCountryLabel(holiday: IHoliday): string {

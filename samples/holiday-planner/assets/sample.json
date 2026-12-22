@@ -11,7 +11,7 @@
       "Expanding a card opens a shared dashboard with calendar tabs, holiday details, and a Vacation Optimizer. Holiday data is read from a SharePoint list under the signed-in user's delegated identity, configured through a tenant storage entity, with demo data as a labelled fallback. The default country resolves from the query, a OneDrive-saved preference, the user's profile, or browser hints, and the pure planning calculations are unit tested."
     ],
     "creationDateTime": "2026-09-24",
-    "updateDateTime": "2026-09-30",
+    "updateDateTime": "2026-12-20",
     "products": [
       "SharePoint",
       "Microsoft Copilot"
@@ -27,7 +27,7 @@
       },
       {
         "key": "SPFX-VERSION",
-        "value": "1.24.1"
+        "value": "1.24.2"
       }
     ],
     "thumbnails": [

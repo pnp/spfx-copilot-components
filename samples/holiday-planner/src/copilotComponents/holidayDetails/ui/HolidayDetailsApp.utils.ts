@@ -8,18 +8,24 @@ export function getHolidayRegions(holidays: IHoliday[], country: string): string
     .map((holiday) => holiday.region as string)));
 }
 
+// A holiday recurs each year: use the requested year, otherwise the next occurrence, otherwise the latest past one.
 export function findNamedHoliday(
   holidays: IHoliday[],
   name: string,
   country: string,
-  region: string
+  region: string,
+  year: number | undefined,
+  today: string
 ): IHoliday | undefined {
   if (!name) return undefined;
-  return holidays.find((holiday) =>
+  const matches = holidays.filter((holiday) =>
     holiday.title.toLowerCase().includes(name.toLowerCase()) &&
     holidayMatchesCountry(holiday, country) &&
-    (region ? !holiday.region || holiday.region === region : !holiday.region)
-  );
+    (region ? !holiday.region || holiday.region === region : !holiday.region) &&
+    (!year || holiday.date.startsWith(`${year}-`))
+  ).sort((left, right) => left.date.localeCompare(right.date));
+  if (year) return matches[0];
+  return matches.find((holiday) => holiday.date >= today) || matches[matches.length - 1];
 }
 
 export function getSurroundingDates(

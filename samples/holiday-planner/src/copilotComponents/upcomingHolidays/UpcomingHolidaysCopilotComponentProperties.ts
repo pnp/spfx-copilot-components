@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import zodToJsonSchema from 'zod-to-json-schema';
 
 const propertiesSchema = z.object({
   view: z.enum(['upcoming', 'year']).optional().describe('Use year for all holidays in a year, including past dates; defaults to the current year when year is omitted. Use upcoming only for future holidays.'),
@@ -13,4 +12,4 @@ const propertiesSchema = z.object({
 });
 
 export type IUpcomingHolidaysProperties = z.infer<typeof propertiesSchema>;
-export default zodToJsonSchema(propertiesSchema);
+export default z.toJSONSchema(propertiesSchema, { target: 'draft-7' });

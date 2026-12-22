@@ -1,5 +1,7 @@
 import type { CopilotComponentContext } from '@microsoft/sp-copilot-component';
 
+import { normalizeCountry } from '../../domain/countryName/countryName';
+
 const TIME_ZONE_COUNTRIES: Record<string, string> = {
   'Asia/Kolkata': 'IN', 'Asia/Calcutta': 'IN', 'Europe/London': 'GB',
   'America/New_York': 'US', 'America/Chicago': 'US', 'America/Denver': 'US',
@@ -10,20 +12,7 @@ const TIME_ZONE_COUNTRIES: Record<string, string> = {
   'Australia/Sydney': 'AU', 'Australia/Melbourne': 'AU', 'Australia/Perth': 'AU', 'Pacific/Auckland': 'NZ'
 };
 
-export function normalizeCountry(value: string): string {
-  const country = value.trim();
-  const aliases: Record<string, string> = {
-    uk: 'GB', gb: 'GB', usa: 'US', us: 'US', ind: 'IN',
-    'united states of america': 'US', 'great britain': 'GB'
-  };
-  const code = aliases[country.toLowerCase()] || (/^[a-z]{2}$/i.test(country) ? country.toUpperCase() : undefined);
-  if (!code) return country;
-  const displayNames = (Intl as typeof Intl & {
-    DisplayNames?: new (locales: string[], options: { type: 'region' }) => { of(region: string): string | undefined };
-  }).DisplayNames;
-  return displayNames ? new displayNames(['en'], { type: 'region' }).of(code) || country
-    : ({ IN: 'India', GB: 'United Kingdom', US: 'United States' } as Record<string, string>)[code] || country;
-}
+export { normalizeCountry };
 
 export function resolveCountry(profileCountry?: string, languages: readonly string[] = [], timeZone?: string): string {
   if (profileCountry?.trim()) return normalizeCountry(profileCountry);
