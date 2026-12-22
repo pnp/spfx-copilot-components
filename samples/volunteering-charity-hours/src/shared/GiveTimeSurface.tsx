@@ -29,7 +29,7 @@ function SurfaceBody(props: { tool: GiveTimeTool; properties: RawArguments }): R
   if (runtime.displayMode === 'fullscreen') {
     const focus = show.request.focus;
     const initialTab: WorkspaceTab =
-      props.tool === 'find' ? 'discover' : props.tool === 'log' ? 'hours' : focus === 'hours' || focus === 'impact' || focus === 'pending' ? 'hours' : 'my';
+      props.tool === 'find' ? 'discover' : props.tool === 'log' ? 'log' : focus === 'hours' || focus === 'impact' || focus === 'pending' ? 'hours' : 'my';
     return <Workspace initialTab={initialTab} find={find} show={show} log={log} />;
   }
   if (props.tool === 'find') return <DiscoverInline initial={find} />;

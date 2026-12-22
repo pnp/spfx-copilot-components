@@ -8,6 +8,7 @@ import { buildHoursDraftSummary, buildReceiptSummary } from '../../domain/modelC
 import { HoursDraft, HoursValidation, LogView, MyVolunteeringModel, TimeType } from '../../domain/types';
 import { formatShortDate } from '../../domain/dates';
 import { MIDDOT, TIME_TYPE_LABELS } from '../format';
+import { GLASS_SURFACE, SURFACE_RADIUS, usePrimaryStyles } from '../theme';
 import { useRuntime, usePublish, useServiceData } from '../runtime';
 import Notice from '../ui/Notice';
 import { LogStatusBadge } from '../ui/StatusBadge';
@@ -28,8 +29,8 @@ const useStyles = makeStyles({
     flexDirection: 'column',
     gap: tokens.spacingVerticalS,
     padding: tokens.spacingHorizontalL,
-    borderRadius: tokens.borderRadiusLarge,
-    backgroundColor: tokens.colorNeutralBackground1,
+    borderRadius: SURFACE_RADIUS,
+    ...GLASS_SURFACE,
     border: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
     boxShadow: tokens.shadow2,
     minWidth: 0
@@ -66,7 +67,7 @@ const isEmptyDraft = (d: HoursDraft): boolean =>
 
 /** What submitting would do to the volunteering-leave allowance. Pending hours are reserved, never used. */
 export const allowanceEffect = (draft: HoursDraft, v: HoursValidation | undefined): string => {
-  if (draft.timeType === 'personalTime') return 'None \u2014 personal time does not use your volunteering allowance.';
+  if (draft.timeType === 'personalTime') return 'None. Personal time does not use your volunteering allowance.';
   if (draft.timeType !== 'volunteeringLeave') return 'Choose volunteering leave or personal time to see the effect.';
   const hours = typeof draft.hours === 'number' && isFinite(draft.hours) ? draft.hours : undefined;
   if (hours === undefined || !v) return 'Reserves these hours from your allowance while pending. They are used only once verified.';
@@ -90,6 +91,7 @@ export function LogDraftPanel(props: {
   showCorrections?: boolean;
 }): React.ReactElement {
   const s = useStyles();
+  const primaryStyles = usePrimaryStyles();
   const runtime = useRuntime();
   const [draft, setDraft] = React.useState<HoursDraft>(props.initial.draft);
   const [stage, setStage] = React.useState<Stage>('edit');
@@ -172,7 +174,7 @@ export function LogDraftPanel(props: {
   const backToEdit = (): void => {
     setStage('edit');
     setFailure(undefined);
-    runtime.announce('Back to editing \u2014 nothing was submitted and your draft is kept.', 'info');
+    runtime.announce('Back to editing. Nothing was submitted and your draft is kept.', 'info');
   };
 
   const release = (): void => {
@@ -235,7 +237,7 @@ export function LogDraftPanel(props: {
 
   if (stage === 'submitting') {
     return (
-      <section className={s.card} aria-label="Log hours" data-testid="log-draft" data-stage="submitting">
+      <section className={s.card} aria-label="Log hours" data-testid="log-draft" data-stage="submitting" tabIndex={-1}>
         <Spinner size="small" label={'Submitting\u2026 please wait'} labelPosition="after" />
       </section>
     );
@@ -244,7 +246,7 @@ export function LogDraftPanel(props: {
   if (stage === 'receipt' && result) {
     const log = result.log;
     return (
-      <section className={s.card} aria-label="Log hours" data-testid="log-draft" data-stage="receipt">
+      <section className={s.card} aria-label="Log hours" data-testid="log-draft" data-stage="receipt" tabIndex={-1}>
         {heading('Hours submitted for verification')}
         <div className={s.receipt} data-testid="receipt">
           <span className={s.receiptId}>Receipt {result.receipt.id}</span>
@@ -255,7 +257,7 @@ export function LogDraftPanel(props: {
           <span className={s.muted} data-testid="receipt-next">Next: a coordinator reviews it. Until then it counts as pending, not verified, and any volunteering leave stays reserved rather than used.</span>
         </div>
         <div className={s.actions}>
-          <Button appearance="primary" icon={<CheckmarkCircleRegular />} onClick={logMore} data-testid="log-more">Log more hours</Button>
+          <Button appearance="primary" className={primaryStyles.primary} icon={<CheckmarkCircleRegular />} onClick={logMore} data-testid="log-more">Log more hours</Button>
         </div>
       </section>
     );
@@ -263,7 +265,7 @@ export function LogDraftPanel(props: {
 
   if ((stage === 'review' || stage === 'failed') && v) {
     return (
-      <section className={s.card} aria-label="Log hours" data-testid="log-draft" data-stage={stage}>
+      <section className={s.card} aria-label="Log hours" data-testid="log-draft" data-stage={stage} tabIndex={-1}>
         {heading(stage === 'failed' ? 'That didn\u2019t go through' : 'Review your hours')}
         {stage === 'failed' && failure ? <Notice tone="error" role="alert" title="Nothing was submitted" testId="log-failure">{failure.message}</Notice> : undefined}
         <dl className={s.facts} data-testid="log-review">
@@ -293,7 +295,7 @@ export function LogDraftPanel(props: {
         ))}
         <div className={s.actions}>
           {stage === 'review' || (failure && failure.retryable) ? (
-            <Button appearance="primary" onClick={() => { confirm().catch(() => undefined); }} data-testid="confirm-hours">
+            <Button appearance="primary" className={primaryStyles.primary} onClick={() => { confirm().catch(() => undefined); }} data-testid="confirm-hours">
               {stage === 'failed' ? 'Try again' : 'Confirm and submit hours'}
             </Button>
           ) : undefined}
@@ -315,7 +317,7 @@ export function LogDraftPanel(props: {
   const empty = isEmptyDraft(draft);
   const maxDate = runtime.today;
   return (
-    <section className={s.card} aria-label="Log hours" data-testid="log-draft" data-stage="edit">
+    <section className={s.card} aria-label="Log hours" data-testid="log-draft" data-stage="edit" tabIndex={-1}>
       {heading('Log volunteering hours')}
       {props.initial.notices.map((n) => (
         <Notice key={n.field + n.message} tone="warning" testId="arg-notice">{n.message}</Notice>
@@ -335,7 +337,7 @@ export function LogDraftPanel(props: {
             <optgroup label="Past activities">
               {(m ? m.logChoices : []).map((c) => (
                 <option key={c.activityId} value={c.activityId} disabled={!c.loggable}>
-                  {c.title + ' \u2014 ' + formatShortDate(c.date) + (c.loggable ? '' : ' (' + (c.reason && c.reason.indexOf('organiser') >= 0 ? 'cancelled by the organiser' : 'you cancelled') + ')')}
+                  {c.title + ': ' + formatShortDate(c.date) + (c.loggable ? '' : ' (' + (c.reason && c.reason.indexOf('organiser') >= 0 ? 'cancelled by the organiser' : 'you cancelled') + ')')}
                 </option>
               ))}
             </optgroup>
@@ -439,7 +441,7 @@ export function LogDraftPanel(props: {
         </div>
       ) : undefined}
       <div className={s.actions}>
-        <Button appearance="primary" disabled={!v || !v.ok} onClick={startReview} aria-describedby="review-disabled-reason" data-testid="review-hours">Review hours</Button>
+        <Button appearance="primary" className={primaryStyles.primary} disabled={!v || !v.ok} onClick={startReview} aria-describedby="review-disabled-reason" data-testid="review-hours">Review hours</Button>
         {!empty ? <Button appearance="secondary" onClick={clearDraft} data-testid="clear-draft">Clear draft</Button> : undefined}
       </div>
       {reason ? <div id="review-disabled-reason" className={s.hint} data-testid="review-disabled-reason">{reason}</div> : undefined}

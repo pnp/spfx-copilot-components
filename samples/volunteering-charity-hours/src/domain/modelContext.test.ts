@@ -21,10 +21,22 @@ declare const Buffer: {
 };
 const DISCOVERY_BROWSING = [
   'GiveTime discovery',
+  'source: GiveTime fictional demo data; no profile or user location is used',
   'scope: all areas; 2026-03-10..2026-05-04; filters: any, virtual=no, team=no, focus=recommended',
   'results: 12 shown of 12 match',
   'virtual: 2; teamFriendly: 3; almostFull: 2; fullWithWaitlist: 2; needsVolunteers: 2; signUpClosed: 1; blocked: 1',
-  'top: 1) OPP-12 Riverside litter pick Sat 2026-03-14 Riverside 10 spaces left; 2) OPP-09 Community garden day Sat 2026-04-11 Riverside 18 spaces left; 3) OPP-05 Dog-walking morning Sun 2026-03-15 Riverside 1 space left',
+  'top: 1) OPP-12 Riverside litter pick Sat 2026-03-14 Riverside 10 spaces left urgent; 2) OPP-09 Community garden day Sat 2026-04-11 Riverside 18 spaces left team-friendly urgent; 3) OPP-05 Dog-walking morning Sun 2026-03-15 Riverside 1 space left; 4) OPP-02 Evening food-bank sorting Wed 2026-04-01 Millbrook 3 spaces left; 5) OPP-08 Digital-skills coaching (online) Fri 2026-04-10 Virtual 6 spaces left team-friendly',
+  'selected: none',
+  'flow: browsing'
+].join('\n');
+
+const DISCOVERY_FILTERED = [
+  'GiveTime discovery',
+  'source: GiveTime fictional demo data; no profile or user location is used',
+  'scope: all areas; 2026-04-01..2026-04-30; filters: any, virtual=yes, team=no, focus=recommended',
+  'results: 1 shown of 1 match',
+  'virtual: 1; teamFriendly: 1; almostFull: 0; fullWithWaitlist: 0; needsVolunteers: 0; signUpClosed: 0; blocked: 0',
+  'top: 1) OPP-08 Digital-skills coaching (online) Fri 2026-04-10 Virtual 6 spaces left team-friendly',
   'selected: none',
   'flow: browsing'
 ].join('\n');
@@ -74,10 +86,39 @@ const bytes = (text: string): number => Buffer.byteLength(text, 'utf8');
 const PRIVATE = /Alex|Morgan|@|https?:|sharepoint|DBS|medical|safeguard|passport|certificate|evidence/i;
 
 describe('model-context exact summaries', () => {
-  it('discovery: exact shape with up to three visible fictional ids and titles', () => {
+  it('discovery: exact shape with visible fictional ids, titles, dates, areas, spaces and team/urgent flags', () => {
     const h = makeHarness(D);
     const page = expectOk(h.engine.searchOpportunities({}));
     expect(buildDiscoverySummary({ page, flow: 'browsing' })).toBe(DISCOVERY_BROWSING);
+  });
+
+  it('filtered discovery: exact shape states the date range, active filters and only matching opportunities', () => {
+    const h = makeHarness(D);
+    const page = expectOk(h.engine.searchOpportunities({ dateFrom: '2026-04-01', dateTo: '2026-04-30', virtualOnly: true }));
+    expect(buildDiscoverySummary({ page, flow: 'browsing' })).toBe(DISCOVERY_FILTERED);
+  });
+
+  it('discovery: states that no profile or user location is used and never names one', () => {
+    const h = makeHarness(D);
+    const text = buildDiscoverySummary({ page: expectOk(h.engine.searchOpportunities({})), flow: 'browsing' });
+    expect(text).toContain('no profile or user location is used');
+    expect(text).not.toMatch(/London|Wimbledon/);
+  });
+
+  it('waitlist receipt: exact shape with an honest position and no booking claim', () => {
+    const h = makeHarness(D);
+    const wait = expectOk(h.engine.joinWaitlist({ opportunityId: 'OPP-03', idempotencyKey: nextKey() }));
+    expect(buildReceiptSummary(wait.receipt)).toBe(
+      [
+        'GiveTime receipt',
+        'id: GT-20260310-1001',
+        'action: joinWaitlist',
+        'subject: OPP-03 Weekend meal-pack',
+        'status: waitlisted',
+        'at: 2026-03-10 09:00',
+        "note: Waitlist position 3 of 3. Not a booking; you'll be offered a place if someone cancels."
+      ].join('\n')
+    );
   });
 
   it('discovery: a selected opportunity and a review flow are reflected, an empty result is stated', () => {
@@ -187,7 +228,7 @@ describe('model-context byte budget (UTF-8)', () => {
       expect(bytes(text)).toBeLessThanOrEqual(budget);
       if (text !== DISCOVERY_BROWSING) expect(text.endsWith(TRUNCATION_MARKER)).toBe(true);
     });
-    expect(buildDiscoverySummary({ page, flow: 'browsing' }, 450)).toContain('top: 1)');
+    expect(buildDiscoverySummary({ page, flow: 'browsing' }, 520)).toContain('top: 1)');
     expect(buildDiscoverySummary({ page, flow: 'browsing' }, 600)).toContain('flow: browsing');
   });
 });
@@ -273,10 +314,10 @@ describe('model-context workflow states', () => {
     ].forEach((selected) => {
       const text = buildDiscoverySummary({ page, flow: 'review', selected });
       const l = lines(text);
-      expect(l).toHaveLength(7);
-      expect(l[5]).toBe('selected: ' + selected.id + ' ' + selected.title);
-      expect(l[6]).toBe('flow: review');
-      expect(text.match(/OPP-\d+/g)).toHaveLength(4);
+      expect(l).toHaveLength(8);
+      expect(l[6]).toBe('selected: ' + selected.id + ' ' + selected.title);
+      expect(l[7]).toBe('flow: review');
+      expect(text.match(/OPP-\d+/g)).toHaveLength(6);
       guard(text);
     });
   });
@@ -395,10 +436,10 @@ describe('model-context privacy', () => {
     expect(text).not.toMatch(/Privet|house/);
   });
 
-  it('only contains opportunity ids and titles for at most three visible fictional opportunities', () => {
+  it('only contains opportunity ids and titles for at most five visible fictional opportunities', () => {
     const h = makeHarness(D);
     const page = expectOk(h.engine.searchOpportunities({}));
     const text = buildDiscoverySummary({ page, flow: 'browsing' });
-    expect(text.match(/OPP-\d+/g)).toHaveLength(3);
+    expect(text.match(/OPP-\d+/g)).toHaveLength(5);
   });
 });

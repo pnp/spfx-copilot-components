@@ -30,16 +30,30 @@ export interface IFilterBarProps {
   /** Every change is routed through the argument normaliser by the parent, so out-of-range dates get a visible notice. */
   onChange: (patch: Partial<SearchRequest>) => void;
   onClear: () => void;
-  /** Inline collapses the secondary filters behind a button; fullscreen shows everything. */
-  collapsible?: boolean;
   vertical?: boolean;
   idPrefix: string;
 }
 
 const useStyles = makeStyles({
   root: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalS, minWidth: 0 },
-  chips: { display: 'flex', flexWrap: 'wrap', gap: tokens.spacingHorizontalXS },
-  chipsVertical: { flexDirection: 'column', alignItems: 'stretch' },
+  bar: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: tokens.spacingHorizontalM, rowGap: tokens.spacingVerticalXS, minWidth: 0 },
+  chips: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '2px',
+    padding: '3px',
+    borderRadius: '12px',
+    backgroundColor: tokens.colorNeutralBackground3,
+    minWidth: 0
+  },
+  seg: { minWidth: 0, color: tokens.colorNeutralForeground2, fontWeight: tokens.fontWeightSemibold },
+  segOn: {
+    backgroundColor: tokens.colorNeutralBackground1,
+    color: tokens.colorBrandForeground1,
+    boxShadow: tokens.shadow4,
+    ':hover': { backgroundColor: tokens.colorNeutralBackground1, color: tokens.colorBrandForeground1 }
+  },
+  chipsVertical: { flexDirection: 'column', alignItems: 'stretch', borderRadius: tokens.borderRadiusLarge },
   groupLabel: { fontSize: tokens.fontSizeBase200, fontWeight: tokens.fontWeightSemibold, color: tokens.colorNeutralForeground2 },
   more: {
     display: 'grid',
@@ -47,57 +61,36 @@ const useStyles = makeStyles({
     gap: tokens.spacingHorizontalM,
     alignItems: 'end',
     padding: tokens.spacingHorizontalM,
-    borderRadius: tokens.borderRadiusMedium,
+    borderRadius: tokens.borderRadiusLarge,
     backgroundColor: tokens.colorNeutralBackground2,
     border: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`
   },
   moreVertical: { gridTemplateColumns: 'minmax(0, 1fr)', padding: 0, backgroundColor: 'transparent', borderTopStyle: 'none', borderRightStyle: 'none', borderBottomStyle: 'none', borderLeftStyle: 'none' },
   toggles: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalXXS },
-  moreRow: {
-    gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
-    padding: 0,
-    backgroundColor: 'transparent',
-    borderTopStyle: 'none',
-    borderRightStyle: 'none',
-    borderBottomStyle: 'none',
-    borderLeftStyle: 'none'
-  },
-  clearCell: { display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: tokens.spacingVerticalXXS },
-  activeCount: { fontSize: tokens.fontSizeBase200, color: tokens.colorNeutralForeground2 },
   row: { display: 'flex', flexWrap: 'wrap', gap: tokens.spacingHorizontalS, alignItems: 'center' }
 });
 
 export default function FilterBar(props: IFilterBarProps): React.ReactElement {
   const s = useStyles();
   const { request, today } = props;
-  const [open, setOpen] = React.useState(!props.collapsible);
+  const [open, setOpen] = React.useState(true);
   const preset = presetOf(request, today);
   const focus: FocusFilter = request.focus || 'recommended';
   const moreId = props.idPrefix + '-more';
   const active =
     (request.area ? 1 : 0) + (request.cause ? 1 : 0) + (request.virtualOnly ? 1 : 0) + (request.teamFriendly ? 1 : 0) + (preset !== 'default' ? 1 : 0);
 
-  const compactRow = !props.collapsible;
-
-  const focusSelect = (
-    <Field label="Show">
-      <Select value={focus} onChange={(_e, d) => props.onChange({ focus: d.value as FocusFilter })} data-testid="filter-focus">
-        {FOCUS_FILTERS.map((f) => (
-          <option key={f} value={f}>{FOCUS_LABELS[f]}</option>
-        ))}
-      </Select>
-    </Field>
-  );
-
   return (
     <div className={s.root} data-testid="filter-bar">
-      {!compactRow ? (
+      <div className={s.bar}>
         <div role="group" aria-label="Focus" className={mergeClasses(s.chips, props.vertical && s.chipsVertical)}>
           {FOCUS_FILTERS.map((f) => (
             <ToggleButton
               key={f}
               size="small"
-              shape="circular"
+              shape="rounded"
+              appearance="transparent"
+              className={mergeClasses(s.seg, focus === f && s.segOn)}
               checked={focus === f}
               onClick={() => props.onChange({ focus: f })}
               data-testid={'focus-' + f}
@@ -106,24 +99,19 @@ export default function FilterBar(props: IFilterBarProps): React.ReactElement {
             </ToggleButton>
           ))}
         </div>
-      ) : undefined}
-      {!compactRow ? (
         <div className={s.row}>
-          {props.collapsible ? (
-            <Button size="small" appearance="secondary" icon={<FilterRegular />} aria-expanded={open} aria-controls={moreId} onClick={() => setOpen(!open)} data-testid="toggle-filters">
-              {open ? 'Hide filters' : 'More filters' + (active > 0 ? ' (' + active + ' on)' : '')}
-            </Button>
-          ) : undefined}
+          <Button size="small" appearance="secondary" shape="rounded" icon={<FilterRegular />} aria-expanded={open} aria-controls={moreId} onClick={() => setOpen(!open)} data-testid="toggle-filters">
+            {open ? 'Hide filters' : 'More filters'}
+          </Button>
           {active > 0 ? (
             <Button size="small" appearance="subtle" onClick={props.onClear} data-testid="clear-filters">
               Clear filters
             </Button>
           ) : undefined}
         </div>
-      ) : undefined}
+      </div>
       {open ? (
-        <div id={moreId} className={mergeClasses(s.more, props.vertical && s.moreVertical, compactRow && s.moreRow)}>
-          {compactRow ? focusSelect : undefined}
+        <div id={moreId} className={mergeClasses(s.more, props.vertical && s.moreVertical)}>
           <Field label="Cause">
             <Select
               value={request.cause || ''}
@@ -178,16 +166,6 @@ export default function FilterBar(props: IFilterBarProps): React.ReactElement {
             <Switch label="Online only" checked={request.virtualOnly === true} onChange={(_e, d) => props.onChange({ virtualOnly: d.checked })} data-testid="filter-virtual" />
             <Switch label="Team-friendly" checked={request.teamFriendly === true} onChange={(_e, d) => props.onChange({ teamFriendly: d.checked })} data-testid="filter-team" />
           </div>
-          {compactRow ? (
-            <div className={s.clearCell}>
-              {active > 0 ? <span className={s.activeCount} data-testid="filters-active">{active} {active === 1 ? 'filter' : 'filters'} on</span> : undefined}
-              {active > 0 ? (
-                <Button size="small" appearance="subtle" onClick={props.onClear} data-testid="clear-filters">
-                  Clear filters
-                </Button>
-              ) : undefined}
-            </div>
-          ) : undefined}
         </div>
       ) : undefined}
     </div>

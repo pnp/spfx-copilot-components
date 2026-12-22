@@ -6,11 +6,13 @@
 
 | Tool | What it opens |
 |---|---|
-| `FindVolunteeringOpportunities` | Volunteering discovery with an impact ring, capacity ribbons, filters, and complete sign-up and waitlist flows |
+| `FindVolunteeringOpportunities` | Volunteering discovery with capacity bars, filters, and complete sign-up and waitlist flows |
 | `ShowMyVolunteering` | My volunteering and Hours & impact: confirmed sign-ups, waitlist positions, verified and pending hours, volunteering allowance, and organiser changes |
 | `LogVolunteeringHours` | A charity-hours log with validation, review, an explicit Confirm and a pending-verification receipt |
 
 Every task is complete **inline**; fullscreen is a richer workspace, not the only place actions work. Tool arguments only **filter or prefill**. Every sign-up, waitlist join or leave, cancellation, organiser-change acknowledgement and hours submission shows a visible review, needs an explicit confirmation and ends with a receipt.
+
+The fullscreen workspace has Discover, My volunteering, Hours & impact and Log hours tabs. **Reset demo** is at the bottom of the component.
 
 > **All opportunities, charities, places, people and hours are fictional demo data.** Changes are kept in the browser session only and are never written to your organisation. The sample is not a volunteering-policy, payroll-giving, donation or leave-approval tool.
 

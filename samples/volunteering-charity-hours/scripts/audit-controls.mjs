@@ -58,9 +58,9 @@ const fullscreenHours = { tool: 'log', mode: 'fullscreen', width: 1440 };
  */
 const WORKFLOW_SURFACES = [
   { id: 'signup-review-inline', tool: 'find', mode: 'inline', width: 340, scope: WF, prepare: openReview('Community garden day'), assert: (l) => (/confirm-write/.test(l) ? /Receipt GT-\d{8}-\d{4}/ : /back|Back/.test(l) ? /no changes made/i : undefined) },
-  { id: 'signup-review-fullscreen', tool: 'find', mode: 'fullscreen', width: 1440, scope: WF, prepare: async (page) => { await btn(cardOf(page, 'Community garden day'), 'View details').click(); await btn(page.locator('[data-testid="detail-panel"]'), 'Review sign-up').click(); await step(page, 'review'); }, assert: (l) => (/confirm-write/.test(l) ? /Receipt GT-\d{8}-\d{4}/ : /Back/.test(l) ? /no changes made/i : undefined) },
+  { id: 'signup-review-fullscreen', tool: 'find', mode: 'fullscreen', width: 1440, scope: WF, prepare: async (page) => { await btn(cardOf(page, 'Community garden day'), 'View details').click(); await btn(page.locator('[data-testid="detail-dialog"]'), 'Review sign-up').click(); await step(page, 'review'); }, assert: (l) => (/confirm-write/.test(l) ? /Receipt GT-\d{8}-\d{4}/ : /Back/.test(l) ? /no changes made/i : undefined) },
   { id: 'signup-receipt-inline', tool: 'find', mode: 'inline', width: 760, scope: WF, prepare: thenConfirm(openReview('Community garden day')), assert: (l) => (/Done/.test(l) ? /Cancel sign-up/ : undefined) },
-  { id: 'signup-receipt-fullscreen', tool: 'find', mode: 'fullscreen', width: 1440, scope: WF, prepare: thenConfirm(async (page) => { await btn(cardOf(page, 'Community garden day'), 'View details').click(); await btn(page.locator('[data-testid="detail-panel"]'), 'Review sign-up').click(); await step(page, 'review'); }), assert: (l) => (/Done/.test(l) ? /Showing details|View details/ : undefined) },
+  { id: 'signup-receipt-fullscreen', tool: 'find', mode: 'fullscreen', width: 1440, scope: WF, prepare: thenConfirm(async (page) => { await btn(cardOf(page, 'Community garden day'), 'View details').click(); await btn(page.locator('[data-testid="detail-dialog"]'), 'Review sign-up').click(); await step(page, 'review'); }), assert: (l) => (/Done/.test(l) ? /View details/ : undefined) },
   { id: 'overlap-hard-block', tool: 'find', mode: 'inline', width: 340, scope: WF, prepare: async (page) => { await btn(cardOf(page, 'Riverside litter pick'), 'Review sign-up').click(); await step(page, 'blocked'); }, assert: () => /Review sign-up/ },
   { id: 'overlap-virtual-warning', tool: 'find', mode: 'inline', width: 340, scope: WF, prepare: async (page) => { await showMore(page); await openReview('Digital-skills coaching (online)')(page); }, assert: (l) => (/checkbox/.test(l) || /I understand/.test(l) ? /Confirm sign-up/ : /Back/.test(l) ? /no changes made/i : undefined) },
   { id: 'waitlist-review-inline', tool: 'find', mode: 'inline', width: 760, args: { focus: 'waitlistOpen' }, scope: WF, prepare: openReview('Weekend meal-pack', 'Join waitlist'), assert: (l) => (/confirm-write/.test(l) ? /Waitlist position \d+ of \d+/ : /Back/.test(l) ? /no changes made/i : undefined) },
@@ -87,11 +87,12 @@ const WORKFLOW_SURFACES = [
 
 const SURFACES = [
   { id: 'inline-discovery', tool: 'find', mode: 'inline', width: 340 },
-  { id: 'inline-discovery-filters-open', tool: 'find', mode: 'inline', width: 760, prepare: (page) => page.locator('[data-testid="toggle-filters"]').click() },
+  { id: 'inline-discovery-filters-collapsed', tool: 'find', mode: 'inline', width: 760, prepare: (page) => page.locator('[data-testid="toggle-filters"]').click() },
   { id: 'inline-impact', tool: 'show', mode: 'inline', width: 340 },
   { id: 'inline-log', tool: 'log', mode: 'inline', width: 760 },
   { id: 'fullscreen-discover', tool: 'find', mode: 'fullscreen', width: 1440 },
-  { id: 'fullscreen-hours-impact', tool: 'log', mode: 'fullscreen', width: 1440 }
+  { id: 'fullscreen-hours-impact', tool: 'show', args: { focus: 'hours' }, mode: 'fullscreen', width: 1440 },
+  { id: 'fullscreen-log', tool: 'log', mode: 'fullscreen', width: 1440 }
 ];
 
 const snapshot = (page) =>
@@ -99,8 +100,8 @@ const snapshot = (page) =>
     JSON.stringify([
       document.body.innerText,
       Array.prototype.map
-        .call(document.querySelectorAll('[aria-pressed],[aria-expanded],[aria-selected],[aria-checked],input,select'), (e) =>
-          [e.getAttribute('aria-pressed'), e.getAttribute('aria-expanded'), e.getAttribute('aria-selected'), e.checked, e.value].join(':')
+        .call(document.querySelectorAll('[aria-pressed],[aria-expanded],[aria-selected],[aria-checked],[aria-current],input,select'), (e) =>
+          [e.getAttribute('data-testid'), e.getAttribute('aria-label') || e.textContent.trim(), e.getAttribute('aria-pressed'), e.getAttribute('aria-expanded'), e.getAttribute('aria-selected'), e.getAttribute('aria-current'), e.checked, e.value].join(':')
         )
         .join('|')
     ])
@@ -187,8 +188,8 @@ const status = (page) => page.locator('[data-testid="status-region"]').innerText
 async function expectText(page, selector, pattern, what) {
   try {
     await page.waitForFunction(
-      ([sel, source]) => new RegExp(source).test((document.querySelector(sel) || {}).textContent || ''),
-      [selector, pattern.source],
+      ([sel, source, flags]) => new RegExp(source, flags).test((document.querySelector(sel) || {}).textContent || ''),
+      [selector, pattern.source, pattern.flags],
       { timeout: 5000 }
     );
   } catch {
@@ -260,10 +261,17 @@ async function flowSteps(harness) {
   // Keyboard-only sign-up from the fullscreen detail panel.
   {
     const { page } = await openState(harness, { tool: 'find', mode: 'fullscreen', width: 1440 });
-    await page.locator('[data-testid="opportunity-card"][aria-label="Community garden day"]').getByRole('button', { name: 'View details' }).focus();
+    const trigger = page.locator('[data-testid="opportunity-card"][aria-label="Community garden day"]').getByRole('button', { name: 'View details' });
+    await trigger.focus();
     await page.keyboard.press('Enter');
-    await expectText(page, '[data-testid="detail-panel"]', /Community garden day/, 'keyboard selection fills the detail panel');
-    await page.locator('[data-testid="detail-panel"]').getByRole('button', { name: 'Review sign-up' }).focus();
+    await expectText(page, '[data-testid="detail-dialog"]', /Community garden day/, 'keyboard selection opens the detail dialog');
+    if (await page.locator('[data-testid="detail-dialog"]').getAttribute('aria-modal') !== 'true') fail('details: dialog is not modal');
+    await page.keyboard.press('Escape');
+    try { await page.locator('[data-testid="detail-dialog"]').waitFor({ state: 'hidden', timeout: 5000 }); }
+    catch { fail('details: Escape did not close the dialog'); }
+    if (!(await trigger.evaluate((el) => document.activeElement === el))) fail('details: focus did not return to the triggering control');
+    await page.keyboard.press('Enter');
+    await page.locator('[data-testid="detail-dialog"]').getByRole('button', { name: 'Review sign-up' }).focus();
     await page.keyboard.press('Enter');
     await expectText(page, '[data-testid="write-flow"]', /Nothing is saved until you confirm/, 'keyboard review');
     const inFlow = await page.evaluate(() => !!document.activeElement && !!document.activeElement.closest('[data-testid="write-flow"]'));
@@ -290,7 +298,7 @@ async function keyboardAndFocus(harness) {
       const { page } = await openState(harness, { ...surface, theme, height: 1000 });
       const reachable = new Set();
       const missingFocus = [];
-      const total = await page.locator(CONTROLS).count();
+      const total = await page.locator(CONTROLS).count() - await page.locator('[role="tab"]:visible[aria-selected="false"]').count();
       for (let i = 0; i < total + 12; i++) {
         await page.keyboard.press('Tab');
         const info = await page.evaluate(() => {
@@ -376,10 +384,126 @@ async function zoom(harness) {
   notes.push('200% zoom equivalent (720px and 380px layout width): no horizontal overflow on any surface');
 }
 
+async function embeddedDialogs(harness) {
+  fs.mkdirSync(evidence, { recursive: true });
+  for (const [width, height] of [[1220, 850], [340, 460]]) {
+    const page = await harness.browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.setContent(`<style>body{margin:0}iframe{border:0;width:100%;height:1600px}</style><iframe src="${harness.base}/?tool=find&mode=fullscreen&theme=dark"></iframe>`);
+    const frame = page.frameLocator('iframe');
+    const card = frame.locator('[data-testid="opportunity-card"][aria-label="Community garden day"]');
+    await card.getByRole('button', { name: 'View details' }).click();
+    const detail = frame.locator('[data-testid="detail-dialog"]');
+    await detail.waitFor({ state: 'visible' });
+    await page.waitForTimeout(500);
+    const assertVisible = async (element, description) => {
+      const box = await element.boundingBox();
+      if (!box || box.x < -1 || box.y < -1 || box.x + box.width > width + 1 || box.y + box.height > height + 1) {
+        fail(`embedded ${width}x${height}: ${description} is outside the visible host viewport: ${JSON.stringify(box)}`);
+      }
+    };
+    await assertVisible(detail, 'details dialog');
+    await assertVisible(detail.getByRole('button', { name: 'Review sign-up' }), 'details action');
+    if (await detail.getAttribute('aria-modal') !== 'true') fail('embedded details is not modal');
+    await page.screenshot({ path: path.join(evidence, `embedded-details-${width}-dark.png`) });
+    await detail.getByRole('button', { name: 'Review sign-up' }).click();
+    const review = frame.locator('[data-testid="review-dialog"]');
+    await review.waitFor({ state: 'visible' });
+    const confirm = review.locator('[data-testid="confirm-write"]');
+    await confirm.waitFor({ state: 'visible' });
+    await page.waitForTimeout(500);
+    await assertVisible(review, 'review dialog');
+    await assertVisible(confirm, 'confirm action');
+    if (await frame.locator('[data-testid="receipt"]').count()) fail('embedded review showed a receipt before confirmation');
+    await page.screenshot({ path: path.join(evidence, `embedded-review-${width}-dark.png`) });
+    await page.evaluate(() => window.scrollTo(0, 500));
+    await page.waitForTimeout(500);
+    await assertVisible(review, 'review dialog after host scroll');
+    await assertVisible(confirm, 'confirm action after host scroll');
+    await confirm.click();
+    await frame.locator('[data-testid="receipt"]').waitFor({ state: 'visible' });
+    await review.getByRole('button', { name: 'Done' }).click();
+    if (errors.length) fail(`embedded ${width}x${height}: ` + errors.join(' | '));
+    await page.close();
+  }
+  notes.push('Tall cross-origin embedded host: details, review, actions, scrolling and receipt verified at 1220x850 and 340x460');
+  await inlineScrollStable(harness);
+}
+
+async function inlineScrollStable(harness) {
+  const page = await harness.browser.newPage({ viewport: { width: 760, height: 500 }, reducedMotion: 'reduce' });
+  await page.setContent(`<style>body{margin:0}iframe{border:0;width:100%;height:560px;display:block;margin-top:200px;margin-bottom:900px}</style><iframe src="${harness.base}/?tool=find&mode=inline&theme=dark"></iframe>`);
+  const frame = page.frameLocator('iframe');
+  await frame.locator('[data-testid="opportunity-card"]').first().getByRole('button', { name: 'Show details' }).click();
+  const detail = frame.locator('[data-testid="detail-dialog"]');
+  await detail.waitFor({ state: 'visible' });
+  const heights = [];
+  for (const y of [0, 150, 300, 450, 600]) {
+    await page.evaluate((top) => window.scrollTo(0, top), y);
+    await page.waitForTimeout(500);
+    heights.push(Math.round((await detail.boundingBox()).height));
+  }
+  if (Math.max(...heights) - Math.min(...heights) > 2) fail(`inline details panel height changes while the host scrolls: ${heights.join(', ')}`);
+  await page.close();
+  notes.push(`Inline details panel keeps a stable height while the host scrolls (${heights[0]}px)`);
+}
+
 const harness = await startHarness();
 const started = Date.now();
 try {
+  {
+    const { page } = await openState(harness, { tool: 'find', mode: 'fullscreen', width: 1440 });
+    const nav = page.getByRole('tablist', { name: 'GiveTime workspace' });
+    const firstCard = page.locator('[data-testid="opportunity-card"]').filter({ has: page.getByRole('button', { name: 'Review sign-up', exact: true }) }).first();
+    const radius = async (control) => control.evaluate((el) => getComputedStyle(el).borderRadius);
+    const buttonRadii = await Promise.all([
+      radius(firstCard.getByRole('button', { name: 'Review sign-up', exact: true })),
+      radius(firstCard.getByRole('button', { name: 'View details', exact: true })),
+      radius(page.getByRole('button', { name: 'Hide filters', exact: true }))
+    ]);
+    if (new Set(buttonRadii).size !== 1) fail('Button radii do not match: ' + buttonRadii.join(', '));
+    for (const [title, action] of [
+      ['Community garden day', 'Review sign-up'],
+      ['Homework mentoring (online)', 'Cancel sign-up'],
+      ['Reading buddies', 'Leave waitlist'],
+      ['Weekend meal-pack', 'Join waitlist']
+    ]) {
+      await btn(cardOf(page, title), 'View details').click();
+      const dialog = page.locator('[data-testid="detail-dialog"]');
+      const content = dialog.locator('[data-testid="detail-panel"] dl');
+      const button = btn(dialog, action);
+      await content.locator('dd').last().scrollIntoViewIfNeeded();
+      const gap = await button.evaluate((el, contentElement) => el.getBoundingClientRect().top - contentElement.getBoundingClientRect().bottom, await content.elementHandle());
+      if (gap < 12) fail(`Details ${action} has only ${gap}px spacing after content`);
+      await dialog.getByRole('button', { name: 'Close details' }).click();
+    }
+    for (const [label, expected] of [['Team-friendly', 'focus-team'], ['Waitlist open', 'focus-waitlistOpen'], ['Recommended', 'focus-recommended']]) {
+      await page.getByRole('button', { name: label, exact: true }).click();
+      await page.waitForFunction((id) => document.querySelector(`[data-testid="${id}"]`)?.getAttribute('aria-pressed') === 'true', expected);
+    }
+    for (const [label, selector] of [['My volunteering', '#panel-my [data-testid="upcoming-card"]'], ['Hours & impact', '#panel-hours [data-testid="impact-card"]'], ['Log hours', '#panel-hours [data-testid="log-draft"]']]) {
+      await nav.getByRole('tab', { name: label, exact: true }).click();
+      await page.locator(selector).waitFor({ state: 'visible' });
+      if (await nav.getByRole('tab', { name: label, exact: true }).getAttribute('aria-selected') !== 'true') fail('Tab ' + label + ' was not selected');
+    }
+    if (await page.locator('#panel-hours [data-testid="impact-card"]').isVisible() || await page.locator('#panel-hours [data-testid="logs-card"]').isVisible()) fail('Log hours should show the draft without the overview');
+    const draft = page.locator('#panel-hours [data-testid="log-draft"]');
+    const box = await draft.boundingBox();
+    if (!box || box.y >= page.viewportSize().height || box.y + box.height <= 0) fail('Log hours draft is outside the viewport');
+    await draft.locator('[data-testid="log-hours"]').fill('2');
+    await nav.getByRole('tab', { name: 'Hours & impact', exact: true }).click();
+    if (!(await page.locator('#panel-hours [data-testid="impact-card"]').isVisible()) || !(await page.locator('#panel-hours [data-testid="logs-card"]').isVisible())) fail('Hours & impact should show the overview');
+    await nav.getByRole('tab', { name: 'Log hours', exact: true }).click();
+    if (await draft.locator('[data-testid="log-hours"]').inputValue() !== '2') fail('Hours draft was lost when switching menu items');
+    await nav.getByRole('tab', { name: 'Discover', exact: true }).click();
+    await page.locator('#panel-discover').waitFor({ state: 'visible' });
+    await page.locator('[data-testid="demo-banner"]').getByRole('button', { name: 'Reset demo' }).waitFor({ state: 'visible' });
+    notes.push('Fullscreen tabs, filters, draft preservation and reset verified');
+    await page.close();
+  }
   await flowSteps(harness);
+  await embeddedDialogs(harness);
   await keyboardAndFocus(harness);
   await axeAudit(harness);
   await reducedMotion(harness);

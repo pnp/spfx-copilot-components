@@ -3,7 +3,7 @@
   "solution": {
     "name": "givetime-volunteering-charity-hours-client-side-solution",
     "id": "1a293406-b315-417c-a1f4-5a97f4b8582d",
-    "version": "1.0.0.0",
+    "version": "1.0.1.0",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "developer": {
@@ -29,7 +29,7 @@
         "title": "GiveTime Feature",
         "description": "The feature that activates the GiveTime Copilot components.",
         "id": "e8c0b337-4ea5-4c7f-b34b-45d5211ab27f",
-        "version": "1.0.0.0"
+        "version": "1.0.1.0"
       }
     ]
   },

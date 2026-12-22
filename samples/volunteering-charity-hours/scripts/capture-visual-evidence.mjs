@@ -9,8 +9,13 @@ import { evidence, openState, startHarness } from './lib-harness.mjs';
 export const STATES = [
   { id: 'inline-discovery', tool: 'find', mode: 'inline' },
   { id: 'inline-impact', tool: 'show', mode: 'inline' },
+  { id: 'inline-log', tool: 'log', mode: 'inline' },
   { id: 'fullscreen-discover', tool: 'find', mode: 'fullscreen' },
-  { id: 'fullscreen-hours-impact', tool: 'log', mode: 'fullscreen' }
+  { id: 'fullscreen-my', tool: 'show', mode: 'fullscreen' },
+  { id: 'fullscreen-hours-impact', tool: 'show', mode: 'fullscreen', args: { focus: 'hours' } },
+  { id: 'fullscreen-log', tool: 'log', mode: 'fullscreen' },
+  { id: 'inline-receipt', tool: 'find', mode: 'inline', receipt: true },
+  { id: 'fullscreen-receipt', tool: 'find', mode: 'fullscreen', receipt: true }
 ];
 export const WIDTHS = [340, 760, 1440];
 export const THEMES = ['light', 'dark'];
@@ -136,8 +141,15 @@ export async function run() {
         for (const width of WIDTHS) {
           const label = state.id + '-' + width + '-' + theme;
           const { page, errors } = await openState(harness, { ...state, theme, width, height: state.mode === 'fullscreen' ? 900 : 1000 });
+          if (state.receipt) {
+            await page.locator('[data-testid="opportunity-card"][aria-label="Community garden day"]').getByRole('button', { name: 'Review sign-up' }).click();
+            await page.locator('[data-testid="write-flow"][data-step="review"]').waitFor();
+            await page.locator('[data-testid="confirm-write"]').click();
+            await page.locator('[data-testid="write-flow"][data-step="receipt"]').waitFor();
+          }
           const file = path.join(evidence, label + '.png');
-          await page.locator('#root').screenshot({ path: file });
+          if (state.receipt && state.mode === 'fullscreen') await page.screenshot({ path: file });
+          else await page.locator('#root').screenshot({ path: file });
           shots.push(path.relative(path.resolve(evidence, '..', '..'), file));
 
           if (errors.length) failures.push(label + ': runtime errors: ' + errors.join(' | '));
@@ -166,7 +178,7 @@ export async function run() {
           });
           if (unnamed.length) failures.push(label + ': controls without an accessible name: ' + unnamed.join(', '));
 
-          const hero = await measureHeroContrast(page);
+          const hero = state.receipt && state.mode === 'fullscreen' ? [] : await measureHeroContrast(page);
           contrast.push({ label, hero });
           hero.forEach((h) => {
             h.text.forEach((t) => {
@@ -181,6 +193,20 @@ export async function run() {
               if (r < 4.5) failures.push(label + ': hero button "' + b.text + '" contrast ' + r + ' < 4.5');
             });
           });
+          await page.close();
+        }
+      }
+      for (const mode of ['inline', 'fullscreen']) {
+        for (const theme of THEMES) {
+          const width = mode === 'inline' ? 340 : 1440;
+          const label = mode + '-details-' + width + '-' + theme;
+          const { page, errors } = await openState(harness, { tool: 'find', mode, theme, width, height: 900 });
+          await page.locator('[data-testid="opportunity-card"][aria-label="Community garden day"]').getByRole('button', { name: mode === 'inline' ? 'Show details' : 'View details' }).click();
+          await page.locator('[data-testid="detail-dialog"]').waitFor();
+          await page.screenshot({ path: path.join(evidence, label + '.png') });
+          shots.push(label + '.png');
+          if (errors.length) failures.push(label + ': runtime errors: ' + errors.join(' | '));
+          if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)) failures.push(label + ': horizontal overflow');
           await page.close();
         }
       }

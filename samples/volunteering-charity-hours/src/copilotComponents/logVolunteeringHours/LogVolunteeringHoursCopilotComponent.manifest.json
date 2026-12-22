@@ -15,7 +15,7 @@
     {
       "name": "LogVolunteeringHours",
       "description": {
-        "default": "Opens GiveTime's hours-logging card with a draft the user must review and confirm. Use when the user wants to record volunteering hours they have already done, for example \"log 3 hours for Saturday's food bank\". Arguments only prefill the draft; nothing is submitted until the user confirms in the card, and submitted hours stay pending until verified. Do not use for future activities (use FindVolunteeringOpportunities), for reviewing logged hours (use ShowMyVolunteering), for leave booking, leave or manager approval, hours verification, background checks, payroll giving, donations or expenses."
+        "default": "Opens GiveTime's hours-logging card with a draft the user must review and confirm. Use when the user wants to record volunteering hours they have already done, for example \"log 3 hours for Saturday's food bank\". Arguments only prefill the draft; nothing is submitted until the user confirms in the card, and submitted hours stay pending until verified. After opening, reply with one short sentence pointing to the card; do not state hours or activities from general knowledge. Do not use for future activities (use FindVolunteeringOpportunities), for reviewing logged hours (use ShowMyVolunteering), for leave booking, leave or manager approval, hours verification, background checks, payroll giving, donations or expenses."
       },
       "propertiesSchema": {
         "id": "$../../../lib/copilotComponents/logVolunteeringHours/LogVolunteeringHoursCopilotComponentProperties.js:default;"

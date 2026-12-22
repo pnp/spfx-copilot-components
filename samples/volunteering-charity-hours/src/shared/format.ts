@@ -26,6 +26,9 @@ export const EN_DASH = '\u2013';
 export const EM_DASH = '\u2014';
 export const MIDDOT = '\u00b7';
 
+/** Present service copy without em dashes while leaving the underlying data unchanged. */
+export const displayText = (value: string): string => value.replace(/\s*\u2014\s*/g, ': ');
+
 export const timeRange = (start: string, end: string): string => start + EN_DASH + end;
 
 export const whenLabel = (v: { date: string; start: string; end: string }): string =>
@@ -45,7 +48,7 @@ export const CAUSE_LABELS: Record<Cause, string> = {
 
 export const FOCUS_LABELS = {
   recommended: 'Recommended',
-  weekend: 'This weekend',
+  weekend: 'Weekend',
   team: 'Team-friendly',
   urgentNeed: 'Urgent need',
   waitlistOpen: 'Waitlist open'
@@ -59,8 +62,8 @@ export const primaryStatus = (v: OpportunityView): StatusTag => {
     return { key: 'onWaitlist', text: 'On waitlist ' + MIDDOT + ' position ' + (v.userWaitlistPosition || '?') + ' of ' + v.waitlistTotal, tone: 'info' };
   }
   if (v.signUpState === 'closed') return { key: 'closed', text: 'Sign-up closed', tone: 'neutral' };
-  if (v.signUpState === 'waitlistOpen') return { key: 'waitlistOpen', text: 'Full ' + EM_DASH + ' waitlist open', tone: 'warning' };
-  if (v.signUpState === 'full') return { key: 'fullNoWaitlist', text: 'Full ' + EM_DASH + ' no waitlist', tone: 'danger' };
+  if (v.signUpState === 'waitlistOpen') return { key: 'waitlistOpen', text: 'Full, waitlist open', tone: 'warning' };
+  if (v.signUpState === 'full') return { key: 'fullNoWaitlist', text: 'Full, no waitlist', tone: 'danger' };
   if (v.capacityState === 'almostFull') return { key: 'almostFull', text: 'Almost full', tone: 'warning' };
   if (v.needsVolunteers) return { key: 'needsVolunteers', text: 'Needs volunteers', tone: 'brand' };
   return { key: 'open', text: 'Spaces left', tone: 'success' };
@@ -88,7 +91,7 @@ export const capacityLines = (v: OpportunityView): CapacityLines => {
   let remaining: string;
   if (v.signUpState === 'cancelled') remaining = 'Cancelled';
   else if (v.capacityState === 'full' || v.capacityState === 'overCapacity') {
-    remaining = v.waitlistOpen ? 'Full ' + EM_DASH + ' waitlist open (' + v.waitlistTotal + ' waiting)' : 'Full ' + EM_DASH + ' no waitlist';
+    remaining = v.waitlistOpen ? 'Full, waitlist open (' + v.waitlistTotal + ' waiting)' : 'Full, no waitlist';
   } else remaining = plural(v.spacesLeft, 'space') + ' left';
   const short = v.minimum - v.taken;
   const minimum = v.needsVolunteers

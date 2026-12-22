@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Button, Spinner, makeStyles, tokens } from '@fluentui/react-components';
+import { Button, DialogActions, DialogContent, Spinner, makeStyles, tokens } from '@fluentui/react-components';
 import { ArrowRightRegular, FullScreenMaximizeRegular } from '@fluentui/react-icons';
 
 import { ArgNotice, NormalisedFind, normaliseFindArguments } from '../../domain/normalise';
@@ -7,11 +7,12 @@ import { SearchRequest } from '../../domain/query';
 import { buildDiscoverySummary, buildReceiptSummary, DiscoveryFlow } from '../../domain/modelContext';
 import { AreaName, OpportunityPage, OpportunityView, Receipt } from '../../domain/types';
 import { detailRows } from '../details';
-import { MIDDOT, availabilityCounts, plural, timeRange } from '../format';
+import { MIDDOT, timeRange } from '../format';
+import { GLASS_SURFACE, SURFACE_RADIUS, usePrimaryStyles } from '../theme';
 import { formatShortDate } from '../../domain/dates';
 import { AsyncHandle, useRuntime, usePublish, useServiceData } from '../runtime';
 import FilterBar from '../ui/FilterBar';
-import Hero, { HeroButton, IHeroChip } from '../ui/Hero';
+import Hero, { HeroButton } from '../ui/Hero';
 import Notice from '../ui/Notice';
 import OpportunityCard from '../ui/OpportunityCard';
 import { StatusBadge } from '../ui/StatusBadge';
@@ -102,7 +103,7 @@ export function useDiscover(initial: NormalisedFind, active: boolean = true): Di
       setRequest({});
       setNotices([]);
       setPhase('browsing');
-      runtime.announce('Filters cleared \u2014 showing recommended opportunities for the next 8 weeks.', 'info');
+      runtime.announce('Filters cleared. Showing recommended opportunities for the next 8 weeks.', 'info');
     },
     pickArea: (area) => {
       apply({ area, locationLabel: undefined });
@@ -149,8 +150,8 @@ const useStyles = makeStyles({
     flexDirection: 'column',
     gap: tokens.spacingVerticalM,
     padding: tokens.spacingHorizontalL,
-    borderRadius: tokens.borderRadiusLarge,
-    backgroundColor: tokens.colorNeutralBackground1,
+    borderRadius: SURFACE_RADIUS,
+    ...GLASS_SURFACE,
     border: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
     boxShadow: tokens.shadow4,
     minWidth: 0
@@ -164,49 +165,35 @@ const useStyles = makeStyles({
   detailLabel: { fontSize: tokens.fontSizeBase200, color: tokens.colorNeutralForeground2, fontWeight: tokens.fontWeightSemibold, textTransform: 'uppercase', letterSpacing: '0.03em' },
   detailValue: { margin: 0, fontSize: tokens.fontSizeBase300, color: tokens.colorNeutralForeground1, overflowWrap: 'anywhere' },
   tags: { display: 'flex', flexWrap: 'wrap', gap: tokens.spacingHorizontalXS },
+  dialogContent: { overflowY: 'auto', minHeight: 0 },
+  detailActions: { marginTop: tokens.spacingVerticalL },
   placeholder: { color: tokens.colorNeutralForeground2, fontSize: tokens.fontSizeBase300 }
 });
-
-export function heroChips(page: OpportunityPage): IHeroChip[] {
-  const c = page.counts;
-  const chips: IHeroChip[] = [];
-  if (c.virtual > 0) chips.push({ id: 'virtual', text: c.virtual + ' online' });
-  if (c.teamFriendly > 0) chips.push({ id: 'team', text: c.teamFriendly + ' team-friendly' });
-  if (c.almostFull > 0) chips.push({ id: 'almost', text: c.almostFull + ' almost full' });
-  if (c.fullWithWaitlist > 0) chips.push({ id: 'waitlist', text: c.fullWithWaitlist + ' waitlist open' });
-  if (c.needsVolunteers > 0) chips.push({ id: 'needs', text: c.needsVolunteers + ' need volunteers' });
-  return chips;
-}
 
 export function DiscoverHero(props: { c: DiscoverController; compact?: boolean }): React.ReactElement {
   const runtime = useRuntime();
   const page = props.c.page.data;
-  const title = !page ? 'Finding opportunities\u2026' : page.total === 0 ? 'No opportunities match' : plural(page.total, 'opportunity', 'opportunities');
   const subtitle = !page ? 'Checking what is open for you.' : page.scope.sentence;
-  const avail = page ? availabilityCounts(page.items) : undefined;
-  const facts = !props.compact && avail && page && page.total > 0
+  const facts = page
     ? [
-        { label: 'Can sign up now', value: String(avail.joinable) },
-        { label: 'Waitlist open', value: String(avail.waitlist) },
-        { label: 'Already yours', value: String(avail.yours) },
-        { label: 'Not available', value: String(avail.unavailable) }
+        { label: 'Opportunities', value: String(page.total) },
+        { label: 'Team-friendly', value: String(page.counts.teamFriendly) },
+        { label: 'Needs people', value: String(page.counts.needsVolunteers) }
       ]
     : undefined;
   return (
     <Hero
       eyebrow="GiveTime"
-      title={title}
+      title="GiveTime"
+      titleInHeader
       subtitle={subtitle}
-      chips={page ? heroChips(page) : undefined}
       facts={facts}
       factsLabel="Of the opportunities listed"
       compact={props.compact}
       headingRef={props.c.headingRef}
       actions={
         runtime.requestFullscreen ? (
-          <HeroButton icon={<FullScreenMaximizeRegular />} onClick={runtime.requestFullscreen}>
-            Open full workspace
-          </HeroButton>
+          <HeroButton icon={<FullScreenMaximizeRegular />} onClick={runtime.requestFullscreen} aria-label="Open full workspace" title="Open full workspace" />
         ) : undefined
       }
     />
@@ -243,6 +230,7 @@ export function DiscoverNotices(props: { c: DiscoverController }): React.ReactEl
 
 export function DiscoverEmpty(props: { c: DiscoverController }): React.ReactElement | undefined {
   const s = useStyles();
+  const primaryStyles = usePrimaryStyles();
   const { c } = props;
   const page = c.page.data;
   if (!page || page.items.length > 0) return undefined;
@@ -252,7 +240,7 @@ export function DiscoverEmpty(props: { c: DiscoverController }): React.ReactElem
       <Notice tone="info" title="Nothing matches yet">{e ? e.message : 'No opportunities match these filters.'}</Notice>
       <div className={s.actions}>
         {e && e.widenTo ? (
-          <Button appearance="primary" onClick={() => c.widen(e.widenTo as { dateFrom: string; dateTo: string })} data-testid="widen">
+          <Button appearance="primary" className={primaryStyles.primary} onClick={() => c.widen(e.widenTo as { dateFrom: string; dateTo: string })} data-testid="widen">
             {'Widen to ' + e.widenTo.label}
           </Button>
         ) : undefined}
@@ -318,14 +306,14 @@ export function DiscoverInline(props: { initial: NormalisedFind }): React.ReactE
         </div>
       ) : (
         <>
-          <FilterBar request={c.request} today={runtime.today} onChange={c.change} onClear={c.clear} collapsible idPrefix="inline" />
+          <FilterBar request={c.request} today={runtime.today} onChange={c.change} onClear={c.clear} idPrefix="inline" />
           <DiscoverNotices c={c} />
           <LoadState handle={c.page} what="opportunities" />
           <DiscoverEmpty c={c} />
           {c.page.status === 'ready' && items.length > 0 ? (
             <ul className={s.list} aria-label="Volunteering opportunities">
               {visible.map((v) => (
-                <OpportunityCard key={v.id} opportunity={v} onFlow={c.startFlow} expandable />
+                <OpportunityCard key={v.id} opportunity={v} onFlow={c.startFlow} renderDetails={(close) => <OpportunityDetail opportunity={v} c={c} close={close} />} />
               ))}
             </ul>
           ) : undefined}
@@ -346,22 +334,25 @@ export function DiscoverInline(props: { initial: NormalisedFind }): React.ReactE
 }
 
 /** The detail panel: everything a person needs before they sign up. */
-export function OpportunityDetail(props: { opportunity: OpportunityView; c: DiscoverController }): React.ReactElement {
+export function OpportunityDetail(props: { opportunity: OpportunityView; c: DiscoverController; close: () => void }): React.ReactElement {
   const s = useStyles();
+  const primaryStyles = usePrimaryStyles();
   const v = props.opportunity;
   const { c } = props;
   const status = primaryStatus(v);
   const rows = detailRows(v);
-  const flow = (kind: FlowKind): void => c.startFlow(kind, v);
+  const flow = (kind: FlowKind): void => { props.close(); c.startFlow(kind, v); };
   let action: React.ReactElement | undefined;
   if (v.userState === 'confirmed') action = <Button appearance="secondary" onClick={() => flow('cancel')}>Cancel sign-up</Button>;
   else if (v.userState === 'waitlisted') action = <Button appearance="secondary" onClick={() => flow('leaveWaitlist')}>Leave waitlist</Button>;
-  else if (v.eligible && v.signUpState === 'open') action = <Button appearance="primary" onClick={() => flow('signUp')}>Review sign-up</Button>;
-  else if (v.eligible && v.signUpState === 'waitlistOpen') action = <Button appearance="primary" onClick={() => flow('joinWaitlist')}>Join waitlist</Button>;
+  else if (v.eligible && v.signUpState === 'open') action = <Button appearance="primary" className={primaryStyles.primary} onClick={() => flow('signUp')}>Review sign-up</Button>;
+  else if (v.eligible && v.signUpState === 'waitlistOpen') action = <Button appearance="primary" className={primaryStyles.primary} onClick={() => flow('joinWaitlist')}>Join waitlist</Button>;
   return (
-    <section className={s.panel} aria-label={'Details for ' + v.title} data-testid="detail-panel">
-      <h3 className={s.detailTitle}>{v.title}</h3>
+    <>
+    <DialogContent className={s.dialogContent}>
+    <section className={s.stack} aria-label={'Details for ' + v.title} data-testid="detail-panel">
       <span className={s.detailMeta}>{v.charityName} {MIDDOT} {formatShortDate(v.date)} {MIDDOT} {timeRange(v.start, v.end)}</span>
+      {v.rescheduledFrom ? <span>Rescheduled from {formatShortDate(v.rescheduledFrom.date)} {timeRange(v.rescheduledFrom.start, v.rescheduledFrom.end)}.</span> : undefined}
       <div className={s.tags}>
         <StatusBadge tag={status} />
         {extraTags(v).map((t) => (
@@ -377,8 +368,10 @@ export function OpportunityDetail(props: { opportunity: OpportunityView; c: Disc
           </div>
         ))}
       </dl>
-      {action ? <div className={s.actions}>{action}</div> : undefined}
     </section>
+    </DialogContent>
+    {action ? <DialogActions className={s.detailActions}>{action}</DialogActions> : undefined}
+    </>
   );
 }
 

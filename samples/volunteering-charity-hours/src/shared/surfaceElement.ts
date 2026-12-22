@@ -18,6 +18,7 @@ export function createSurfaceElement(options: {
   targetDocument: Document | undefined;
   session: HostSession;
   requestFullscreen: () => Promise<{ mode: string }>;
+  requestSize?: (width: number, height: number) => Promise<boolean>;
 }): React.ReactElement {
   const { host, session } = options;
   const isFullscreen = host.displayMode === 'fullscreen';
@@ -31,6 +32,7 @@ export function createSurfaceElement(options: {
     onRequestFullscreen: canRequest
       ? async (): Promise<boolean> => (await options.requestFullscreen()).mode === 'fullscreen'
       : undefined,
+    onRequestSize: options.requestSize,
     publish: session.publish,
     publishState: session.publishState,
     retryPublish: session.retry,

@@ -1,12 +1,13 @@
 import * as React from 'react';
-import { Button, Checkbox, Spinner, makeStyles, tokens } from '@fluentui/react-components';
-import { ArrowLeftRegular, CheckmarkCircleRegular } from '@fluentui/react-icons';
+import { Button, Checkbox, Spinner, makeStyles, mergeClasses, tokens } from '@fluentui/react-components';
+import { ArrowLeftRegular, CheckmarkCircleRegular, DismissRegular } from '@fluentui/react-icons';
 
 import { CancelCheck, OpportunityView, Receipt, SignUpCheck } from '../../domain/types';
 import { ServiceFailure, ServiceResult } from '../../domain/IGiveTimeService';
 import { formatShortDate } from '../../domain/dates';
 import { detailRows } from '../details';
-import { MIDDOT, timeRange } from '../format';
+import { MIDDOT, displayText, timeRange } from '../format';
+import { usePrimaryStyles } from '../theme';
 import { useRuntime } from '../runtime';
 import Notice from './Notice';
 
@@ -26,6 +27,7 @@ export interface IWriteFlowProps {
   onClose: (report: FlowReport) => void;
   /** Called on every phase change so the parent can publish model context. */
   onReport?: (report: FlowReport) => void;
+  inDialog?: boolean;
 }
 
 type Effective = 'signUp' | 'joinWaitlist';
@@ -50,11 +52,13 @@ const useStyles = makeStyles({
     outlineStyle: 'none',
     overflowWrap: 'anywhere'
   },
+  headerRow: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: tokens.spacingHorizontalM, position: 'sticky', top: 0, zIndex: 1, backgroundColor: tokens.colorNeutralBackground1 },
   facts: { display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr)', columnGap: tokens.spacingHorizontalM, rowGap: tokens.spacingVerticalXXS, margin: 0, fontSize: tokens.fontSizeBase300 },
   dt: { color: tokens.colorNeutralForeground2 },
   dd: { margin: 0, color: tokens.colorNeutralForeground1, overflowWrap: 'anywhere' },
   list: { margin: 0, paddingLeft: tokens.spacingHorizontalXL, color: tokens.colorNeutralForeground1, fontSize: tokens.fontSizeBase300 },
   actions: { display: 'flex', flexWrap: 'wrap', gap: tokens.spacingHorizontalS },
+  dialogActions: { position: 'sticky', bottom: 0, paddingTop: tokens.spacingVerticalS, paddingBottom: tokens.spacingVerticalS, backgroundColor: tokens.colorNeutralBackground1 },
   receipt: {
     display: 'flex',
     flexDirection: 'column',
@@ -102,10 +106,10 @@ const RECEIPT_NEXT: Record<Receipt['action'], string> = {
 };
 
 const BACK_TEXT: Record<FlowKind, string> = {
-  signUp: 'Sign-up cancelled \u2014 no changes made.',
-  joinWaitlist: 'Waitlist request cancelled \u2014 no changes made.',
-  leaveWaitlist: 'You are still on the waitlist \u2014 no changes made.',
-  cancel: 'Your sign-up is unchanged \u2014 no changes made.'
+  signUp: 'Sign-up cancelled. No changes made.',
+  joinWaitlist: 'Waitlist request cancelled. No changes made.',
+  leaveWaitlist: 'You are still on the waitlist. No changes made.',
+  cancel: 'Your sign-up is unchanged. No changes made.'
 };
 
 const NEXT_STEPS: Record<string, string> = {
@@ -114,8 +118,8 @@ const NEXT_STEPS: Record<string, string> = {
   overlap: 'Next step: pick a different time, or cancel the other in-person commitment first.',
   signUpClosed: 'Sign-up has closed. Look for another date.',
   cancelledByOrganiser: 'The organiser cancelled this activity. Look for another date.',
-  alreadySignedUp: 'You are already signed up \u2014 see My volunteering.',
-  alreadyWaitlisted: 'You are already on the waitlist \u2014 see My volunteering.'
+  alreadySignedUp: 'You are already signed up. See My volunteering.',
+  alreadyWaitlisted: 'You are already on the waitlist. See My volunteering.'
 };
 
 const UNEXPECTED = 'The demo service failed unexpectedly. Nothing was changed. Try again.';
@@ -131,6 +135,7 @@ const failedTitle = (f: ServiceFailure): string =>
 
 export default function WriteFlow(props: IWriteFlowProps): React.ReactElement {
   const s = useStyles();
+  const primaryStyles = usePrimaryStyles();
   const runtime = useRuntime();
   const { service } = runtime;
   const [step, setStep] = React.useState<Step>({ name: 'loading' });
@@ -268,17 +273,28 @@ export default function WriteFlow(props: IWriteFlowProps): React.ReactElement {
     return confirmOnce().then(releaseSubmit, releaseSubmit);
   };
 
-  const heading = (text: string): React.ReactElement => (
-    <h3 className={s.heading} tabIndex={-1} ref={headingRef}>
-      {text}
-    </h3>
-  );
+  // In the side panel the X in the header replaces the Back/Close button. It runs the same handler, so it gives the same feedback.
+  const heading = (text: string, closeLabel?: string): React.ReactElement => {
+    const h = (
+      <h3 className={s.heading} tabIndex={-1} ref={headingRef}>
+        {text}
+      </h3>
+    );
+    if (!props.inDialog || !closeLabel) return h;
+    return (
+      <div className={s.headerRow}>
+        {h}
+        <Button appearance="subtle" icon={<DismissRegular />} aria-label={closeLabel} title={closeLabel} onClick={back} />
+      </div>
+    );
+  };
 
-  const back_ = (label: string = 'Back'): React.ReactElement => (
-    <Button appearance="secondary" icon={<ArrowLeftRegular />} onClick={back}>
-      {label}
-    </Button>
-  );
+  const back_ = (label: string = 'Back'): React.ReactElement | undefined =>
+    props.inDialog ? undefined : (
+      <Button appearance="secondary" icon={<ArrowLeftRegular />} onClick={back}>
+        {label}
+      </Button>
+    );
 
   const flowTitle = TITLES[props.kind];
 
@@ -293,10 +309,10 @@ export default function WriteFlow(props: IWriteFlowProps): React.ReactElement {
   if (step.name === 'loadError') {
     return (
       <div className={s.root} data-testid="write-flow" data-step="error">
-        {heading('Could not check this activity')}
+        {heading('Could not check this activity', 'Close')}
         <Notice tone="error" role="alert">{step.message}</Notice>
-        <div className={s.actions}>
-          {step.retryable ? <Button appearance="primary" onClick={() => setAttempt((a) => a + 1)}>Try again</Button> : undefined}
+        <div className={mergeClasses(s.actions, props.inDialog && s.dialogActions)}>
+          {step.retryable ? <Button appearance="primary" className={primaryStyles.primary} onClick={() => setAttempt((a) => a + 1)}>Try again</Button> : undefined}
           {back_('Close')}
         </div>
       </div>
@@ -306,19 +322,19 @@ export default function WriteFlow(props: IWriteFlowProps): React.ReactElement {
   if (step.name === 'blocked') {
     return (
       <div className={s.root} data-testid="write-flow" data-step="blocked">
-        {heading(duplicateTitle(step.codes) || 'You can\u2019t do this right now')}
+        {heading(duplicateTitle(step.codes) || 'You can\u2019t do this right now', 'Close')}
         <Notice tone="warning" title={props.title}>
           {'This request can\u2019t go ahead.'}
         </Notice>
         <ul className={s.list}>
           {step.messages.map((m) => (
-            <li key={m}>{m}</li>
+            <li key={m}>{displayText(m)}</li>
           ))}
         </ul>
         {(step.codes || []).filter((c) => NEXT_STEPS[c]).map((c) => (
           <p key={c} className={s.muted} data-testid="next-step">{NEXT_STEPS[c]}</p>
         ))}
-        <div className={s.actions}>{back_('Close')}</div>
+        <div className={mergeClasses(s.actions, props.inDialog && s.dialogActions)}>{back_('Close')}</div>
       </div>
     );
   }
@@ -334,8 +350,8 @@ export default function WriteFlow(props: IWriteFlowProps): React.ReactElement {
           <span className={s.hint}>{step.receipt.at}{step.replayed ? ' ' + MIDDOT + ' already recorded, nothing changed again' : ''}</span>
           <span className={s.muted} data-testid="receipt-next">{RECEIPT_NEXT[step.receipt.action]}</span>
         </div>
-        <div className={s.actions}>
-          <Button appearance="primary" icon={<CheckmarkCircleRegular />} onClick={() => done(step.receipt)}>Done</Button>
+        <div className={mergeClasses(s.actions, props.inDialog && s.dialogActions)}>
+          <Button appearance="primary" className={primaryStyles.primary} icon={<CheckmarkCircleRegular />} onClick={() => done(step.receipt)}>Done</Button>
         </div>
       </div>
     );
@@ -354,11 +370,11 @@ export default function WriteFlow(props: IWriteFlowProps): React.ReactElement {
     const refresh = f.code === 'capacityLost' || f.code === 'capacityAvailable';
     return (
       <div className={s.root} data-testid="write-flow" data-step="failed">
-        {heading(failedTitle(f))}
+        {heading(failedTitle(f), 'Close')}
         <Notice tone="error" role="alert" title="Nothing was changed">{f.message}</Notice>
-        <div className={s.actions}>
-          {refresh ? <Button appearance="primary" onClick={() => setAttempt((a) => a + 1)}>Check again</Button> : undefined}
-          {!refresh && f.retryable ? <Button appearance="primary" onClick={() => { confirm().catch(() => undefined); }}>Try again</Button> : undefined}
+        <div className={mergeClasses(s.actions, props.inDialog && s.dialogActions)}>
+          {refresh ? <Button appearance="primary" className={primaryStyles.primary} onClick={() => setAttempt((a) => a + 1)}>Check again</Button> : undefined}
+          {!refresh && f.retryable ? <Button appearance="primary" className={primaryStyles.primary} onClick={() => { confirm().catch(() => undefined); }}>Try again</Button> : undefined}
           {back_('Close')}
         </div>
       </div>
@@ -372,10 +388,11 @@ export default function WriteFlow(props: IWriteFlowProps): React.ReactElement {
   const effectiveKind: FlowKind = props.kind === 'signUp' || props.kind === 'joinWaitlist' ? (step.effective || props.kind) : props.kind;
   return (
     <div className={s.root} data-testid="write-flow" data-step="review" data-kind={effectiveKind}>
-      {heading(effectiveKind !== props.kind ? TITLES[effectiveKind] : flowTitle)}
+      {heading(effectiveKind !== props.kind ? TITLES[effectiveKind] : flowTitle, props.kind === 'cancel' ? 'Keep my sign-up' : 'Back')}
       <p className={s.muted}>
         {props.title}
       </p>
+      {props.inDialog ? <span className={s.hint}>Scroll to see all review details.</span> : undefined}
       {step.changed ? <Notice tone="warning" title="Things changed">{step.changed}</Notice> : undefined}
       {sc && step.opp ? (
         <dl className={s.facts} data-testid="review-details">
@@ -384,11 +401,11 @@ export default function WriteFlow(props: IWriteFlowProps): React.ReactElement {
           <dt className={s.dt}>When</dt>
           <dd className={s.dd}>{formatShortDate(step.opp.date)} {MIDDOT} {timeRange(step.opp.start, step.opp.end)}</dd>
           <dt className={s.dt}>Where</dt>
-          <dd className={s.dd}>{step.opp.format === 'virtual' ? 'Online \u2014 the joining link is shared after you are confirmed' : step.opp.area + ' (demo area). The exact meeting point is shared after you are confirmed.'}</dd>
+          <dd className={s.dd}>{step.opp.format === 'virtual' ? 'Online. The joining link is shared after you are confirmed.' : step.opp.area + ' (demo area). The exact meeting point is shared after you are confirmed.'}</dd>
           <dt className={s.dt}>Capacity</dt>
           <dd className={s.dd} data-testid="review-capacity">
             {step.opp.taken} of {step.opp.capacity} places taken {MIDDOT}{' '}
-            {effectiveKind === 'joinWaitlist' ? 'none left \u2014 this activity is full' : sc.spacesLeft + (sc.spacesLeft === 1 ? ' space left' : ' spaces left')} {MIDDOT}{' '}
+            {effectiveKind === 'joinWaitlist' ? 'none left; this activity is full' : sc.spacesLeft + (sc.spacesLeft === 1 ? ' space left' : ' spaces left')} {MIDDOT}{' '}
             {step.opp.needsVolunteers ? 'needs ' + (step.opp.minimum - step.opp.taken) + ' more to go ahead (minimum ' + step.opp.minimum + ')' : 'minimum of ' + step.opp.minimum + ' met'}
           </dd>
           {sc.waitlistIfJoined && effectiveKind === 'joinWaitlist' ? (
@@ -444,13 +461,13 @@ export default function WriteFlow(props: IWriteFlowProps): React.ReactElement {
         </dl>
       ) : undefined}
       {confirmDisabled ? <span className={s.hint} data-testid="confirm-disabled-reason">Tick the box above to enable confirmation.</span> : undefined}
-      <div className={s.actions}>
-        <Button appearance="primary" disabled={confirmDisabled} onClick={() => { confirm().catch(() => undefined); }} data-testid="confirm-write">
+      <span className={s.hint}>Nothing is saved until you confirm.</span>
+      <div className={mergeClasses(s.actions, props.inDialog && s.dialogActions)}>
+        <Button appearance="primary" className={primaryStyles.primary} disabled={confirmDisabled} onClick={() => { confirm().catch(() => undefined); }} data-testid="confirm-write">
           {CONFIRM_LABELS[effectiveKind]}
         </Button>
         {back_(props.kind === 'cancel' ? 'Keep my sign-up' : 'Back')}
       </div>
-      <span className={s.hint}>Nothing is saved until you confirm.</span>
     </div>
   );
 }

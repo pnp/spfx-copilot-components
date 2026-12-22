@@ -90,6 +90,12 @@ const byId = (scope: ParentNode, id: string): HTMLElement | undefined =>
 const allById = (scope: ParentNode, id: string): HTMLElement[] => Array.prototype.slice.call(scope.querySelectorAll('[data-testid="' + id + '"]'));
 const text = (el: Element | undefined): string => (el && el.textContent) || '';
 
+const inputOf = (scope: ParentNode, id: string): HTMLInputElement | HTMLSelectElement => {
+  const el = byId(scope, id) as HTMLElement | undefined;
+  if (!el) throw new Error('No control ' + id);
+  return (el.tagName === 'INPUT' || el.tagName === 'SELECT' ? el : el.querySelector('input,select')) as HTMLInputElement;
+};
+
 const cardFor = (scope: ParentNode, title: string): HTMLElement => {
   const card = allById(scope, 'opportunity-card').filter((c) => c.getAttribute('aria-label') === title)[0];
   if (!card) throw new Error('No card for ' + title);
@@ -99,7 +105,7 @@ const cardFor = (scope: ParentNode, title: string): HTMLElement => {
 const buttonIn = (scope: ParentNode, label: string): HTMLButtonElement => {
   const found = Array.prototype.slice
     .call(scope.querySelectorAll('button'))
-    .filter((b: HTMLButtonElement) => (b.textContent || '').trim() === label)[0] as HTMLButtonElement | undefined;
+    .filter((b: HTMLButtonElement) => (b.textContent || '').trim() === label || b.getAttribute('aria-label') === label)[0] as HTMLButtonElement | undefined;
   if (!found) throw new Error('No button "' + label + '"');
   return found;
 };
@@ -137,16 +143,26 @@ afterEach(async () => {
 describe('inline discovery', () => {
   test('shows seeded opportunities with capacity text and publishes a bounded summary on load', async () => {
     const m = await mount('find');
-    expect(text(byId(m.container, 'surface-heading'))).toBe('12 opportunities');
+    expect(text(byId(m.container, 'surface-heading'))).toBe('GiveTime');
     const cards = allById(m.container, 'opportunity-card');
     expect(cards.length).toBe(3);
-    expect(text(cards[0])).toMatch(/\d+ of \d+ confirmed/);
+    expect(text(cards[0])).toMatch(/\d+ spaces? left/);
+    expect(text(cards[0])).not.toMatch(/\d+ of \d+ confirmed|minimum of|needs \d+ more/i);
+    expect((text(cards[0]).match(/Sat 14 Mar/g) || []).length).toBe(1);
     expect(text(m.container)).toMatch(/fictional/i);
     expect(m.publish).toHaveBeenCalled();
     m.publish.mock.calls.forEach(([summary]) => expect(utf8(summary)).toBeLessThanOrEqual(MODEL_CONTEXT_BUDGET_BYTES));
     expect(allById(m.container, 'capacity-ribbon').length).toBe(3);
+    await click(buttonIn(cards[0], 'Show details'));
+    expect(text(byId(document.body, 'detail-panel'))).toMatch(/commitment/i);
+    expect(byId(document.body, 'detail-dialog')?.getAttribute('aria-modal')).toBe('true');
+    await click(buttonIn(byId(document.body, 'detail-dialog') as HTMLElement, 'Close details'));
+    expect(byId(document.body, 'detail-dialog')).toBeUndefined();
     await click(byId(m.container, 'show-more') as HTMLElement);
     expect(allById(m.container, 'opportunity-card').length).toBe(12);
+    const full = cardFor(m.container, 'Weekend meal-pack');
+    expect(text(byId(full, 'capacity-ribbon'))).toBe('0 spaces left');
+    expect(text(full)).toMatch(/Full, waitlist open/);
   });
 
   test('an overlapping activity is blocked at review with a visible reason and nothing is written', async () => {
@@ -202,7 +218,7 @@ describe('inline discovery', () => {
     await click(buttonIn(cardFor(m.container, title), 'Join waitlist'));
     await waitFor(() => byId(m.container, 'write-flow')?.getAttribute('data-step') === 'review', 'review step');
     expect(byId(m.container, 'write-flow')?.getAttribute('data-kind')).toBe('joinWaitlist');
-    expect(text(byId(m.container, 'write-flow'))).toMatch(/none left \S+ this activity is full/);
+    expect(text(byId(m.container, 'write-flow'))).toMatch(/none left; this activity is full/);
     expect(text(byId(m.container, 'write-flow'))).toMatch(/You would be \d+ of \d+/);
     await click(byId(m.container, 'confirm-write') as HTMLElement);
     await waitFor(() => byId(m.container, 'write-flow')?.getAttribute('data-step') === 'receipt', 'receipt');
@@ -211,7 +227,6 @@ describe('inline discovery', () => {
 
   test('changing a filter re-queries and shows the scope in the hero', async () => {
     const m = await mount('find');
-    await click(byId(m.container, 'toggle-filters') as HTMLElement);
     const before = text(byId(m.container, 'hero-subtitle'));
     const toggle = byId(m.container, 'filter-virtual') as HTMLInputElement;
     await click(toggle);
@@ -225,6 +240,7 @@ describe('inline discovery', () => {
     const notice = byId(m.container, 'query-notice-locationUnmatched');
     expect(notice).toBeDefined();
     expect(text(notice)).toMatch(/fictional/i);
+    expect(text(notice)).not.toContain('\u2014');
     expect(allById(m.container, 'opportunity-card').length).toBeGreaterThan(0);
     await click(byId(m.container, 'pick-area-Riverside') as HTMLElement);
     await waitFor(
@@ -261,9 +277,12 @@ describe('inline discovery', () => {
 
   test('requests fullscreen only through a control the host allows', async () => {
     const without = await mount('find');
-    expect(hasButton(without.container, 'Open full workspace')).toBe(false);
+    expect(without.container.querySelector('[aria-label="Open full workspace"]')).toBeNull();
     const withIt = await mount('find', { offerFullscreen: true });
-    await click(buttonIn(withIt.container, 'Open full workspace'));
+    const control = buttonIn(withIt.container, 'Open full workspace');
+    expect(control.textContent).toBe('');
+    expect(control.closest('[data-testid="hero"]')).toBe(byId(withIt.container, 'hero'));
+    await click(control);
     expect(withIt.fullscreen).toHaveBeenCalledTimes(1);
   });
 
@@ -280,7 +299,7 @@ describe('inline my volunteering', () => {
     const m = await mount('show');
     expect(text(byId(m.container, 'upcoming-card'))).toMatch(/Also coming up/);
     expect(text(byId(m.container, 'upcoming-card'))).not.toMatch(/Homework mentoring/);
-    expect(text(byId(m.container, 'hero'))).toMatch(/confirmed sign-ups?/);
+    expect(text(byId(m.container, 'hero'))).toMatch(/confirmed sign-ups?/i);
     expect(text(byId(m.container, 'verified-hours'))).toMatch(/14 hours/);
     expect(text(byId(m.container, 'pending-hours'))).toMatch(/3 hours/);
     expect(text(byId(m.container, 'allowance-used'))).toMatch(/4 hours/);
@@ -353,11 +372,34 @@ describe('inline my volunteering', () => {
 });
 
 describe('fullscreen workspace', () => {
-  test('has three tabs, switching changes the visible panel and keeps state', async () => {
+  test('hours and log tabs show their views without losing the draft', async () => {
+    const m = await mount('find', { mode: 'fullscreen' });
+    const tab = (id: string): HTMLElement => m.container.querySelector('#tab-' + id) as HTMLElement;
+    const hoursPanel = m.container.querySelector('#panel-hours') as HTMLElement;
+    await click(tab('log'));
+    await waitFor(() => !!byId(hoursPanel, 'log-draft'), 'log draft');
+    const draft = byId(hoursPanel, 'log-draft') as HTMLElement;
+    expect(hoursPanel.getAttribute('aria-labelledby')).toBe('tab-log');
+    expect(byId(hoursPanel, 'impact-card')?.closest('[hidden]')).not.toBeNull();
+    expect(byId(hoursPanel, 'logs-card')?.closest('[hidden]')).not.toBeNull();
+    await setValue(inputOf(draft, 'log-hours'), '2');
+
+    await click(tab('hours'));
+    const impact = byId(hoursPanel, 'impact-card') as HTMLElement;
+    expect(impact.closest('[hidden]')).toBeNull();
+    expect(byId(hoursPanel, 'logs-card')?.closest('[hidden]')).toBeNull();
+    expect(hoursPanel.getAttribute('aria-labelledby')).toBe('tab-hours');
+
+    await click(tab('log'));
+    expect(inputOf(draft, 'log-hours').value).toBe('2');
+    expect(hoursPanel.getAttribute('aria-labelledby')).toBe('tab-log');
+  });
+
+  test('has four tabs, switching changes the visible panel and keeps state', async () => {
     const m = await mount('find', { mode: 'fullscreen' });
     const tabs = Array.prototype.slice.call(m.container.querySelectorAll('[role="tab"]')) as HTMLElement[];
-    expect(tabs.length).toBe(3);
-    ['Discover', 'My volunteering', 'Hours & impact'].forEach((label, i) => expect(text(tabs[i])).toContain(label));
+    expect(tabs.length).toBe(4);
+    ['Discover', 'My volunteering', 'Hours & impact', 'Log hours'].forEach((label, i) => expect(text(tabs[i])).toContain(label));
     expect(tabs[0].getAttribute('aria-selected')).toBe('true');
     expect(hasButton(m.container, 'Open full workspace')).toBe(false);
 
@@ -382,55 +424,86 @@ describe('fullscreen workspace', () => {
     expect(allById(panel('discover'), 'opportunity-card').length).toBeGreaterThan(0);
   });
 
-  test('selecting a card fills the detail panel with every required section', async () => {
+  test('selecting a card opens and closes an overlay with every required section', async () => {
     const m = await mount('find', { mode: 'fullscreen' });
-    expect(text(byId(m.container, 'detail-panel'))).toContain('Riverside litter pick');
+    expect(byId(document.body, 'detail-panel')).toBeUndefined();
     await click(buttonIn(cardFor(m.container, 'Community garden day'), 'View details'));
-    await waitFor(() => /Community garden day/.test(text(byId(m.container, 'detail-panel'))), 'detail panel switched');
-    const detail = text(byId(m.container, 'detail-panel'));
+    await waitFor(() => !!byId(document.body, 'detail-panel'), 'details open');
+    const detail = text(byId(document.body, 'detail-panel'));
     ['Role', 'Commitment', 'Coordinator', 'Accessibility', 'Requirements', 'What to bring', 'Cancellation'].forEach((label) =>
       expect(detail.toLowerCase()).toContain(label.toLowerCase())
     );
-    expect(buttonIn(cardFor(m.container, 'Community garden day'), 'Showing details').getAttribute('aria-pressed')).toBe('true');
+    expect(byId(document.body, 'detail-dialog')?.getAttribute('aria-modal')).toBe('true');
+    await click(buttonIn(byId(document.body, 'detail-dialog') as HTMLElement, 'Close details'));
+    expect(byId(document.body, 'detail-dialog')).toBeUndefined();
+    await click(buttonIn(cardFor(m.container, 'Riverside litter pick'), 'View details'));
+    expect(text(byId(document.body, 'detail-panel'))).toContain('Kestrelmoor Shoreline Guild');
   });
 
   test('sign-up works from the fullscreen detail panel and write buttons lock while a flow is open', async () => {
     const m = await mount('find', { mode: 'fullscreen' });
     await click(buttonIn(cardFor(m.container, 'Community garden day'), 'View details'));
-    await click(buttonIn(byId(m.container, 'detail-panel') as HTMLElement, 'Review sign-up'));
-    await waitFor(() => byId(m.container, 'write-flow')?.getAttribute('data-step') === 'review', 'review step');
+    await click(buttonIn(byId(document.body, 'detail-dialog') as HTMLElement, 'Review sign-up'));
+    expect(byId(document.body, 'detail-dialog')).toBeUndefined();
+    await waitFor(() => byId(document.body, 'write-flow')?.getAttribute('data-step') === 'review', 'review step');
+    expect(byId(document.body, 'review-dialog')).toBeDefined();
     const other = cardFor(m.container, 'Dog-walking morning');
     expect(buttonIn(other, 'Review sign-up').disabled).toBe(true);
-    await click(byId(m.container, 'confirm-write') as HTMLElement);
-    await waitFor(() => byId(m.container, 'write-flow')?.getAttribute('data-step') === 'receipt', 'receipt');
-    expect(text(byId(m.container, 'receipt'))).toMatch(/GT-\d{8}-\d{4}/);
+    await click(byId(document.body, 'confirm-write') as HTMLElement);
+    await waitFor(() => byId(document.body, 'write-flow')?.getAttribute('data-step') === 'receipt', 'receipt');
+    expect(text(byId(document.body, 'receipt'))).toMatch(/GT-\d{8}-\d{4}/);
   });
 
-  test('fullscreen hero explains the count basis and the facts add up to the total', async () => {
+  test('fullscreen hero shows filtered opportunity and category counts', async () => {
     const m = await mount('find', { mode: 'fullscreen' });
-    expect(text(byId(m.container, 'surface-heading'))).toBe('12 opportunities');
+    expect(text(byId(m.container, 'surface-heading'))).toBe('GiveTime');
     const facts = byId(m.container, 'hero-facts') as HTMLElement;
-    const sum = (text(facts).match(/\d+/g) || []).reduce((a, n) => a + parseInt(n, 10), 0);
-    expect(sum).toBe(12);
-    expect(text(facts)).toMatch(/Can sign up now/);
+    expect(text(facts)).toMatch(/Opportunities12/);
+    expect(text(facts)).toMatch(/Team-friendly3/);
+    expect(text(facts)).toMatch(/Needs people2/);
   });
 
-  test('fullscreen filters are one compact region: a Show select replaces the duplicate chips and changing it re-queries', async () => {
+  test('fullscreen filters start open, can be collapsed, and Clear appears only when a filter is on', async () => {
     const m = await mount('find', { mode: 'fullscreen' });
-    expect(allById(m.container, 'focus-recommended').length).toBe(0);
-    const select = byId(m.container, 'filter-focus') as HTMLSelectElement;
-    expect(select).toBeDefined();
+    expect(allById(m.container, 'focus-recommended').length).toBe(1);
+    expect(byId(m.container, 'filter-virtual')).toBeDefined();
+    expect(byId(m.container, 'clear-filters')).toBeUndefined();
+    expect(text(byId(m.container, 'focus-weekend'))).toBe('Weekend');
+    await click(byId(m.container, 'focus-weekend') as HTMLElement);
+    await waitFor(() => (byId(m.container, 'focus-weekend') as HTMLElement).getAttribute('aria-pressed') === 'true', 'weekend focus on');
+    await click(byId(m.container, 'toggle-filters') as HTMLElement);
+    expect(byId(m.container, 'filter-virtual')).toBeUndefined();
+    await click(byId(m.container, 'toggle-filters') as HTMLElement);
+    await waitFor(() => !!byId(m.container, 'filter-virtual'), 'more filters open');
     await click(byId(m.container, 'filter-virtual') as HTMLElement);
-    await waitFor(() => !!byId(m.container, 'filters-active') && !!byId(m.container, 'clear-filters'), 'active indicator and clear');
-    expect(text(byId(m.container, 'filters-active'))).toMatch(/1 filter on/);
+    await waitFor(() => !!byId(m.container, 'clear-filters'), 'clear filters');
+    expect(byId(m.container, 'filters-active')).toBeUndefined();
     await click(byId(m.container, 'clear-filters') as HTMLElement);
-    await waitFor(() => !byId(m.container, 'filters-active'), 'cleared');
+    await waitFor(() => !byId(m.container, 'clear-filters'), 'cleared');
+    expect(status(m.container)).toMatch(/Filters cleared/);
+    expect(byId(m.container, 'status-message')).toBeUndefined();
+  });
+
+  test('every status badge carries an icon as well as text, so status is never colour alone', async () => {
+    const m = await mount('find');
+    const badges = Array.prototype.slice.call(m.container.querySelectorAll('[data-testid="opportunity-card"] [data-status]')) as HTMLElement[];
+    expect(badges.length).toBeGreaterThan(0);
+    badges.forEach((b) => {
+      expect(b.querySelector('svg')).not.toBeNull();
+      expect(text(b).length).toBeGreaterThan(0);
+    });
   });
 
   test('capacity ribbon has an accessible label that explains the minimum tick', async () => {
     const m = await mount('find');
-    const ribbon = m.container.querySelector('[data-testid="capacity-ribbon"] [role="img"]') as HTMLElement;
-    expect(ribbon.getAttribute('aria-label')).toMatch(/tick marks the minimum of \d+ volunteers/);
+    const card = allById(m.container, 'opportunity-card')[0];
+    const cardBar = card.querySelector('[data-testid="capacity-ribbon"] [role="progressbar"]') as HTMLElement;
+    expect(cardBar.getAttribute('aria-label')).toMatch(/^Capacity for /);
+    expect(cardBar.getAttribute('aria-valuetext')).toMatch(/spaces? left/);
+    expect(Number(cardBar.getAttribute('aria-valuenow'))).toBeLessThanOrEqual(Number(cardBar.getAttribute('aria-valuemax')));
+    await click(buttonIn(card, 'Show details'));
+    const ribbon = (byId(document.body, 'detail-panel') as HTMLElement).querySelector('[data-testid="capacity-ribbon"] [role="progressbar"]') as HTMLElement;
+    expect(ribbon.getAttribute('aria-valuetext')).toMatch(/tick marks the minimum of \d+ volunteers/);
   });
 
   test('narrow logged hours render as stacked rows with the status, date, hours and time type', async () => {
@@ -458,12 +531,6 @@ describe('fullscreen workspace', () => {
     expect(text(byId(m.container, 'review-disabled-reason'))).toMatch(/hours|time used/i);
   });
 });
-
-const inputOf = (scope: ParentNode, id: string): HTMLInputElement | HTMLSelectElement => {
-  const el = byId(scope, id) as HTMLElement | undefined;
-  if (!el) throw new Error('No control ' + id);
-  return (el.tagName === 'INPUT' || el.tagName === 'SELECT' ? el : el.querySelector('input,select')) as HTMLInputElement;
-};
 
 async function setValue(el: HTMLInputElement | HTMLSelectElement, value: string): Promise<void> {
   const proto = el.tagName === 'SELECT' ? HTMLSelectElement.prototype : HTMLInputElement.prototype;

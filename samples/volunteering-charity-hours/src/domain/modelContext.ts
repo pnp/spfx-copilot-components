@@ -47,6 +47,8 @@ interface Level {
 }
 
 const LEVELS: Level[] = [
+  { top: 5, title: TITLE_MAX, scope: Infinity },
+  { top: 4, title: TITLE_MAX, scope: Infinity },
   { top: 3, title: TITLE_MAX, scope: Infinity },
   { top: 2, title: TITLE_MAX, scope: Infinity },
   { top: 1, title: TITLE_MAX, scope: Infinity },
@@ -115,7 +117,8 @@ export const buildDiscoverySummary = (
     (level) => {
       const top = page.items.slice(0, level.top).map(
         (v, i) =>
-          i + 1 + ') ' + v.id + ' ' + clip(v.title, level.title) + ' ' + formatWeekdayIso(v.date) + ' ' + v.area + ' ' + spacesLabel(v)
+          i + 1 + ') ' + v.id + ' ' + clip(v.title, level.title) + ' ' + formatWeekdayIso(v.date) + ' ' + v.area + ' ' + spacesLabel(v) +
+          (v.teamFriendly ? ' team-friendly' : '') + (v.needsVolunteers ? ' urgent' : '')
       );
       const scopeText =
         'scope: ' + (scope.area ? scope.area : 'all areas') + '; ' + scope.dateFrom + '..' + scope.dateTo +
@@ -123,6 +126,7 @@ export const buildDiscoverySummary = (
         ', team=' + (scope.teamFriendly ? 'yes' : 'no') + ', focus=' + scope.focus;
       return [
         'GiveTime discovery',
+        'source: GiveTime fictional demo data; no profile or user location is used',
         clipLine(scopeText, level.scope),
         'results: ' + page.items.length + ' shown of ' + page.total + ' match',
         'virtual: ' + counts.virtual + '; teamFriendly: ' + counts.teamFriendly + '; almostFull: ' + counts.almostFull +

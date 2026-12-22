@@ -7,7 +7,8 @@ import { buildMyVolunteeringSummary, buildReceiptSummary, MyVolunteeringFlow } f
 import { CancelCheck, CommitmentView, LogView, MyVolunteeringModel, Receipt, UserNotice, WaitlistView } from '../../domain/types';
 import { diffDays, formatShortDate } from '../../domain/dates';
 import { ArgNotice } from '../../domain/normalise';
-import { EM_DASH, MIDDOT, TIME_TYPE_LABELS, plural, timeRange } from '../format';
+import { MIDDOT, TIME_TYPE_LABELS, displayText, timeRange } from '../format';
+import { GLASS_SURFACE, SURFACE_RADIUS } from '../theme';
 import { AsyncHandle, useRuntime, usePublish, useServiceData } from '../runtime';
 import Hero, { HeroButton } from '../ui/Hero';
 import Notice from '../ui/Notice';
@@ -95,8 +96,8 @@ const useStyles = makeStyles({
     flexDirection: 'column',
     gap: tokens.spacingVerticalS,
     padding: tokens.spacingHorizontalL,
-    borderRadius: tokens.borderRadiusLarge,
-    backgroundColor: tokens.colorNeutralBackground1,
+    borderRadius: SURFACE_RADIUS,
+    ...GLASS_SURFACE,
     border: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
     boxShadow: tokens.shadow2,
     minWidth: 0
@@ -127,6 +128,7 @@ const useStyles = makeStyles({
   th: { textAlign: 'left', padding: `${tokens.spacingVerticalXS} ${tokens.spacingHorizontalS}`, color: tokens.colorNeutralForeground2, fontWeight: tokens.fontWeightSemibold, borderBottom: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke1}` },
   td: { padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalS}`, color: tokens.colorNeutralForeground1, borderBottom: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`, verticalAlign: 'top', overflowWrap: 'anywhere' },
   tdDate: { whiteSpace: 'nowrap' },
+  tdTime: { overflowWrap: 'normal' },
   scroll: { overflowX: 'auto', ':focus-visible': { outlineStyle: 'solid', outlineWidth: tokens.strokeWidthThick, outlineColor: tokens.colorStrokeFocus2, outlineOffset: '2px' } },
   hint: { fontSize: tokens.fontSizeBase200, color: tokens.colorNeutralForeground2 }
 });
@@ -146,7 +148,7 @@ export function MyHero(props: { c: MyController; compact?: boolean }): React.Rea
   const title = m ? 'Your volunteering in ' + m.year : 'Loading your volunteering\u2026';
   const subtitle = !m
     ? 'Checking your sign-ups and hours.'
-    : (next ? 'Next: ' + next.title + ' ' + MIDDOT + ' ' + formatShortDate(next.date) + ' (' + relativeDay(runtime.today, next.date) + ')' : 'Nothing booked yet \u2014 find something to join.');
+    : (next ? 'Next: ' + next.title + ' ' + MIDDOT + ' ' + formatShortDate(next.date) + ' (' + relativeDay(runtime.today, next.date) + ')' : 'Nothing booked yet. Find something to join.');
   return (
     <Hero
       eyebrow="GiveTime"
@@ -154,30 +156,25 @@ export function MyHero(props: { c: MyController; compact?: boolean }): React.Rea
       subtitle={subtitle}
       compact={props.compact}
       headingRef={props.c.headingRef}
-      chips={
-        m
-          ? [
-              { id: 'verified', text: fmtHours(m.impact.verifiedHours) + ' verified' },
-              { id: 'pending', text: fmtHours(m.impact.pendingHours) + ' pending' },
-              { id: 'upcoming', text: plural(m.upcoming.filter((u) => u.status === 'confirmed').length, 'confirmed sign-up') }
-            ]
-          : undefined
-      }
       facts={
-        m && !props.compact
-          ? [
-              { label: 'Verified of goal', value: fmtHours(m.impact.verifiedHours) + ' / ' + fmtHours(m.impact.goalHours) },
-              { label: 'Pending verification', value: fmtHours(m.impact.pendingHours) },
-              { label: 'Allowance after pending', value: fmtHours(m.allowance.availableAfterPending) }
-            ]
+        m
+          ? props.compact
+            ? [
+                { label: 'Verified', value: fmtHours(m.impact.verifiedHours) },
+                { label: 'Pending', value: fmtHours(m.impact.pendingHours) },
+                { label: 'Confirmed sign-ups', value: String(m.upcoming.filter((u) => u.status === 'confirmed').length) }
+              ]
+            : [
+                { label: 'Verified of goal', value: fmtHours(m.impact.verifiedHours) + ' / ' + fmtHours(m.impact.goalHours) },
+                { label: 'Pending verification', value: fmtHours(m.impact.pendingHours) },
+                { label: 'Allowance after pending', value: fmtHours(m.allowance.availableAfterPending) }
+              ]
           : undefined
       }
       factsLabel="Impact at a glance"
       actions={
         runtime.requestFullscreen ? (
-          <HeroButton icon={<FullScreenMaximizeRegular />} onClick={runtime.requestFullscreen}>
-            Open full workspace
-          </HeroButton>
+          <HeroButton icon={<FullScreenMaximizeRegular />} onClick={runtime.requestFullscreen} aria-label="Open full workspace" title="Open full workspace" />
         ) : undefined
       }
     />
@@ -188,17 +185,17 @@ export function ImpactCard(props: { m: MyVolunteeringModel }): React.ReactElemen
   const s = useStyles();
   const i = props.m.impact;
   return (
-    <section className={s.card} aria-label="Impact" data-testid="impact-card">
+    <section className={s.card} aria-label="Impact" data-testid="impact-card" tabIndex={-1}>
       <h3 className={s.cardTitle}>Verified impact in {i.year}</h3>
       <div className={s.ringRow}>
         <ImpactRing impact={i} />
         <ul className={s.legend}>
           <li className={s.legendItem}>
-            <span className={s.legendLabel}>Verified {EM_DASH} counts toward your goal</span>
+            <span className={s.legendLabel}>Verified: counts toward your goal</span>
             <span className={s.legendValue} data-testid="verified-hours">{fmtHours(i.verifiedHours)} {MIDDOT} {i.percentVerified}% of {i.goalHours}</span>
           </li>
           <li className={s.legendItem}>
-            <span className={s.legendLabel}>Pending verification {EM_DASH} not counted yet</span>
+            <span className={s.legendLabel}>Pending verification: not counted yet</span>
             <span className={s.legendValue} data-testid="pending-hours">{fmtHours(i.pendingHours)}</span>
           </li>
           {i.needsInformationHours > 0 ? (
@@ -209,7 +206,7 @@ export function ImpactCard(props: { m: MyVolunteeringModel }): React.ReactElemen
           ) : undefined}
           {i.rejectedHours > 0 ? (
             <li className={s.legendItem}>
-              <span className={s.legendLabel}>Rejected {EM_DASH} not counted</span>
+              <span className={s.legendLabel}>Rejected: not counted</span>
               <span className={s.legendValue}>{fmtHours(i.rejectedHours)}</span>
             </li>
           ) : undefined}
@@ -305,7 +302,7 @@ export function UpcomingCard(props: { m: MyVolunteeringModel; c: MyController })
   const next = props.m.upcoming.filter((u) => u.status === 'confirmed')[0];
   const items = props.m.upcoming.filter((u) => u !== next);
   return (
-    <section className={s.card} aria-label="Also coming up" data-testid="upcoming-card">
+    <section className={s.card} aria-label="Also coming up" data-testid="upcoming-card" tabIndex={-1}>
       <h3 className={s.cardTitle}>Also coming up ({items.length})</h3>
       {items.length === 0 ? <span className={s.muted}>No other upcoming sign-ups. Ask Copilot to find volunteering opportunities.</span> : undefined}
       <ul className={s.list}>
@@ -344,7 +341,7 @@ export function WaitlistCard(props: { m: MyVolunteeringModel; c: MyController })
             <div className={s.rowText}>
               <span className={s.strong}>{w.title}</span>
               <span className={s.muted}>{formatShortDate(w.date)} {MIDDOT} position {w.position} of {w.total}</span>
-              <span className={s.hint}>{w.note}</span>
+              <span className={s.hint}>{displayText(w.note)}</span>
             </div>
             <Button size="small" appearance="secondary" disabled={!!props.c.flow} onClick={() => props.c.startFlow('leaveWaitlist', w.activityId, w.title)} aria-label={'Leave waitlist for ' + w.title}>
               Leave waitlist
@@ -366,11 +363,11 @@ export function NoticesCard(props: { m: MyVolunteeringModel }): React.ReactEleme
     try {
       const r = await runtime.service.acknowledgeNotice({ noticeId: n.id, idempotencyKey: runtime.newKey('ack', n.id) });
       if (r.ok) {
-        runtime.announce('Noted \u2014 ' + n.title + ' acknowledged. Receipt ' + r.data.receipt.id + '.', 'success');
+        runtime.announce('Noted: ' + n.title + ' acknowledged. Receipt ' + r.data.receipt.id + '.', 'success');
         runtime.bump();
       } else runtime.announce(r.message, 'error');
     } catch {
-      runtime.announce('That couldn\u2019t be saved. Nothing changed \u2014 try again.', 'error');
+      runtime.announce('That couldn\u2019t be saved. Nothing changed. Try again.', 'error');
     } finally {
       setBusy(undefined);
     }
@@ -434,7 +431,7 @@ export function LogsCard(props: { m: MyVolunteeringModel; table?: boolean; limit
                   </td>
                   <td className={mergeClasses(s.td, s.tdDate)}>{formatShortDate(l.date)}</td>
                   <td className={s.td}>{l.hours}</td>
-                  <td className={s.td}>{TIME_TYPE_LABELS[l.timeType]}</td>
+                  <td className={mergeClasses(s.td, s.tdTime)}>{TIME_TYPE_LABELS[l.timeType]}</td>
                   <td className={s.td}><LogStatusBadge status={l.status} />{resubmit(l)}</td>
                 </tr>
               ))}

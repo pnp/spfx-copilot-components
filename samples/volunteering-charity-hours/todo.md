@@ -1084,8 +1084,36 @@ Evidence: `@microsoft/generator-sharepoint@1.24.2` tarball (templates and `lib/c
 
 Real charity data, real payroll giving or donations, tax advice, leave booking/approval, expenses, other people's data, evidence upload, coordinator/verifier UI, notifications/e-mail, calendar writes, Graph/SharePoint calls, telemetry, localisation (English only, `lang` set), Team impact tab (E6).
 
+## Visual refresh (post-tenant baseline discovery) — approved
+
+The original visual refresh was display-only. Subsequent tenant fixes also updated model-facing text, model context and package versions.
+
+Follow-up visual defect: narrow cards squeezed titles and wrapped status badges and metadata inconsistently. Existing interaction and overflow checks verified operability and clipping, but did not check alignment or visual density. The next pass simplifies cards, retains capacity details in the detail view, and checks representative screenshots.
+
+Glass reference pass: screenshot review exposed narrow KPI values breaking inside words and white primary actions blending into light surfaces. Earlier tests checked overflow and hero contrast, not word wrapping or button-to-surface boundaries.
+
+The expanded control audit initially misreported menu selection as a no-op because it compared selected attribute values without their element identities; earlier surfaces did not expose this case. The audit now records the selected control's identity.
+
+Screenshot review also caught mid-word wrapping in the fullscreen hours table's time-used column; the prior overflow checks did not assess word breaks. The column now wraps between words.
+
+The control audit also dropped regular-expression flags when checking feedback in the browser. The previous lowercase wording happened to match, so the existing audit missed the flag loss until the display copy used a capital letter.
+
+- Cards now show a compact status, date and location, spaces available where relevant, and the existing actions. Capacity ribbons, staffing minimums and confirmed counts remain in inline and fullscreen details. Eligibility still explains the requirement and next step on the card.
+- Status tags share a left-aligned row, metadata items do not split within their labels, and cards and workflow panels use translucent, blurred surfaces with an opaque fallback. User-facing status labels use punctuation instead of em dashes.
+
+- Hero ~40% shorter, violet-to-indigo gradient, decorative heart-and-hands motif (aria-hidden, never over text), three compact facts, smaller Open full workspace button.
+- Discovery facts are now "Open to join" (joinable + waitlist) / "Already yours" / "Not available"; still sums to the 12 listed.
+- One segmented filter row in inline and fullscreen; More filters stays collapsed; Clear filters only when a filter is on. The fullscreen "Show" select was removed.
+- Cards: 16px radius, 48px category tile with per-cause accent, status badge top-right, filled primary action, quiet View/Show details, hover lift, staggered entrance (reduced motion respected).
+- Capacity ribbon 14px, spaces left first, subtle two-tone minimum marker with the existing legend and aria-label.
+- Violet-tinted dark theme surfaces. Shared 16px surface radius.
+- Tests: fullscreen filter test rewritten for the segmented row; hero fact label updated; My hero regex case-insensitive; new test that every status badge has an icon plus text.
+- Gallery PNGs regenerated. Jest 211, lint, all checks, 29 workflow captures, 100 + 54 audited controls, axe, 200% zoom and reduced motion all green.
+- The bullets above describe intermediate iterations. The final UI uses four top tabs, no sidebar, expanded filters by default, a Fluent capacity bar, an icon-only fullscreen control and a bottom-left Reset demo.
+- Visual approval and a successful retest of the latest version were reported by the owner on 2026-12-22.
+
 ---
 
-## Phase 6 results (to be filled)
+## Phase 6 results
 
-_Empty — filled during tenant acceptance._
+The owner reported that the latest version was tested and all was OK on 2026-12-22. No detailed acceptance matrix was supplied.

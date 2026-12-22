@@ -1,23 +1,36 @@
 import * as React from 'react';
-import { makeStyles, mergeClasses, tokens } from '@fluentui/react-components';
+import { ProgressBar, makeStyles, mergeClasses, tokens } from '@fluentui/react-components';
 
 import { OpportunityView } from '../../domain/types';
 import { AllowanceFigures, ImpactFigures } from '../../domain/types';
-import { capacityLines } from '../format';
+import { capacityLines, plural } from '../format';
 
 const useStyles = makeStyles({
   // ----- shared -----
   svgFill: { display: 'block', width: '100%' },
-  track: { fill: tokens.colorNeutralBackground6 },
-  taken: { fill: tokens.colorBrandBackground },
-  takenFull: { fill: tokens.colorStatusWarningForeground1 },
-  takenLow: { fill: tokens.colorStatusDangerForeground1 },
-  marker: { fill: tokens.colorNeutralForeground1 },
+  capacityWrap: { position: 'relative' },
+  capacityBar: {
+    transitionDuration: '200ms',
+    '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0ms' }
+  },
+  taken: { backgroundColor: '#35c993' },
+  takenFull: { backgroundColor: '#e69243' },
+  takenLow: { backgroundColor: '#65aee1' },
+  capacityMarker: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    width: '2px',
+    transform: 'translateX(-50%)',
+    backgroundColor: tokens.colorNeutralForeground1,
+    boxShadow: `0 0 0 1px ${tokens.colorNeutralForegroundStaticInverted}`,
+    pointerEvents: 'none'
+  },
   barFrame: {
     borderRadius: tokens.borderRadiusCircular,
     overflow: 'hidden',
-    backgroundColor: tokens.colorNeutralBackground6,
-    border: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`
+    height: '14px',
+    backgroundColor: tokens.colorNeutralBackground6
   },
   segVerified: { fill: tokens.colorBrandBackground },
   segPending: { fill: tokens.colorStatusWarningBackground3 },
@@ -25,7 +38,7 @@ const useStyles = makeStyles({
   // ----- ribbon text -----
   ribbonText: { display: 'flex', flexWrap: 'wrap', columnGap: tokens.spacingHorizontalM, rowGap: tokens.spacingVerticalXXS, marginTop: tokens.spacingVerticalXS, fontSize: tokens.fontSizeBase300, color: tokens.colorNeutralForeground1 },
   ribbonStrong: { fontWeight: tokens.fontWeightSemibold, color: tokens.colorNeutralForeground1 },
-  tickKey: { display: 'inline-block', width: '2px', height: '12px', marginRight: tokens.spacingHorizontalXS, verticalAlign: 'middle', backgroundColor: tokens.colorNeutralForeground1 },
+  ribbonLead: { fontSize: tokens.fontSizeBase400 },
   // ----- ring -----
   ringWrap: { position: 'relative', display: 'inline-block', width: '132px', height: '132px', flexShrink: 0 },
   ringSvg: { display: 'block', width: '100%', height: '100%' },
@@ -34,7 +47,7 @@ const useStyles = makeStyles({
     stroke: tokens.colorBrandStroke1,
     fill: 'none',
     animationName: { from: { strokeDashoffset: 100 }, to: { strokeDashoffset: 0 } },
-    animationDuration: '900ms',
+    animationDuration: '200ms',
     animationTimingFunction: tokens.curveDecelerateMid,
     animationFillMode: 'both',
     '@media (prefers-reduced-motion: reduce)': { animationName: 'none' }
@@ -44,8 +57,8 @@ const useStyles = makeStyles({
     fill: 'none',
     opacity: 0.85,
     animationName: { from: { opacity: 0 }, to: { opacity: 0.85 } },
-    animationDuration: '600ms',
-    animationDelay: '700ms',
+    animationDuration: '200ms',
+    animationDelay: '50ms',
     animationFillMode: 'both',
     '@media (prefers-reduced-motion: reduce)': { animationName: 'none' }
   },
@@ -127,31 +140,31 @@ export function ViewAsTable(props: { summary: string; caption: string; rows: ITa
 }
 
 /** Capacity ribbon: confirmed share, the minimum-needed marker, and the same facts as text. */
-export function CapacityRibbon(props: { opportunity: OpportunityView; withTable?: boolean }): React.ReactElement {
+export function CapacityRibbon(props: { opportunity: OpportunityView; withTable?: boolean; compact?: boolean }): React.ReactElement {
   const s = useStyles();
   const v = props.opportunity;
   const lines = capacityLines(v);
+  const remaining = props.compact ? plural(v.spacesLeft, 'space') + ' left' : lines.remaining;
   const total = Math.max(v.capacity, 1);
-  const filled = Math.min(v.taken, total) / total * 100;
   const marker = Math.min(v.minimum, total) / total * 100;
-  const tone = v.capacityState === 'full' || v.capacityState === 'overCapacity' ? s.takenLow : v.capacityState === 'almostFull' ? s.takenFull : s.taken;
+  const tone = v.signUpState === 'waitlistOpen' ? s.takenLow : v.needsVolunteers || v.capacityState === 'almostFull' ? s.takenFull : s.taken;
   return (
     <div data-testid="capacity-ribbon">
-      <div
-        className={s.barFrame}
-        role="img"
-        aria-label={lines.confirmed + '. ' + lines.remaining + '. The tick marks the minimum of ' + v.minimum + ' volunteers needed to go ahead.'}
-      >
-        <svg className={s.svgFill} viewBox="0 0 100 10" preserveAspectRatio="none" height="10" aria-hidden="true" focusable="false">
-          <rect className={s.track} x="0" y="0" width="100" height="10" />
-          <rect className={tone} x="0" y="0" width={filled} height="10" />
-          <rect className={s.marker} x={Math.max(marker - 0.5, 0)} y="0" width="1" height="10" />
-        </svg>
+      <div className={s.capacityWrap}>
+        <ProgressBar
+          thickness="large"
+          value={Math.min(Math.max(v.taken, 0), total)}
+          max={total}
+          aria-label={'Capacity for ' + v.title}
+          aria-valuetext={props.compact ? remaining : lines.confirmed + '. ' + lines.remaining + '. The tick marks the minimum of ' + v.minimum + ' volunteers needed to go ahead.'}
+          bar={{ className: mergeClasses(s.capacityBar, tone) }}
+        />
+        {!props.compact ? <span className={s.capacityMarker} style={{ left: marker + '%' }} aria-hidden="true" /> : undefined}
       </div>
       <div className={s.ribbonText}>
-        <span className={s.ribbonStrong}>{lines.confirmed}</span>
-        <span>{lines.remaining}</span>
-        <span><span className={s.tickKey} aria-hidden="true" />{lines.minimum}</span>
+        <span className={mergeClasses(s.ribbonStrong, s.ribbonLead)}>{remaining}</span>
+        {!props.compact ? <span>{lines.confirmed}</span> : undefined}
+        {!props.compact ? <span>{lines.minimum}</span> : undefined}
       </div>
       {props.withTable ? (
         <ViewAsTable

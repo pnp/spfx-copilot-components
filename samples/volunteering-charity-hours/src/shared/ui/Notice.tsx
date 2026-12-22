@@ -7,6 +7,7 @@ import {
   InfoRegular,
   WarningRegular
 } from '@fluentui/react-icons';
+import { displayText } from '../format';
 
 export type NoticeTone = 'info' | 'success' | 'warning' | 'error';
 
@@ -67,8 +68,8 @@ export default function Notice(props: INoticeProps): React.ReactElement {
     <div className={mergeClasses(s.root, s[props.tone], props.className)} role={props.role} data-testid={props.testId} data-tone={props.tone}>
       <Icon className={mergeClasses(s.icon, iconTone)} aria-hidden="true" />
       <div className={s.body}>
-        {props.title ? <span className={s.title}>{props.title}</span> : undefined}
-        <span>{props.children}</span>
+        {props.title ? <span className={s.title}>{displayText(props.title)}</span> : undefined}
+        <span>{React.Children.map(props.children, (child) => typeof child === 'string' ? displayText(child) : child)}</span>
       </div>
       {props.action || props.onDismiss ? (
         <div className={s.actions}>

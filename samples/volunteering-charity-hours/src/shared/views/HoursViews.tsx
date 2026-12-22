@@ -4,6 +4,7 @@ import { FullScreenMaximizeRegular } from '@fluentui/react-icons';
 
 import { NormalisedLog } from '../../domain/normalise';
 import { MIDDOT } from '../format';
+import { GLASS_SURFACE, SURFACE_RADIUS } from '../theme';
 import { useRuntime } from '../runtime';
 import Hero, { HeroButton } from '../ui/Hero';
 import { fmtHours } from '../ui/Visuals';
@@ -35,8 +36,8 @@ const useStyles = makeStyles({
     flexDirection: 'column',
     gap: tokens.spacingVerticalS,
     padding: tokens.spacingHorizontalL,
-    borderRadius: tokens.borderRadiusLarge,
-    backgroundColor: tokens.colorNeutralBackground1,
+    borderRadius: SURFACE_RADIUS,
+    ...GLASS_SURFACE,
     border: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
     boxShadow: tokens.shadow2,
     minWidth: 0
@@ -53,7 +54,7 @@ const useStyles = makeStyles({
 });
 
 /** Fullscreen Hours & impact tab: the numbers, the log, and the log-hours workflow. */
-export function HoursImpactPanel(props: { initialLog: NormalisedLog; active: boolean; controller: MyController }): React.ReactElement {
+export function HoursImpactPanel(props: { initialLog: NormalisedLog; active: boolean; controller: MyController; logOnly: boolean }): React.ReactElement {
   const s = useStyles();
   const c = props.controller;
   const m = c.data.data;
@@ -66,12 +67,16 @@ export function HoursImpactPanel(props: { initialLog: NormalisedLog; active: boo
         <>
           <NoticesCard m={m} />
           <YearPicker c={c} m={m} />
-          <div className={s.pair}>
-            <ImpactCard m={m} />
-            <AllowanceCard m={m} />
+          <div hidden={props.logOnly}>
+            <div className={s.pair}>
+              <ImpactCard m={m} />
+              <AllowanceCard m={m} />
+            </div>
           </div>
-          <div className={s.pairWide}>
-            <LogsCard m={m} table onResubmit={(l) => setPrefill(prefillFromLog(l, (prefill ? prefill.nonce : 0) + 1))} />
+          <div className={props.logOnly ? s.stack : s.pairWide}>
+            <div hidden={props.logOnly}>
+              <LogsCard m={m} table onResubmit={(l) => setPrefill(prefillFromLog(l, (prefill ? prefill.nonce : 0) + 1))} />
+            </div>
             <LogDraftPanel initial={props.initialLog} model={m} active={props.active} prefill={prefill} showCorrections={false} />
           </div>
         </>
@@ -95,9 +100,7 @@ export function LogInline(props: { initial: NormalisedLog; showInitial: Normalis
         compact
         actions={
           runtime.requestFullscreen ? (
-            <HeroButton icon={<FullScreenMaximizeRegular />} onClick={runtime.requestFullscreen}>
-              Open full workspace
-            </HeroButton>
+            <HeroButton icon={<FullScreenMaximizeRegular />} onClick={runtime.requestFullscreen} aria-label="Open full workspace" title="Open full workspace" />
           ) : undefined
         }
       />

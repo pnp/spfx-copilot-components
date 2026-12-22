@@ -1,6 +1,6 @@
 import { OpportunityView } from '../domain/types';
 import { formatShortDate } from '../domain/dates';
-import { MIDDOT } from './format';
+import { MIDDOT, displayText } from './format';
 
 export interface DetailRow {
   label: string;
@@ -28,11 +28,11 @@ export const detailRows = (v: OpportunityView): DetailRow[] => {
     if (v.physical) bring.push('sturdy closed-toe shoes');
   }
   const accessibility: string[] = [];
-  if (v.format === 'virtual') accessibility.push('Online \u2014 join from any device, no travel needed.');
+  if (v.format === 'virtual') accessibility.push('Online. Join from any device, no travel needed.');
   else {
     accessibility.push(v.physical ? 'Involves lifting or being on your feet.' : 'No heavy lifting.');
     if (v.outdoors) accessibility.push('Outdoors, so it depends on the weather.');
-    accessibility.push('Step-free access is not confirmed in this demo \u2014 ask the coordinator.');
+    accessibility.push('Step-free access is not confirmed in this demo. Ask the coordinator.');
   }
   return [
     { label: 'Role', value: v.summary },
@@ -44,9 +44,9 @@ export const detailRows = (v: OpportunityView): DetailRow[] => {
     { label: 'Accessibility', value: accessibility.join(' ') },
     {
       label: 'Requirements',
-      value: v.eligibility.length === 0 ? 'No special requirements.' : v.eligibility.map((e) => e.label + (e.met ? ' (met)' : ' (not met)')).join('; ') + '. No documents are collected here.'
+      value: v.eligibility.length === 0 ? 'No special requirements.' : v.eligibility.map((e) => displayText(e.label) + (e.met ? ' (met)' : ' (not met)')).join('; ') + '. No documents are collected here.'
     },
-    { label: 'What to bring', value: bring.length > 0 ? 'Bring ' + bring.join(' and ') + '.' : 'Just yourself \u2014 everything else is provided.' },
+    { label: 'What to bring', value: bring.length > 0 ? 'Bring ' + bring.join(' and ') + '.' : 'Just yourself. Everything else is provided.' },
     {
       label: 'Cancellation',
       value:

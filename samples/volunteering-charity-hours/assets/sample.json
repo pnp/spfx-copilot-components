@@ -7,12 +7,12 @@
     "url": "https://github.com/pnp/spfx-copilot-components/tree/main/samples/volunteering-charity-hours",
     "downloadUrl": "https://pnp.github.io/download-partial/?url=https://github.com/pnp/spfx-copilot-components/tree/main/samples/volunteering-charity-hours",
     "longDescription": [
-      "GiveTime is a SharePoint Copilot App built from three SPFx 1.24.2 Copilot Components: FindVolunteeringOpportunities, ShowMyVolunteering and LogVolunteeringHours. Each renders inline in the Microsoft Copilot canvas as a complete task surface and expands to a fullscreen workspace with Discover, My volunteering and Hours & impact views.",
+      "GiveTime is a SharePoint Copilot App built from three SPFx 1.24.2 Copilot Components: FindVolunteeringOpportunities, ShowMyVolunteering and LogVolunteeringHours. Each renders inline in the Microsoft Copilot canvas as a complete task surface and expands to a fullscreen workspace with Discover, My volunteering, Hours & impact and Log hours views.",
       "Every write is a visible review, an explicit confirmation and a receipt: sign-up, waitlist join and leave, cancellation (including late cancellation), organiser-change acknowledgement and hours logging. Capacity is rechecked at confirmation, duplicate and overlapping commitments are handled, eligibility is gated without collecting sensitive evidence, and verified, pending, needs-information and rejected hours stay separate from the volunteering leave allowance.",
       "Prompt values only filter or prefill. Bounded model-context summaries support follow-up questions without exposing other volunteers, notes, eligibility details or payroll data. The sample ships deterministic, date-relative fictional data behind a swappable service interface with a documented SharePoint list mapping, a baseline agent and a manually packaged plug-in included agent."
     ],
     "creationDateTime": "2026-12-18",
-    "updateDateTime": "2026-12-18",
+    "updateDateTime": "2026-12-22",
     "products": [
       "SharePoint",
       "Copilot"
@@ -37,14 +37,14 @@
         "type": "image",
         "order": 100,
         "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/volunteering-charity-hours/assets/screenshot-inline-discovery.png",
-        "alt": "Inline GiveTime discovery card in the Copilot canvas with a purple hero, filter chips and the first volunteering opportunities with capacity bars"
+        "alt": "Inline GiveTime discovery with a dark gradient hero, filter controls and volunteering opportunities with capacity ribbons"
       },
       {
         "name": "screenshot-fullscreen-discover.png",
         "type": "image",
         "order": 101,
         "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/volunteering-charity-hours/assets/screenshot-fullscreen-discover.png",
-        "alt": "Fullscreen Discover workspace with compact filters, a grid of opportunity cards showing capacity and status, and a details panel"
+        "alt": "Fullscreen Discover workspace with four navigation tabs, expanded filters and opportunity cards"
       },
       {
         "name": "screenshot-signup-review.png",
@@ -79,7 +79,7 @@
         "type": "image",
         "order": 106,
         "url": "https://github.com/pnp/spfx-copilot-components/raw/main/samples/volunteering-charity-hours/assets/screenshot-dark-discover.png",
-        "alt": "Fullscreen Discover workspace in dark mode with the same cards, capacity bars and status badges"
+        "alt": "Dark fullscreen Discover workspace with an aurora background, navigation tabs, opportunity cards and capacity bars"
       }
     ],
     "authors": [

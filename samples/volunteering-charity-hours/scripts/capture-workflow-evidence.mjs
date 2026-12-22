@@ -228,6 +228,7 @@ export async function run() {
           Array.prototype.filter
             .call(document.querySelectorAll('[data-testid="root"] *, #root *'), (el) => {
               const cs = getComputedStyle(el);
+              if (el.getAttribute('data-testid') === 'status-region' && cs.clipPath === 'inset(50%)') return false;
               return el.getClientRects().length > 0 && el.children.length === 0 && el.scrollWidth > el.clientWidth + 2 && cs.overflowX === 'hidden' && cs.textOverflow !== 'ellipsis';
             })
             .slice(0, 3)

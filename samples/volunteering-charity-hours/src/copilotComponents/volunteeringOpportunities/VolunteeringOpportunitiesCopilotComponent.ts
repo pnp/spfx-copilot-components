@@ -27,7 +27,8 @@ export default class VolunteeringOpportunitiesCopilotComponent extends BaseCopil
         host: this.hostContext,
         targetDocument: this.context.domElement.ownerDocument,
         session: this._session,
-        requestFullscreen: () => this.requestDisplayModeAsync('fullscreen')
+        requestFullscreen: () => this.requestDisplayModeAsync('fullscreen'),
+        requestSize: (width, height) => this.requestSizeChangeAsync(width, height)
       })
     );
   }

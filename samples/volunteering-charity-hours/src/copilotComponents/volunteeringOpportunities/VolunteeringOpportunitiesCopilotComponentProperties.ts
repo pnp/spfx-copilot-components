@@ -12,13 +12,13 @@ export const propertiesSchema = z.object({
     .enum(['environment', 'food', 'mentoring', 'animals', 'community', 'health', 'education'])
     .optional()
     .describe(
-      'Optional cause to pre-select. One of environment, food, mentoring, animals, community, health, education.'
+      'Optional cause to pre-select on the card. One of environment, food, mentoring, animals, community, health, education. Do not list causes or opportunities in text; the card shows them.'
     ),
   locationLabel: z
     .string()
     .optional()
     .describe(
-      'Optional place the user typed in this request, up to 60 characters, such as a demo area name like Northbank. Omit for "near me" or "near the office"; never take it from the user\'s profile.'
+      'Optional place the user typed in this request, up to 60 characters, such as a demo area name like Northbank. Omit for "near me" or "near the office"; never take it from the user\'s profile, office, home, Wimbledon or London.'
     ),
   dateFrom: z
     .string()
