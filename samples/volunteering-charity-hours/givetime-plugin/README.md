@@ -18,7 +18,7 @@ The ZIP contains exactly five root files: `manifest.json`, `declarativeAgent.jso
 
 ## Prerequisites
 
-1. Build and package the solution from the sample root, then upload `sharepoint/solution/givetime-copilot-components.sppkg` to the tenant App Catalog and approve it.
+1. Build and package the solution from the sample root, then upload `sharepoint/solution/givetime-volunteering-charity-hours.sppkg` to the tenant App Catalog and approve it.
 2. Copilot licences for the test users, and the SharePoint Copilot component host enabled in the tenant.
 3. PowerShell 5.1 or later.
 
