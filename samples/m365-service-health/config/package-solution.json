@@ -3,7 +3,7 @@
   "solution": {
     "name": "M365-service-health-copilot-component",
     "id": "a457f508-3585-4416-b167-6c647b0fe3e6",
-    "version": "1.0.0.1",
+    "version": "1.2.0.0",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "isDomainIsolated": false,
@@ -12,7 +12,7 @@
       "websiteUrl": "https://github.com/HarminderSethi",
       "privacyUrl": "https://github.com/HarminderSethi/ServiceHealthCopilotComponent",
       "termsOfUseUrl": "https://github.com/HarminderSethi/ServiceHealthCopilotComponent",
-      "mpnId": "Undefined-1.24.1"
+      "mpnId": "Undefined-1.24.2"
     },
     "webApiPermissionRequests": [
       {
@@ -36,7 +36,7 @@
         "title": "service-health-copilot-component Feature",
         "description": "The feature that activates elements of the service-health-copilot-component solution.",
         "id": "bdab9bef-ea10-4344-b621-3c408f1942f3",
-        "version": "1.0.0.0"
+        "version": "1.2.0.0"
       }
     ]
   },

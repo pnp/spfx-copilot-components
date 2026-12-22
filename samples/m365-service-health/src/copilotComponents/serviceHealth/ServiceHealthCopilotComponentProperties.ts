@@ -32,4 +32,4 @@ export const propertiesSchema = z.object({
 
 export type IServiceHealthCopilotComponentProperties = z.infer<typeof propertiesSchema>;
 
-export default z.toJSONSchema(propertiesSchema);
+export default z.toJSONSchema(propertiesSchema, { target: 'draft-7' });
