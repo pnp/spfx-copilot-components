@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/vDevPreview/MicrosoftTeams.schema.json",
+  "manifestVersion": "devPreview",
+  "version": "1.0.1",
+  "id": "3820745e-3b09-4ae7-b69b-c0651da98c84",
+  "developer": {
+    "name": "PnP Community",
+    "websiteUrl": "https://pnp.github.io/",
+    "privacyUrl": "https://pnp.github.io/privacy/",
+    "termsOfUseUrl": "https://pnp.github.io/"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "GiveTime Plugin",
+    "full": "GiveTime Plugin — Volunteering & Charity Hours"
+  },
+  "description": {
+    "short": "Find volunteering, sign up and log charity hours in Copilot.",
+    "full": "Connect Microsoft 365 Copilot Chat, Cowork and the included GiveTime Plugin agent to the separately deployed GiveTime SPFx sample. Find volunteering, review your own sign-ups and impact, and prepare a charity-hours log. All opportunities, charities and hours are fictional demo data."
+  },
+  "accentColor": "#5B21B6",
+  "permissions": [
+    "identity"
+  ],
+  "validDomains": [],
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "giveTimePluginAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "agentConnectors": [
+    {
+      "id": "givetime-tools",
+      "displayName": "GiveTime tools",
+      "description": "Volunteering tools from the deployed GiveTime SPFx solution: find volunteering opportunities (including team and virtual activities), show the signed-in user's own sign-ups, waitlists, hours and impact, and open a charity-hours log draft. Arguments only filter or prefill; every sign-up, waitlist, cancellation and hours submission is reviewed and confirmed inside the card. GiveTime is the source of truth for opportunities, dates, locations, spaces and hours (fictional demo data); never infer a location from the user's profile, and open the card with one short sentence that lists no categories or opportunities. Not for donations, payroll giving, volunteering-leave policy, manager approval, coordinator tasks, background checks, other people's volunteering or charity advice. Fictional demo data.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://spfx-review.invalid/_api/mcp/spfx?solutionId=1a293406-b315-417c-a1f4-5a97f4b8582d",
+          "authorization": {
+            "type": "None"
+          }
+        }
+      }
+    }
+  ]
+}

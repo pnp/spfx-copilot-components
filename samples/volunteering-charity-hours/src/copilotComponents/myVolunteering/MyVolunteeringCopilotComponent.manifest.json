@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "bd2ec0f7-6a9e-412c-bfac-2a0bd34b2db7",
+  "alias": "MyVolunteeringCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+
+  "capabilities": {
+    "availableDisplayModes": ["inline", "fullscreen"]
+  },
+
+  "tools": [
+    {
+      "name": "ShowMyVolunteering",
+      "description": {
+        "default": "Opens GiveTime's My volunteering and Hours & impact card showing the user's own upcoming sign-ups, waitlist positions, logged hours (verified and pending) and impact toward their goal. Use when the user asks what they are signed up for, about their waiting lists, hours logged, pending hours or impact. Arguments only choose which section opens. GiveTime is the source of truth for sign-ups, waitlist state and hours; the card shows the current fictional demo data, so do not state any in text. After opening, reply with one short sentence pointing to the card. Do not use to find new activities (use FindVolunteeringOpportunities), to log hours (use LogVolunteeringHours), for policy, payroll giving, donations, tax, leave or manager approval, coordinator tasks, or anyone else's volunteering."
+      },
+      "propertiesSchema": {
+        "id": "$../../../lib/copilotComponents/myVolunteering/MyVolunteeringCopilotComponentProperties.js:default;"
+      }
+    }
+  ]
+}

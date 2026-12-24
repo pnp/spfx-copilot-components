@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "285e2a85-55af-46f6-97f0-1ff5b4bfa83c",
+  "alias": "VolunteeringOpportunitiesCopilotComponen",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+
+  "capabilities": {
+    "availableDisplayModes": ["inline", "fullscreen"]
+  },
+
+  "tools": [
+    {
+      "name": "FindVolunteeringOpportunities",
+      "description": {
+        "default": "Opens GiveTime's volunteering discovery card to browse, filter and review sign-up for activities. GiveTime is the source of truth for opportunities, dates, locations, categories and spaces; the card shows the current fictional demo data, so do not list or invent any. Use when the user wants to find, browse or filter volunteering or charity activities (by cause, a place they typed, dates, virtual, team-friendly, weekend, urgent need or waitlist). Arguments only pre-select filters; they never sign anyone up. Do not use for the user's own sign-ups, hours or impact (use ShowMyVolunteering), for logging hours (use LogVolunteeringHours), or for policy, payroll giving, donations, tax, leave or manager approval, coordinator tasks, background-check processing, charity research or other people's data. Never infer a location from the user's profile, Wimbledon or London; omit locationLabel for \"near me\" or \"near the office\". After opening, reply with one short sentence pointing to the card."
+      },
+      "propertiesSchema": {
+        "id": "$../../../lib/copilotComponents/volunteeringOpportunities/VolunteeringOpportunitiesCopilotComponentProperties.js:default;"
+      }
+    }
+  ]
+}

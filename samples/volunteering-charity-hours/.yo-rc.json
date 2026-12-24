@@ -1,0 +1,22 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "whichFolder": "subdir",
+    "solutionName": "volunteering-charity-hours",
+    "environment": "spo",
+    "packageManager": "npm",
+    "skipFeatureDeployment": true,
+    "useGulp": false,
+    "componentType": "copilotComponent",
+    "template": "react",
+    "componentName": "LogVolunteeringHours",
+    "componentDescription": "Log volunteering hours for review.",
+    "plusBeta": false,
+    "isCreatingSolution": false,
+    "nodeVersion": "22.22.2",
+    "sdksVersions": {},
+    "version": "1.24.2",
+    "libraryName": "volunteering-charity-hours",
+    "libraryId": "1a293406-b315-417c-a1f4-5a97f4b8582d",
+    "solutionShortDescription": "volunteering-charity-hours description"
+  }
+}

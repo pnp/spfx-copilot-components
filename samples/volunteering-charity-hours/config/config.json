@@ -1,0 +1,28 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "givetime-copilot-components": {
+      "components": [
+        {
+          "entrypoint": "./lib/copilotComponents/volunteeringOpportunities/VolunteeringOpportunitiesCopilotComponent.js",
+          "manifest": "./src/copilotComponents/volunteeringOpportunities/VolunteeringOpportunitiesCopilotComponent.manifest.json"
+        },
+        {
+          "entrypoint": "./lib/copilotComponents/myVolunteering/MyVolunteeringCopilotComponent.js",
+          "manifest": "./src/copilotComponents/myVolunteering/MyVolunteeringCopilotComponent.manifest.json"
+        },
+        {
+          "entrypoint": "./lib/copilotComponents/logVolunteeringHours/LogVolunteeringHoursCopilotComponent.js",
+          "manifest": "./src/copilotComponents/logVolunteeringHours/LogVolunteeringHoursCopilotComponent.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "VolunteeringOpportunitiesCopilotComponentStrings": "lib/copilotComponents/volunteeringOpportunities/loc/{locale}.js",
+    "MyVolunteeringCopilotComponentStrings": "lib/copilotComponents/myVolunteering/loc/{locale}.js",
+    "LogVolunteeringHoursCopilotComponentStrings": "lib/copilotComponents/logVolunteeringHours/loc/{locale}.js"
+  }
+}
